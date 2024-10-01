@@ -1,0 +1,27 @@
+{
+  "name": "vently-client",
+  "version": "1.0.1",
+  "main": "./dist/apis.js",
+  "module": "./dist/apis.mjs",
+  "types": "./dist/apis.d.ts",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsup",
+    "prepare": "npm run co:login",
+    "co:login": "aws codeartifact login --tool npm --repository vently --domain vently --domain-owner 413767358103 --region us-west-2"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "axios": "^1.7.7",
+    "ts-node": "^10.9.2"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.2"
+  }
+}
