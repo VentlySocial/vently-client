@@ -1,5 +1,5 @@
 import { ApiClient, Service } from './apiClient';
-import { Category } from './models/Category';
+import { Category } from './models/category';
 
 export class CategoryApi {
     private apiClient: ApiClient;

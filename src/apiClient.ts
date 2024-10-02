@@ -117,11 +117,11 @@ export class ApiClient {
         }
     }
 
-    public async delete(path: string) {
+    public async delete(path: string, data: any) {
 
         await this.populateHeaders();
 
-        const response = await this.axiosInstance.delete(path);
+        const response = await this.axiosInstance.delete(path, data);
 
         if (response.status !== 201 && response.status !== 200) {
             throw new Error(`Failed to delete data: ${response.statusText}`);
