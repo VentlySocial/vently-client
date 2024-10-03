@@ -1,23 +1,24 @@
+import storage from "./storage";
+
 export class AuthToken {
-    
-    public async isAuthenticated() {
-        const token = localStorage.getItem("jwtToken");
-        if (token) {
+    public static async isAuthenticated() {
+        const token = await storage.getItem("jwtToken");
+        if (token && token !== null) {
             return true;
         }
         return false;
     }
 
-    public getToken(): string {
-        return localStorage.getItem("jwtToken")!;
+    public static async getToken(): Promise<string | null> {
+        return await storage.getItem("jwtToken");
     }
 
-    public setToken(token: string) {
-        localStorage.setItem("jwtToken", token);
+    public static async setToken(token: string) {
+        await storage.setItem("jwtToken", token);
     }
 
-    public removeToken() {
-        localStorage.removeItem("jwtToken");
+    public static async removeToken() {
+        await storage.removeItem("jwtToken");
     }
 }
 

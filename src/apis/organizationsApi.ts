@@ -12,12 +12,12 @@ export class OrganizationsApi {
         return await this.apiClient.post('/organizations', newOrganization);
     }
 
-    public async getOrganizationFollowers(uuid: string): Promise<any> {
-        return await this.apiClient.get(`/organizations/${uuid}/followers`);
+    public async getOrganizationFollowers(uuid: string, abortController?: AbortController): Promise<any> {
+        return await this.apiClient.get(`/organizations/${uuid}/followers`, abortController);
     }
 
-    public async getOrganization(uuid: string): Promise<any> {
-        return await this.apiClient.get(`/organizations/${uuid}`);
+    public async getOrganization(uuid: string, abortController?: AbortController): Promise<any> {
+        return await this.apiClient.get(`/organizations/${uuid}`, abortController);
     }
 
     public async updateOrganization(id: number, updateData: any): Promise<any> {
@@ -28,8 +28,8 @@ export class OrganizationsApi {
         return await this.apiClient.delete(`/organizations/${uuid}`, {});
     }
 
-    public async getAllOrganizations(): Promise<any> {
-        return await this.apiClient.get('/organizations');
+    public async getAllOrganizations(abortController?: AbortController): Promise<any> {
+        return await this.apiClient.get('/organizations', abortController);
     }
 
     public async followOrganization(uuid: string): Promise<void> {

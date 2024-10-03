@@ -16,20 +16,23 @@ export class ImagesApi {
     this.apiClient = new ApiClient(Service.IMAGES);
   }
 
-  public async getPresignedUrl(fileExtension: string): Promise<PresignedUrlResponse> {
+  public async getPresignedUrl(fileExtension: string): Promise<PresignedUrlResponse | null> {
     return await this.apiClient.get<PresignedUrlResponse>(`/images/presigned-url?ext=${fileExtension}`);
   }
 
-  public async uploadImage(image: Blob): Promise<string> {
+  public async uploadImage(image: Blob): Promise<string | null> {
     const presignedUrlResponse = await this.getPresignedUrl(image.type.split('/')[1]);
-    await axios.put(presignedUrlResponse.url, image, {
-      headers: {
-        'Content-Type': image.type,
-      },
-    });
-    return presignedUrlResponse.uuid;
+    if (presignedUrlResponse) {
+      await axios.put(presignedUrlResponse.url, image, {
+        headers: {
+          'Content-Type': image.type,
+        },
+      });
+      return presignedUrlResponse.uuid;
+    }
+    return null;
   }
-  
+
   public getImageUrl(imageId: string, size: ImageSizes): string {
     return `${Configs.IMAGE_URL_BASE}/${size}/${imageId}.jpg`;
   }

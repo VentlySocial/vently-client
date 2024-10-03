@@ -10,19 +10,15 @@ export enum Platforms {
 
 export class NotificationsApi {
     private apiClient: ApiClient;
-    private authToken: AuthToken;
-    private pushToken: PushToken;
 
     constructor() {
         this.apiClient = new ApiClient(Service.NOTIFICATION);
-        this.authToken = new AuthToken();
-        this.pushToken = new PushToken();
     }
 
     public async registerPushNotification(platformId: Platforms, token: string){
     
-        this.pushToken.setToken(token);
-        if (await this.authToken.isAuthenticated()) {
+        PushToken.setToken(token);
+        if (await AuthToken.isAuthenticated()) {
             await this.apiClient.postWithoutResponse('/push-notifications/register', { platformId, token });
         }
     }

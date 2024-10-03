@@ -1,13 +1,16 @@
+import { ConfirmAuthResponse } from "../models/confirmAuthResponse";
+import { AuthToken } from "../utils/authToken";
 import { ApiClient, Service } from "../utils/apiClient";
 import { PushToken } from "../utils/pushToken";
+import { VentlyClient } from "../ventlyClient";
+import { CurrentPlatform } from "../utils/currentPlatform";
+import { Platforms } from "./notificationsApi";
 
 export class AuthApi {
     private apiClient: ApiClient;
-    private pushToken: PushToken;
 
     constructor() {
         this.apiClient = new ApiClient(Service.USER_DATA);
-        this.pushToken = new PushToken();
     }
 
     /// Sign in with phone number
@@ -17,7 +20,24 @@ export class AuthApi {
 
     /// Confirm sign in with verification code. If successful, the user will be logged in 
     /// and the token will be stored in local storage
-    public async confirm(phoneNumber: string, code: string): Promise<void> {
-        return await this.apiClient.post('/auth/confirm', { phoneNumber, code });
+    public async confirm(phoneNumber: string, code: string): Promise<Boolean> {
+        const response = await this.apiClient.post<ConfirmAuthResponse>('/auth/confirm', { phoneNumber, code });
+        if (response.jwt) {
+            await AuthToken.setToken(response.jwt);
+
+            if (CurrentPlatform.isMobile) {
+                const token = await PushToken.getToken();
+                if (token) {
+                    VentlyClient.Notifications.registerPushNotification(Platforms.IOS, token);
+                }
+            }
+
+            return true;
+        }
+        return false;
+    }
+
+    public async signOut() {
+        await AuthToken.removeToken();
     }
 }

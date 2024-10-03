@@ -8,12 +8,12 @@ export class CityApi {
         this.apiClient = new ApiClient(Service.EVENTS);
     }
 
-    public async getCityById(id: number): Promise<City> {
-        return await this.apiClient.get<City>(`/cities/${id}`);
+    public async getCityById(id: number, abortController?: AbortController): Promise<City | null> {
+        return await this.apiClient.get<City>(`/cities/${id}`, abortController);
     }
 
-    public async getAllCities(limit: number = 10, offset: number = 0): Promise<City[]> {
-        return await this.apiClient.get<City[]>(`/cities?limit=${limit}&offset=${offset}`);
+    public async getAllCities(limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<City[] | null> {
+        return await this.apiClient.get<City[]>(`/cities?limit=${limit}&offset=${offset}`, abortController);
     }
 }
 

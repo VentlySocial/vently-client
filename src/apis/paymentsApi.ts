@@ -13,16 +13,16 @@ export class PaymentsApi {
         return await this.apiClient.post<TicketTier>(`/events/${eventUuid}/ticket-tiers`, ticketTierData);
     }
 
-    public async getTicketTiers(eventUuid: string): Promise<TicketTier[]> {
-        return await this.apiClient.get<TicketTier[]>(`/events/${eventUuid}/ticket-tiers`);
+    public async getTicketTiers(eventUuid: string, abortController?: AbortController): Promise<TicketTier[] | null> {
+        return await this.apiClient.get<TicketTier[]>(`/events/${eventUuid}/ticket-tiers`, abortController);
     }
 
     public async deleteTicketTier(ticketTierId: number): Promise<void> {
         await this.apiClient.delete(`/ticket-tiers/${ticketTierId}`, {});
     }
 
-    public async getCurrencies(): Promise<Currency[]> {
-        return await this.apiClient.get<Currency[]>('/currencies');
+    public async getCurrencies(abortController?: AbortController): Promise<Currency[] | null> {
+        return await this.apiClient.get<Currency[]>('/currencies', abortController);
     }
 }
 

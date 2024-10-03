@@ -1,10 +1,12 @@
+import storage from "./storage";
+
 export class PushToken {
-    public getToken(): string {
-        return localStorage.getItem("pushToken")!;
+    public static async getToken(): Promise<string | null> {
+        return await storage.getItem("pushToken");
     }
 
-    public setToken(token: string) {
-        localStorage.setItem("pushToken", token);
+    public static async setToken(token: string) {
+        await storage.setItem("pushToken", token);
     }
 }
 

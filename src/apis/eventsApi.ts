@@ -24,13 +24,13 @@ export class EventsApi {
     }
 
     // Gets an event by uuid
-    public async getEvent(uuid: string): Promise<Event> {
-        return await this.apiClient.get(`/events/${uuid}`);
+    public async getEvent(uuid: string, abortController?: AbortController): Promise<Event | null> {
+        return await this.apiClient.get(`/events/${uuid}`, abortController);
     }
 
     // Gets the current user's events
-    public async getUserEvents(): Promise<any> {
-        return await this.apiClient.get('/events/user');
+    public async getUserEvents(abortController?: AbortController): Promise<Event[] | null> {
+        return await this.apiClient.get('/events/user', abortController);
     }
 
     // RSVPs to an event
@@ -39,13 +39,13 @@ export class EventsApi {
     }
 
     // Gets the RSVPs for an event
-    public async getRsvpsByEvent(eventUuid: string): Promise<any> {
-        return await this.apiClient.get(`/events/${eventUuid}/rsvps`);
+    public async getRsvpsByEvent(eventUuid: string, abortController?: AbortController): Promise<any> {
+        return await this.apiClient.get(`/events/${eventUuid}/rsvps`, abortController);
     }
 
     // Gets the RSVP requests for an event
-    public async getRsvpRequestsByEvent(eventUuid: string): Promise<any> {
-        return await this.apiClient.get(`/events/${eventUuid}/requests`);
+    public async getRsvpRequestsByEvent(eventUuid: string, abortController?: AbortController): Promise<any> {
+        return await this.apiClient.get(`/events/${eventUuid}/requests`, abortController);
     }
 
     public async removeRsvpRequest(eventId: string, userId: string): Promise<any> {
@@ -65,8 +65,8 @@ export class EventsApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
-    }): Promise<Event[]> {
-        return await this.getEvents({ ...params, attending: true });
+    }, abortController?: AbortController): Promise<Event[] | null> {
+        return await this.getEvents({ ...params, attending: true }, abortController);
     }
 
     // Gets events attended in the past
@@ -76,8 +76,8 @@ export class EventsApi {
         categoryId?: number;
         keyword?: string;
         cityId?: string;
-    }): Promise<Event[]> {
-        return await this.getEvents({ ...params, attending: true, past: true });
+    }, abortController?: AbortController): Promise<Event[] | null> {
+        return await this.getEvents({ ...params, attending: true, past: true }, abortController);
     }
 
     // Gets events hosting upcoming
@@ -88,8 +88,8 @@ export class EventsApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
-    }): Promise<Event[]> {
-        return await this.getEvents({ ...params, hosting: true });
+    }, abortController?: AbortController): Promise<Event[] | null> {
+        return await this.getEvents({ ...params, hosting: true }, abortController);
     }
 
     // Gets events hosted in the past
@@ -99,8 +99,8 @@ export class EventsApi {
         categoryId?: number;
         keyword?: string;
         cityId?: string;
-    }): Promise<Event[]> {
-        return await this.getEvents({ ...params, hosting: true, past: true });
+    }, abortController?: AbortController): Promise<Event[] | null> {
+        return await this.getEvents({ ...params, hosting: true, past: true }, abortController);
     }
 
     // Gets events
@@ -113,14 +113,14 @@ export class EventsApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
-    }): Promise<Event[]> {
+    }, abortController?: AbortController): Promise<Event[] | null> {
         const queryParams = new URLSearchParams();
         Object.entries(params).forEach(([key, value]) => {
             if (value !== undefined) {
                 queryParams.append(key, value.toString());
             }
         });
-        return await this.apiClient.get(`/events?${queryParams.toString()}`);
+        return await this.apiClient.get(`/events?${queryParams.toString()}`, abortController);
     }
 }
 

@@ -8,7 +8,7 @@ export class CategoryApi {
         this.apiClient = new ApiClient(Service.EVENTS);
     }
 
-    public async getCategories(): Promise<Category[]> {
-        return await this.apiClient.get<Category[]>('/categories');
+    public async getCategories(abortController?: AbortController): Promise<Category[] | null> {
+        return await this.apiClient.get<Category[]>('/categories', abortController);
     }
 }
