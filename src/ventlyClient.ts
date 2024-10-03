@@ -1,3 +1,4 @@
+import 'reflect-metadata';
 import { AuthApi } from "./apis/authApi";
 import { CategoryApi } from "./apis/categoryApi";
 import { EventsApi } from "./apis/eventsApi";
@@ -8,6 +9,7 @@ import { PostsApi } from "./apis/postsApi";
 import { UsersApi } from "./apis/usersApi";
 import { CityApi } from "./apis/cityApi";
 import { PaymentsApi } from "./apis/paymentsApi";
+
 
 export class VentlyClient {
     static readonly Auth = new AuthApi();

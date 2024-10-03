@@ -1,7 +1,14 @@
 import axios from 'axios';
 import { PresignedUrlResponse } from '../models/presignedResponse';
 import { ApiClient, Service } from '../utils/apiClient';
+import { Configs } from '../utils/configs';
 
+export enum ImageSizes {
+  SMALL = 120,
+  MEDIUM = 320,
+  LARGE = 640,
+  XLARGE = 1280,
+}
 export class ImagesApi {
   private apiClient: ApiClient;
 
@@ -11,5 +18,19 @@ export class ImagesApi {
 
   public async getPresignedUrl(fileExtension: string): Promise<PresignedUrlResponse> {
     return await this.apiClient.get<PresignedUrlResponse>(`/images/presigned-url?ext=${fileExtension}`);
+  }
+
+  public async uploadImage(image: Blob): Promise<string> {
+    const presignedUrlResponse = await this.getPresignedUrl(image.type.split('/')[1]);
+    await axios.put(presignedUrlResponse.url, image, {
+      headers: {
+        'Content-Type': image.type,
+      },
+    });
+    return presignedUrlResponse.uuid;
+  }
+  
+  public getImageUrl(imageId: string, size: ImageSizes): string {
+    return `${Configs.IMAGE_URL_BASE}/${size}/${imageId}.jpg`;
   }
 };

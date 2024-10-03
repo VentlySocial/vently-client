@@ -15,6 +15,10 @@ export class AuthToken {
     public setToken(token: string) {
         localStorage.setItem("jwtToken", token);
     }
+
+    public removeToken() {
+        localStorage.removeItem("jwtToken");
+    }
 }
 
 export default new AuthToken();

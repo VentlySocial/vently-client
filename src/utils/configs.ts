@@ -5,4 +5,5 @@ export class Configs {
     static readonly IMAGES_SERVICE_PORT = 3002;
     static readonly NOTIFICATION_SERVICE_PORT = 3003;
     static readonly CLIENT_VERSION = '1.0.0';
+    static readonly IMAGE_URL_BASE = 'https://images.dev.ventlyapp.com/';
 }

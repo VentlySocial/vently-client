@@ -1,10 +1,13 @@
 import { ApiClient, Service } from "../utils/apiClient";
+import { PushToken } from "../utils/pushToken";
 
 export class AuthApi {
     private apiClient: ApiClient;
+    private pushToken: PushToken;
 
     constructor() {
         this.apiClient = new ApiClient(Service.USER_DATA);
+        this.pushToken = new PushToken();
     }
 
     /// Sign in with phone number

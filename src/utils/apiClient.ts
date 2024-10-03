@@ -1,4 +1,4 @@
-import axios, { AxiosInstance } from 'axios';
+import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { Configs } from './configs';
 import { AuthToken } from './authToken';
 
@@ -60,26 +60,32 @@ export class ApiClient {
 
         await this.populateHeaders();
 
-        const response = await this.axiosInstance.get(path);
+        const response = await this.axiosInstance.get<any, AxiosResponse<T>>(path);
 
         if (response.status !== 200) {
+            if (response.status === 401) {
+                this.authToken.removeToken();
+            }
             throw new Error(`Failed to get data: ${response.statusText}`);
         }
 
-        return response.data as T;
+        return response.data;
     }
 
     public async post<T>(path: string, data: any): Promise<T> {
 
         await this.populateHeaders();
 
-        const response = await this.axiosInstance.post(path, data);
+        const response = await this.axiosInstance.post<any, AxiosResponse<T>>(path, data);
 
         if (response.status !== 201 && response.status !== 200) {
+            if (response.status === 401) {
+                this.authToken.removeToken();
+            }
             throw new Error(`Failed to post data: ${response.statusText}`);
         }
 
-        return response.data as T;
+        return response.data;
     }
 
     public async postWithoutResponse(path: string, data: any) {
@@ -89,6 +95,9 @@ export class ApiClient {
         const response = await this.axiosInstance.post(path, data);
 
         if (response.status !== 201 && response.status !== 200) {
+            if (response.status === 401) {
+                this.authToken.removeToken();
+            }
             throw new Error(`Failed to post data: ${response.statusText}`);
         }
     }
@@ -97,13 +106,16 @@ export class ApiClient {
 
         await this.populateHeaders();
 
-        const response = await this.axiosInstance.put(path, data);
+        const response = await this.axiosInstance.put<any, AxiosResponse<T>>(path, data);
 
         if (response.status !== 201 && response.status !== 200) {
+            if (response.status === 401) {
+                this.authToken.removeToken();
+            }
             throw new Error(`Failed to put data: ${response.statusText}`);
         }
 
-        return response.data as T;
+        return response.data;
     }
 
     public async putWithoutResponse(path: string, data: any) {
@@ -113,6 +125,9 @@ export class ApiClient {
         const response = await this.axiosInstance.put(path, data);
 
         if (response.status !== 201 && response.status !== 200) {
+            if (response.status === 401) {
+                this.authToken.removeToken();
+            }
             throw new Error(`Failed to put data: ${response.statusText}`);
         }
     }
@@ -124,6 +139,9 @@ export class ApiClient {
         const response = await this.axiosInstance.delete(path, data);
 
         if (response.status !== 201 && response.status !== 200) {
+            if (response.status === 401) {
+                this.authToken.removeToken();
+            }
             throw new Error(`Failed to delete data: ${response.statusText}`);
         }
     }

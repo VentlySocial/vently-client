@@ -1,4 +1,4 @@
 export interface Social {
-    platform: string;
+    type: string;
     username: string;
 }

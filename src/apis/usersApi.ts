@@ -1,3 +1,5 @@
+import { SimpleUser } from "../models/simpleUser";
+import { User } from "../models/user";
 import { ApiClient, Service } from "../utils/apiClient";
 
 export class UsersApi {
@@ -7,50 +9,57 @@ export class UsersApi {
         this.apiClient = new ApiClient(Service.USER_DATA);
     }
 
-    public async updateUser(updateData: any): Promise<any> {
+    // Saves the current user's profile data
+    public async updateUser(updateData: User): Promise<any> {
         return await this.apiClient.put('/users', updateData);
     }
 
+    // Deactivates the current user
     public async deactivateUser(): Promise<void> {
         return await this.apiClient.delete('/users/deactivate', {});
     }
 
-    public async getUser(uuid: string): Promise<any> {
+    // Gets a user by uuid
+    public async getUser(uuid: string): Promise<User> {
         return await this.apiClient.get(`/users/${uuid}`);
     }
 
-    public async getUsers(): Promise<any> {
-        return await this.apiClient.get('/users');
-    }
-
-    public async getCurrentUser(): Promise<any> {
+    // Gets the current user's profile
+    public async getCurrentUser(): Promise<User> {
         return await this.apiClient.get('/users/me');
     }
 
-    public async getFollowing(uuid: string): Promise<any> {
+    // Gets users that are following a given user
+    public async getFollowing(uuid: string): Promise<SimpleUser[]> {
         return await this.apiClient.get(`/users/${uuid}/following`);
     }
 
-    public async getFollowers(uuid: string): Promise<any> {
+    // Gets users that a given user is following
+    public async getFollowers(uuid: string): Promise<SimpleUser[]> {
         return await this.apiClient.get(`/users/${uuid}/followers`);
     }
 
-    public async followUser(followingId: string): Promise<void> {
-        return await this.apiClient.post('/users/follow', { followingId });
+    // Follows a user
+    public async followUser(uuid: string) {
+        return await this.apiClient.postWithoutResponse('/users/follow', { followingId: uuid });
     }
 
-    public async unfollowUser(followingId: string): Promise<void> {
-        return await this.apiClient.post('/users/unfollow', { followingId });
+    // Unfollows a user
+    public async unfollowUser(uuid: string) {
+        return await this.apiClient.postWithoutResponse('/users/unfollow', { followingId: uuid });
     }
 
-    public async getBlocks(): Promise<any> {
+    // Gets all users that the current user has blocked
+    public async getBlocks(): Promise<SimpleUser[]> {
         return await this.apiClient.get('/users/blocks');
     }
 
-    public async createBlock(uuid: string): Promise<void> {
-        return await this.apiClient.post(`/users/blocks/${uuid}`, {});
+    // Blocks a user
+    public async createBlock(uuid: string) {
+        return await this.apiClient.postWithoutResponse(`/users/blocks/${uuid}`, {});
     }
 
+    // Unblocks a user
     public async removeBlock(uuid: string): Promise<void> {
         return await this.apiClient.delete(`/users/blocks/${uuid}`, {});
     }

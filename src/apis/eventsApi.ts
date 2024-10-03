@@ -1,6 +1,6 @@
 import { ApiClient, Service } from "../utils/apiClient";
 import { NewEvent } from "../models/newEvent";
-
+import { Event } from "../models/event";
 export class EventsApi {
     private apiClient: ApiClient;
 
@@ -8,50 +8,102 @@ export class EventsApi {
         this.apiClient = new ApiClient(Service.EVENTS);
     }
 
-    public async createEvent(newEvent: NewEvent): Promise<any> {
+    // Creates a new event
+    public async createEvent(newEvent: NewEvent): Promise<Event> {
         return await this.apiClient.post('/events', newEvent);
     }
 
-    public async updateEvent(uuid: string, updateData: any): Promise<any> {
+    // Updates an event
+    public async updateEvent(uuid: string, updateData: Event): Promise<Event> {
         return await this.apiClient.put(`/events/${uuid}`, updateData);
     }
 
+    // Deletes an event
     public async deleteEvent(uuid: string): Promise<void> {
         return await this.apiClient.delete(`/events/${uuid}`, {});
     }
 
-    public async getEvent(uuid: string): Promise<any> {
+    // Gets an event by uuid
+    public async getEvent(uuid: string): Promise<Event> {
         return await this.apiClient.get(`/events/${uuid}`);
     }
 
+    // Gets the current user's events
     public async getUserEvents(): Promise<any> {
         return await this.apiClient.get('/events/user');
     }
 
-    public async rsvp(eventId: string, userId: string): Promise<any> {
-        return await this.apiClient.post('/rsvp', { eventId, userId });
+    // RSVPs to an event
+    public async rsvp(eventUuid: string): Promise<any> {
+        return await this.apiClient.put(`/events/${eventUuid}/rsvps`, {});
     }
 
-    public async getRsvpsByEvent(eventId: string): Promise<any> {
-        return await this.apiClient.get(`/rsvp/${eventId}`);
+    // Gets the RSVPs for an event
+    public async getRsvpsByEvent(eventUuid: string): Promise<any> {
+        return await this.apiClient.get(`/events/${eventUuid}/rsvps`);
     }
 
-    public async getRsvpRequestsByEvent(eventId: string): Promise<any> {
-        return await this.apiClient.get(`/rsvp-requests/event/${eventId}`);
-    }
-
-    public async getRsvpRequestsByUser(userId: string): Promise<any> {
-        return await this.apiClient.get(`/rsvp-requests/user/${userId}`);
+    // Gets the RSVP requests for an event
+    public async getRsvpRequestsByEvent(eventUuid: string): Promise<any> {
+        return await this.apiClient.get(`/events/${eventUuid}/requests`);
     }
 
     public async removeRsvpRequest(eventId: string, userId: string): Promise<any> {
         return await this.apiClient.delete('/rsvp-requests', { eventId, userId });
     }
 
-    public async respondToRsvpRequest(eventId: string, userId: string, status: string): Promise<any> {
-        return await this.apiClient.post('/rsvp-requests/respond', { eventId, userId, status });
+    // Responds to an RSVP request
+    public async respondToRsvpRequest(eventUuid: string, userId: string, accept: boolean): Promise<any> {
+        return await this.apiClient.put(`/events/${eventUuid}/requests/${userId}`, { status: accept ? 'accepted' : 'rejected' });
     }
 
+    // Gets events attending upcoming
+    public async getAttendingEvents(params: {
+        limit?: number;
+        offset?: number;
+        categoryId?: number;
+        keyword?: string;
+        past?: boolean;
+        cityId?: string;
+    }): Promise<Event[]> {
+        return await this.getEvents({ ...params, attending: true });
+    }
+
+    // Gets events attended in the past
+    public async getPastAttendedEvents(params: {
+        limit?: number;
+        offset?: number;
+        categoryId?: number;
+        keyword?: string;
+        cityId?: string;
+    }): Promise<Event[]> {
+        return await this.getEvents({ ...params, attending: true, past: true });
+    }
+
+    // Gets events hosting upcoming
+    public async getHostingEvents(params: {
+        limit?: number;
+        offset?: number;
+        categoryId?: number;
+        keyword?: string;
+        past?: boolean;
+        cityId?: string;
+    }): Promise<Event[]> {
+        return await this.getEvents({ ...params, hosting: true });
+    }
+
+    // Gets events hosted in the past
+    public async getPastHostedEvents(params: {
+        limit?: number;
+        offset?: number;
+        categoryId?: number;
+        keyword?: string;
+        cityId?: string;
+    }): Promise<Event[]> {
+        return await this.getEvents({ ...params, hosting: true, past: true });
+    }
+
+    // Gets events
     public async getEvents(params: {
         limit?: number;
         offset?: number;
@@ -61,7 +113,7 @@ export class EventsApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
-    }): Promise<any> {
+    }): Promise<Event[]> {
         const queryParams = new URLSearchParams();
         Object.entries(params).forEach(([key, value]) => {
             if (value !== undefined) {
