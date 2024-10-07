@@ -15,7 +15,7 @@ export class AuthApi {
 
     /// Sign in with phone number
     public async signIn(phoneNumber: string): Promise<void> {
-        return await this.apiClient.postWithoutResponse('/auth/signIn', { phoneNumber });
+        return await this.apiClient.postWithoutResponse('/auth/signin', { phoneNumber });
     }
 
     /// Confirm sign in with verification code. If successful, the user will be logged in 

@@ -39,14 +39,14 @@ export class ApiClient {
     private getBaseUrl(): string {
         const port = this.getPort();
         if (port == 443) {
-            return `https://${Configs.BASE_URL}`;
+            return `${Configs.BASE_URL}`;
         }
-        return `http://${Configs.BASE_URL}:${port}`;
+        return `${Configs.BASE_URL}:${port}`;
     }
 
     private async populateHeaders() {
         if (await AuthToken.isAuthenticated()) {
-            this.axiosInstance.defaults.headers['Authorization'] = `Bearer ${AuthToken.getToken()}`;
+            this.axiosInstance.defaults.headers['Authorization'] = `Bearer ${await AuthToken.getToken()}`;
         } else {
             delete this.axiosInstance.defaults.headers['Authorization'];
         }

@@ -1,6 +1,5 @@
 export interface Category {
-  id: string;
-  name: string;
-  description?: string;
-  // ...other fields...
+  id: number;
+  label: string;
+  emoji: string;
 }

@@ -18,13 +18,13 @@ export interface NewEvent {
         end?: Date;
         rsvpType: RSVPType;
         categoryId: number;
-        cityId: number;
+        cityId: string;
         visibility: EventVisibility;
         language: string;
         latitude: number;
         longitude: number;
         location_label: string;
-        photoId?: number;
+        photoId?: string;
         photoBlurhash?: string;
         ticketTiers: NewTicketTier[];
 }

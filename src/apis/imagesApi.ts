@@ -17,7 +17,7 @@ export class ImagesApi {
   }
 
   public async getPresignedUrl(fileExtension: string): Promise<PresignedUrlResponse | null> {
-    return await this.apiClient.get<PresignedUrlResponse>(`/images/presigned-url?ext=${fileExtension}`);
+    return await this.apiClient.get<PresignedUrlResponse>(`/images/upload?ext=${fileExtension}`);
   }
 
   public async uploadImage(image: Blob): Promise<string | null> {

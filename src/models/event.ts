@@ -17,4 +17,5 @@ export interface Event {
     categoryId: string;
     rsvp: number;
     hasUserRsvpd: boolean;
+    cityId: string;
 }

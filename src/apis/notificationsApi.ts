@@ -16,7 +16,7 @@ export class NotificationsApi {
     }
 
     public async registerPushNotification(platformId: Platforms, token: string){
-    
+
         PushToken.setToken(token);
         if (await AuthToken.isAuthenticated()) {
             await this.apiClient.postWithoutResponse('/push-notifications/register', { platformId, token });

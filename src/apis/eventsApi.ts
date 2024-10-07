@@ -28,12 +28,7 @@ export class EventsApi {
         return await this.apiClient.get(`/events/${uuid}`, abortController);
     }
 
-    // Gets the current user's events
-    public async getUserEvents(abortController?: AbortController): Promise<Event[] | null> {
-        return await this.apiClient.get('/events/user', abortController);
-    }
-
-    // RSVPs to an event
+    // RSVP to an event
     public async rsvp(eventUuid: string): Promise<any> {
         return await this.apiClient.put(`/events/${eventUuid}/rsvps`, {});
     }

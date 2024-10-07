@@ -21,22 +21,22 @@ export class UsersApi {
 
     // Gets a user by uuid
     public async getUser(uuid: string, abortController?: AbortController): Promise<User | null> {
-        return await this.apiClient.get(`/users/${uuid}`, abortController);
+        return await this.apiClient.get<User>(`/users/${uuid}`, abortController);
     }
 
     // Gets the current user's profile
     public async getCurrentUser(abortController?: AbortController): Promise<User | null> {
-        return await this.apiClient.get('/users/me', abortController);
+        return await this.apiClient.get<User>('/me', abortController);
     }
 
     // Gets users that are following a given user
     public async getFollowing(uuid: string, abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get(`/users/${uuid}/following`, abortController);
+        return await this.apiClient.get<SimpleUser[]>(`/users/${uuid}/following`, abortController);
     }
 
     // Gets users that a given user is following
     public async getFollowers(uuid: string, abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get(`/users/${uuid}/followers`, abortController);
+        return await this.apiClient.get<SimpleUser[]>(`/users/${uuid}/followers`, abortController);
     }
 
     // Follows a user
@@ -51,7 +51,7 @@ export class UsersApi {
 
     // Gets all users that the current user has blocked
     public async getBlocks(abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get('/users/blocks', abortController);
+        return await this.apiClient.get<SimpleUser[]>(`/users/blocks`, abortController);
     }
 
     // Blocks a user

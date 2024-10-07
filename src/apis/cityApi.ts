@@ -1,5 +1,6 @@
 import { ApiClient, Service } from '../utils/apiClient';
 import { City } from '../models/city';
+import { Point } from '../models/point';
 
 export class CityApi {
     private apiClient: ApiClient;
@@ -8,12 +9,20 @@ export class CityApi {
         this.apiClient = new ApiClient(Service.EVENTS);
     }
 
-    public async getCityById(id: number, abortController?: AbortController): Promise<City | null> {
-        return await this.apiClient.get<City>(`/cities/${id}`, abortController);
+    public async getCityById(uuid: string, abortController?: AbortController): Promise<City | null> {
+        return await this.apiClient.get<City>(`/cities/${uuid}`, abortController);
     }
 
     public async getAllCities(limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<City[] | null> {
         return await this.apiClient.get<City[]>(`/cities?limit=${limit}&offset=${offset}`, abortController);
+    }
+
+    public async getCityByLocation(location: Point, abortController?: AbortController): Promise<City | null> {
+        return await this.apiClient.get<City>(`/cities?latitude=${location.coordinates[0]}&longitude=${location.coordinates[1]}`, abortController);
+    }
+
+    public async getDefaultCity(abortController?: AbortController): Promise<City | null> {
+        return await this.apiClient.get<City>(`/cities/default`, abortController);
     }
 }
 
