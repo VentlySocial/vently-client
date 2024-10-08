@@ -11,7 +11,8 @@
   "scripts": {
     "build": "tsup",
     "prepare": "npm run co:login",
-    "co:login": "aws codeartifact login --tool npm --repository vently --domain vently --domain-owner 413767358103 --region us-west-2"
+    "co:login": "aws codeartifact login --tool npm --repository vently --domain vently --domain-owner 413767358103 --region us-west-2",
+    "docs": "npx typedoc --excludeExternals --entryPointStrategy expand  ./src"
   },
   "author": "",
   "license": "ISC",
