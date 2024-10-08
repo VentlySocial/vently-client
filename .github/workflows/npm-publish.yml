@@ -17,6 +17,11 @@ jobs:
 
     steps:
 
+    - name: Configure Git
+      run: |
+        git config --global user.name 'github-actions'
+        git config --global user.email 'github-actions@github.com'
+
     - name: Checkout
       uses: actions/checkout@v4
 
