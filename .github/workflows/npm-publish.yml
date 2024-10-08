@@ -28,9 +28,6 @@ jobs:
     - name: Increment version
       run: npm version patch
 
-    - name: Commit version change
-      run: git commit -am "Patch version"
-
     - name: Push changes
       run: git push
   
