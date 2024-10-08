@@ -1,6 +1,8 @@
 import { ApiClient, Service } from "../utils/apiClient";
 import { NewEvent } from "../models/newEvent";
 import { Event } from "../models/event";
+import { RsvpRequest } from "../models/rsvpRequest";
+import { SimpleUser } from "../models/simpleUser";
 export class EventsApi {
     private apiClient: ApiClient;
 
@@ -29,27 +31,23 @@ export class EventsApi {
     }
 
     // RSVP to an event
-    public async rsvp(eventUuid: string): Promise<any> {
-        return await this.apiClient.put(`/events/${eventUuid}/rsvps`, {});
+    public async rsvp(eventUuid: string) {
+        return await this.apiClient.putWithoutResponse(`/events/${eventUuid}/rsvps`, {});
     }
 
     // Gets the RSVPs for an event
-    public async getRsvpsByEvent(eventUuid: string, abortController?: AbortController): Promise<any> {
+    public async getRsvpsByEvent(eventUuid: string, abortController?: AbortController): Promise<SimpleUser[] | null> {
         return await this.apiClient.get(`/events/${eventUuid}/rsvps`, abortController);
     }
 
     // Gets the RSVP requests for an event
-    public async getRsvpRequestsByEvent(eventUuid: string, abortController?: AbortController): Promise<any> {
+    public async getRsvpRequestsByEvent(eventUuid: string, abortController?: AbortController): Promise<RsvpRequest[] | null> {
         return await this.apiClient.get(`/events/${eventUuid}/requests`, abortController);
     }
 
-    public async removeRsvpRequest(eventId: string, userId: string): Promise<any> {
-        return await this.apiClient.delete('/rsvp-requests', { eventId, userId });
-    }
-
     // Responds to an RSVP request
-    public async respondToRsvpRequest(eventUuid: string, userId: string, accept: boolean): Promise<any> {
-        return await this.apiClient.put(`/events/${eventUuid}/requests/${userId}`, { status: accept ? 'accepted' : 'rejected' });
+    public async respondToRsvpRequest(eventUuid: string, userId: string, accept: boolean) {
+        return await this.apiClient.putWithoutResponse(`/events/${eventUuid}/requests/${userId}`, { status: accept ? 'accepted' : 'rejected' });
     }
 
     // Gets events attending upcoming

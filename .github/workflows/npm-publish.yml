@@ -1,0 +1,44 @@
+name: Publish to NPM registry
+
+on:
+  registry_package:
+    types: [published]
+
+env:
+  AWS_REGION: us-west-2
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Increment version
+      run: npm version patch
+
+    - name: Commit version change
+      run: git commit -am "Patch version"
+
+    - name: Push changes
+      run: git push
+  
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+    - name: Login to code artifact
+      id: login-codeartifact
+      run: aws codeartifact login --tool npm --repository vently --domain vently --domain-owner 413767358103 --region us-west-2
+
+    - name: Publish to NPM
+      run: npm publish
