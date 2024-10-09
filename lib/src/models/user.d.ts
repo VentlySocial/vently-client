@@ -1,5 +1,4 @@
 import { Social } from "./social";
-
 export interface User {
     uuid: string;
     name: string;

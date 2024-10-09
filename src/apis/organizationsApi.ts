@@ -35,11 +35,11 @@ export class OrganizationsApi {
     }
 
     public async followOrganization(uuid: string): Promise<void> {
-        return await this.apiClient.post(`/organizations/${uuid}/followers`, {});
+        return await this.apiClient.post(`/organizations/${uuid}/following`, {});
     }
 
     public async unfollowOrganization(uuid: string): Promise<void> {
-        return await this.apiClient.delete(`/organizations/${uuid}/followers`, {});
+        return await this.apiClient.delete(`/organizations/${uuid}/following`, {});
     }
 
     public async inviteOwner(organizationUuid: string, invitedUserUuid: string): Promise<any> {

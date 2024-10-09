@@ -19,7 +19,7 @@ export class NotificationsApi {
 
         PushToken.setToken(token);
         if (await AuthToken.isAuthenticated()) {
-            await this.apiClient.postWithoutResponse('/push-notifications/register', { platformId, token });
+            await this.apiClient.postWithoutResponse('/push/register', { platformId, token });
         }
     }
 }

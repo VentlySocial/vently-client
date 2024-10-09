@@ -1,5 +1,6 @@
 import { SimpleUser } from "../models/simpleUser";
-import { User } from "../models/user";
+import { UpdateUser } from "../models/updateUser";
+import { UserResponse } from "../models/userResponse";
 import { ApiClient, Service } from "../utils/apiClient";
 
 export class UsersApi {
@@ -10,23 +11,23 @@ export class UsersApi {
     }
 
     // Saves the current user's profile data
-    public async updateUser(updateData: User): Promise<any> {
-        return await this.apiClient.put('/users', updateData);
+    public async updateUser(updateData: UpdateUser): Promise<UserResponse> {
+        return await this.apiClient.put('/me', updateData);
     }
 
     // Deactivates the current user
     public async deactivateUser(): Promise<void> {
-        return await this.apiClient.delete('/users/deactivate', {});
+        return await this.apiClient.delete('/me', {});
     }
 
     // Gets a user by uuid
-    public async getUser(uuid: string, abortController?: AbortController): Promise<User | null> {
-        return await this.apiClient.get<User>(`/users/${uuid}`, abortController);
+    public async getUser(uuid: string, abortController?: AbortController): Promise<UserResponse | null> {
+        return await this.apiClient.get<UserResponse>(`/users/${uuid}`, abortController);
     }
 
     // Gets the current user's profile
-    public async getCurrentUser(abortController?: AbortController): Promise<User | null> {
-        return await this.apiClient.get<User>('/me', abortController);
+    public async getCurrentUser(abortController?: AbortController): Promise<UserResponse | null> {
+        return await this.apiClient.get<UserResponse>('/me', abortController);
     }
 
     // Gets users that are following a given user
@@ -41,7 +42,7 @@ export class UsersApi {
 
     // Follows a user
     public async followUser(uuid: string) {
-        return await this.apiClient.postWithoutResponse('/users/follow', { followingId: uuid });
+        return await this.apiClient.postWithoutResponse('/me/following', { followingId: uuid });
     }
 
     // Unfollows a user

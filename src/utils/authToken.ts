@@ -1,8 +1,8 @@
-import storage from "./storage";
+import { CurrentStorage } from "./currentStorage";
 
 export class AuthToken {
     public static async isAuthenticated() {
-        const token = await storage.getItem("jwtToken");
+        const token = await CurrentStorage.getStorage().getItem("jwtToken");
         if (token && token !== null) {
             return true;
         }
@@ -10,15 +10,15 @@ export class AuthToken {
     }
 
     public static async getToken(): Promise<string | null> {
-        return await storage.getItem("jwtToken");
+        return await CurrentStorage.getStorage().getItem("jwtToken");
     }
 
     public static async setToken(token: string) {
-        await storage.setItem("jwtToken", token);
+        await CurrentStorage.getStorage().setItem("jwtToken", token);
     }
 
     public static async removeToken() {
-        await storage.removeItem("jwtToken");
+        await CurrentStorage.getStorage().removeItem("jwtToken");
     }
 }
 

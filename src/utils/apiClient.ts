@@ -104,7 +104,7 @@ export class ApiClient {
             if (response.status === 401) {
                 AuthToken.removeToken();
             }
-            throw new Error(`Failed to post data: ${response.statusText}`);
+            throw new Error(`Failed to post data: ${response.data.error}`);
         }
     }
 

@@ -5,6 +5,7 @@ import { PushToken } from "../utils/pushToken";
 import { VentlyClient } from "../ventlyClient";
 import { CurrentPlatform } from "../utils/currentPlatform";
 import { Platforms } from "./notificationsApi";
+import { SignInResult } from "../models/signInResuilt";
 
 export class AuthApi {
     private apiClient: ApiClient;
@@ -14,8 +15,8 @@ export class AuthApi {
     }
 
     /// Sign in with phone number
-    public async signIn(phoneNumber: string): Promise<void> {
-        return await this.apiClient.postWithoutResponse('/auth/signin', { phoneNumber });
+    public async signIn(phoneNumber: string): Promise<SignInResult> {
+        return await this.apiClient.post<SignInResult>('/auth/signin', { phoneNumber });
     }
 
     /// Confirm sign in with verification code. If successful, the user will be logged in 
@@ -25,7 +26,7 @@ export class AuthApi {
         if (response.jwt) {
             await AuthToken.setToken(response.jwt);
 
-            if (CurrentPlatform.isMobile) {
+            if (CurrentPlatform.isMobile()) {
                 const token = await PushToken.getToken();
                 if (token) {
                     VentlyClient.Notifications.registerPushNotification(Platforms.IOS, token);

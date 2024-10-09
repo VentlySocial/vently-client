@@ -2,13 +2,12 @@ import { Point } from "./point";
 import { Social } from "./social";
 
 export interface NewOrganization {
-    uuid: string;
     name: string;
-    bio: string;
-    cityId: number;
-    profilePhotoId: string;
-    profilePhotoBlurhash: string;
+    bio?: string;
+    cityId: string;
+    profilePhotoId?: string;
+    profilePhotoBlurhash?: string;
     address: string;
-    socials: Social[];
+    socials?: Social[];
     location: Point;
 }

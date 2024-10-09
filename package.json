@@ -1,15 +1,14 @@
 {
   "name": "vently-client",
-  "version": "1.0.11",
-  "main": "./dist/ventlyClient.js",
-  "module": "./dist/ventlyClient.cjs",
-  "types": "./dist/ventlyClient.d.ts",
-  "files": [
-    "dist"
-  ],
+  "version": "1.0.28",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
   "type": "module",
+  "files": [
+    "lib"
+  ],
   "scripts": {
-    "build": "tsup",
+    "build": "npx tsc",
     "prepare": "npm run co:login",
     "co:login": "aws codeartifact login --tool npm --repository vently --domain vently --domain-owner 413767358103 --region us-west-2",
     "docs": "npx typedoc --excludeExternals --entryPointStrategy expand  ./src"
@@ -18,16 +17,12 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@react-native-async-storage/async-storage": "^2.0.0",
     "axios": "^1.7.7",
     "class-transformer": "^0.5.1",
     "moment": "^2.30.1",
-    "react-native": "^0.75.4",
-    "reflect-metadata": "^0.2.2",
-    "ts-node": "^10.9.2"
+    "reflect-metadata": "^0.2.2"
   },
   "devDependencies": {
-    "tsup": "^8.3.0",
     "typedoc": "^0.26.7",
     "typescript": "^5.6.2"
   }

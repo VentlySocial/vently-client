@@ -41,12 +41,12 @@ export class PostsApi {
         return await this.apiClient.get<Post[]>(`/users/${userUuid}/posts?limit=${limit}&offset=${offset}`, abortController);
     }
 
-    public async likePost(postId: number, userId: number): Promise<{ likeCount: number }> {
-        return await this.apiClient.post<{ likeCount: number }>('/posts/like', { postId, userId });
+    public async likePost(postId: string) {
+        return await this.apiClient.postWithoutResponse(`/posts/${postId}/likes`, {  });
     }
 
-    public async unlikePost(postId: number, userId: number): Promise<{ likeCount: number }> {
-        return await this.apiClient.post<{ likeCount: number }>('/posts/unlike', { postId, userId });
+    public async unlikePost(postId: string) {
+        return await this.apiClient.delete(`/posts/${postId}/likes`, {});
     }
 
     public async getPostComments(postUuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<Post[] | null> {
