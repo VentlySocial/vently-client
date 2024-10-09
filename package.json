@@ -1,17 +1,19 @@
 {
   "name": "vently-client",
-  "version": "1.0.44",
-  "main": "./lib/index.js",
-  "types": "./lib/index.d.ts",
+  "version": "1.0.45",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
   "type": "module",
   "files": [
     "lib"
   ],
   "scripts": {
     "build": "npx tsc",
+    "postbuild": "npm-prepare-dist",
     "prepare": "npm run co:login",
     "co:login": "aws codeartifact login --tool npm --repository vently --domain vently --domain-owner 413767358103 --region us-west-2",
-    "docs": "npx typedoc --excludeExternals --entryPointStrategy expand  ./src"
+    "docs": "npx typedoc --excludeExternals --entryPointStrategy expand  ./src",
+    "pub": "npm version patch --force && npm run build && npm run postbuild && npm publish"
   },
   "author": "",
   "license": "ISC",
@@ -23,6 +25,7 @@
     "reflect-metadata": "^0.2.2"
   },
   "devDependencies": {
+    "npm-prepare-dist": "^0.4.1",
     "typedoc": "^0.26.7",
     "typescript": "^5.6.2"
   }
