@@ -25,12 +25,6 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Increment version
-      run: npm version patch
-
-    - name: Push changes
-      run: git push
-
     - name: Configure AWS credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
@@ -41,6 +35,13 @@ jobs:
     - name: Login to code artifact
       id: login-codeartifact
       run: aws codeartifact login --tool npm --repository vently --domain vently --domain-owner 413767358103 --region us-west-2
-
+    
     - name: Publish to NPM
-      run: npm publish
+      run: npm run pub
+
+    - name: Push changes
+      run: git push
+
+
+
+
