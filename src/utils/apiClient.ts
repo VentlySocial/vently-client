@@ -1,6 +1,7 @@
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { Configs } from './configs';
 import { AuthToken } from './authToken';
+import { VentlyClient } from '../ventlyClient'
 
 export enum Service {
     USER_DATA = 'userData',
@@ -16,7 +17,6 @@ export class ApiClient {
     constructor(service: Service) {
         this.service = service;
         this.axiosInstance = axios.create({
-            baseURL: this.getBaseUrl(),
             headers: {
                 'Content-Type': 'application/json',
             },
@@ -26,22 +26,22 @@ export class ApiClient {
     private getPort(): number {
         switch (this.service) {
             case Service.USER_DATA:
-                return Configs.USER_DATA_SERVICE_PORT;
+                return VentlyClient.Config.USER_DATA_SERVICE_PORT;
             case Service.EVENTS:
-                return Configs.EVENTS_SERVICE_PORT;
+                return VentlyClient.Config.EVENTS_SERVICE_PORT;
             case Service.IMAGES:
-                return Configs.IMAGES_SERVICE_PORT;
+                return VentlyClient.Config.IMAGES_SERVICE_PORT;
             case Service.NOTIFICATION:
-                return Configs.NOTIFICATION_SERVICE_PORT;
+                return VentlyClient.Config.NOTIFICATION_SERVICE_PORT;
         }
     }
 
     private getBaseUrl(): string {
         const port = this.getPort();
         if (port == 443) {
-            return `${Configs.BASE_URL}`;
+            return `${VentlyClient.Config.BASE_URL}`;
         }
-        return `${Configs.BASE_URL}:${port}`;
+        return `${VentlyClient.Config.BASE_URL}:${port}`;
     }
 
     private async populateHeaders() {
@@ -51,7 +51,7 @@ export class ApiClient {
             delete this.axiosInstance.defaults.headers['Authorization'];
         }
 
-        this.axiosInstance.defaults.headers['X-Client-Version'] = Configs.CLIENT_VERSION;
+        this.axiosInstance.defaults.headers['X-Client-Version'] = VentlyClient.Config.CLIENT_VERSION;
     }
 
     public async get<T>(path: string, abortController?: AbortController): Promise<T | null> {
@@ -59,7 +59,7 @@ export class ApiClient {
         try {
             await this.populateHeaders();
 
-            const response = await this.axiosInstance.get<any, AxiosResponse<T>>(path, { signal: abortController?.signal });
+            const response = await this.axiosInstance.get<any, AxiosResponse<T>>(this.getBaseUrl() + path, { signal: abortController?.signal });
 
             if (response.status !== 200) {
                 if (response.status === 401) {
@@ -82,9 +82,9 @@ export class ApiClient {
 
         await this.populateHeaders();
 
-        const response = await this.axiosInstance.post<any, AxiosResponse<T>>(path, data);
+        const response = await this.axiosInstance.post<any, AxiosResponse<T>>(this.getBaseUrl() + path, data);
 
-        if (response.status !== 201 && response.status !== 200) {
+        if (response.status < 200 || response.status >= 300) {
             if (response.status === 401) {
                 AuthToken.removeToken();
             }
@@ -98,9 +98,9 @@ export class ApiClient {
 
         await this.populateHeaders();
 
-        const response = await this.axiosInstance.post(path, data);
+        const response = await this.axiosInstance.post(this.getBaseUrl() + path, data);
 
-        if (response.status !== 201 && response.status !== 200) {
+        if (response.status < 200 || response.status >= 300) {
             if (response.status === 401) {
                 AuthToken.removeToken();
             }
@@ -112,9 +112,9 @@ export class ApiClient {
 
         await this.populateHeaders();
 
-        const response = await this.axiosInstance.put<any, AxiosResponse<T>>(path, data);
+        const response = await this.axiosInstance.put<any, AxiosResponse<T>>(this.getBaseUrl() + path, data);
 
-        if (response.status !== 201 && response.status !== 200) {
+        if (response.status < 200 || response.status >= 300) {
             if (response.status === 401) {
                 AuthToken.removeToken();
             }
@@ -128,9 +128,9 @@ export class ApiClient {
 
         await this.populateHeaders();
 
-        const response = await this.axiosInstance.put(path, data);
+        const response = await this.axiosInstance.put(this.getBaseUrl() + path, data);
 
-        if (response.status !== 201 && response.status !== 200) {
+        if (response.status < 200 || response.status >= 300) {
             if (response.status === 401) {
                 AuthToken.removeToken();
             }
@@ -142,9 +142,9 @@ export class ApiClient {
 
         await this.populateHeaders();
 
-        const response = await this.axiosInstance.delete(path, data);
+        const response = await this.axiosInstance.delete(this.getBaseUrl() + path, data);
 
-        if (response.status !== 201 && response.status !== 200) {
+        if (response.status < 200 || response.status >= 300) {
             if (response.status === 401) {
                 AuthToken.removeToken();
             }

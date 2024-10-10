@@ -11,7 +11,9 @@ import { PaymentsApi } from "./apis/paymentsApi";
 import { CurrentPlatform } from "./utils/currentPlatform";
 import { CurrentStorage } from "./utils/currentStorage";
 import { StorageInterface } from "./utils/storageInterface";
-
+import { Configs, ConfigInterface, VentlyEnvironments, ConfigsLocal, ConfigsDev, ConfigsProduction } from "./utils/configs"
+import { AuthToken } from "./utils/authToken";
+import { VentlyPlatforms } from "./VentlyPlatforms";
 
 export class VentlyClient {
     static readonly Auth = new AuthApi();
@@ -24,10 +26,16 @@ export class VentlyClient {
     static readonly Posts = new PostsApi();
     static readonly Cities = new CityApi();
     static readonly Payments = new PaymentsApi();
+    static readonly Config = new Configs();
 
-    public static initialize(isWeb: boolean, isMobile: boolean, storage: StorageInterface) {
-        CurrentPlatform.initialize(isWeb, isMobile);
+    public static initialize(platform: VentlyPlatforms, environment: VentlyEnvironments, storage: StorageInterface) {
+        CurrentPlatform.initialize(platform == VentlyPlatforms.Web, platform == VentlyPlatforms.Apple || platform == VentlyPlatforms.Android);
         CurrentStorage.initialize(storage);
+        this.Config.initialize(environment == VentlyEnvironments.Local ? new ConfigsLocal() : environment == VentlyEnvironments.Development ? new ConfigsDev() : new ConfigsProduction());
+    }
+
+    public static async setAuthToken(token: string) {
+        await AuthToken.setToken(token);
     }
 }
 

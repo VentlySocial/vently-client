@@ -31,8 +31,8 @@ export class EventsApi {
     }
 
     // RSVP to an event
-    public async rsvp(eventUuid: string) {
-        return await this.apiClient.putWithoutResponse(`/events/${eventUuid}/rsvps`, {});
+    public async rsvp(eventUuid: string, going: boolean, ticketTierId?: number, stripeTransactionId?: string) {
+        return await this.apiClient.putWithoutResponse(`/events/${eventUuid}/rsvps`, { status: going ? 0 : 1, ticketTierId, stripeTransactionId });
     }
 
     // Gets the RSVPs for an event

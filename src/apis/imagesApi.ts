@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { PresignedUrlResponse } from '../models/presignedResponse';
 import { ApiClient, Service } from '../utils/apiClient';
-import { Configs } from '../utils/configs';
+import { VentlyClient } from '../ventlyClient'
 
 export enum ImageSizes {
   SMALL = 120,
@@ -34,6 +34,6 @@ export class ImagesApi {
   }
 
   public getImageUrl(imageId: string, size: ImageSizes): string {
-    return `${Configs.IMAGE_URL_BASE}/${size}/${imageId}.jpg`;
+    return `${VentlyClient.Config.IMAGE_URL_BASE}/${size}/${imageId}.jpg`;
   }
 };

@@ -1,9 +1,72 @@
+export interface ConfigInterface {
+    readonly ENV: VentlyEnvironments;
+    readonly BASE_URL: string;
+    readonly USER_DATA_SERVICE_PORT: number;
+    readonly EVENTS_SERVICE_PORT: number;
+    readonly IMAGES_SERVICE_PORT: number;
+    readonly NOTIFICATION_SERVICE_PORT: number;
+    readonly CLIENT_VERSION: string;
+    readonly IMAGE_URL_BASE: string;
+}
+
+export enum VentlyEnvironments {
+    Production,
+    Local,
+    Development
+}
+
+export class ConfigsProduction implements ConfigInterface {
+    readonly ENV = VentlyEnvironments.Production;
+    readonly BASE_URL = 'https://api.ventlyapp.com';
+    readonly USER_DATA_SERVICE_PORT = 443;
+    readonly EVENTS_SERVICE_PORT = 443;
+    readonly IMAGES_SERVICE_PORT = 443;
+    readonly NOTIFICATION_SERVICE_PORT = 443;
+    readonly CLIENT_VERSION = '1.0.0';
+    readonly IMAGE_URL_BASE = 'https://images.ventlyapp.com/';
+}
+
+export class ConfigsDev implements ConfigInterface {
+    readonly ENV = VentlyEnvironments.Development;
+    readonly BASE_URL = 'https://dev.ventlyapp.com';
+    readonly USER_DATA_SERVICE_PORT = 443;
+    readonly EVENTS_SERVICE_PORT = 443;
+    readonly IMAGES_SERVICE_PORT = 443;
+    readonly NOTIFICATION_SERVICE_PORT = 443;
+    readonly CLIENT_VERSION = '1.0.0';
+    readonly IMAGE_URL_BASE = 'https://images.dev.ventlyapp.com/';
+}
+
+export class ConfigsLocal implements ConfigInterface {
+    readonly ENV = VentlyEnvironments.Local;
+    readonly BASE_URL = 'http://localhost';
+    readonly USER_DATA_SERVICE_PORT = 3000;
+    readonly EVENTS_SERVICE_PORT = 3001;
+    readonly IMAGES_SERVICE_PORT = 3002;
+    readonly NOTIFICATION_SERVICE_PORT = 3005;
+    readonly CLIENT_VERSION = '1.0.0';
+    readonly IMAGE_URL_BASE = '';
+}
+
 export class Configs {
-    static readonly BASE_URL = 'https://dev.ventlyapp.com';
-    static readonly USER_DATA_SERVICE_PORT = 443;
-    static readonly EVENTS_SERVICE_PORT = 443;
-    static readonly IMAGES_SERVICE_PORT = 443;
-    static readonly NOTIFICATION_SERVICE_PORT = 443;
-    static readonly CLIENT_VERSION = '1.0.0';
-    static readonly IMAGE_URL_BASE = 'https://images.dev.ventlyapp.com/';
+
+    ENV: VentlyEnvironments = VentlyEnvironments.Local;
+    BASE_URL: string = "http://localhost";
+    USER_DATA_SERVICE_PORT: number = 3000;
+    EVENTS_SERVICE_PORT: number = 3001;
+    IMAGES_SERVICE_PORT: number = 3002;
+    NOTIFICATION_SERVICE_PORT: number = 3005;
+    CLIENT_VERSION: string = "1.0.0";
+    IMAGE_URL_BASE: string = "";
+
+    initialize(config: ConfigInterface) {
+        this.ENV = config.ENV;
+        this.BASE_URL = config.BASE_URL;
+        this.USER_DATA_SERVICE_PORT = config.USER_DATA_SERVICE_PORT;
+        this.EVENTS_SERVICE_PORT = config.EVENTS_SERVICE_PORT;
+        this.IMAGES_SERVICE_PORT = config.IMAGES_SERVICE_PORT;
+        this.NOTIFICATION_SERVICE_PORT = config.NOTIFICATION_SERVICE_PORT;
+        this.CLIENT_VERSION = config.CLIENT_VERSION;
+        this.IMAGE_URL_BASE = config.IMAGE_URL_BASE;
+    }
 }
