@@ -1,17 +1,24 @@
 import { ConfirmAuthResponse } from "../models/confirmAuthResponse";
 import { AuthToken } from "../utils/authToken";
-import { ApiClient, Service } from "../utils/apiClient";
+import { Service } from "../utils/apiClient";
 import { PushToken } from "../utils/pushToken";
 import { VentlyClient } from "../ventlyClient";
 import { CurrentPlatform } from "../utils/currentPlatform";
 import { Platforms } from "./notificationsApi";
 import { SignInResult } from "../models/signInResuilt";
+import { BehaviorSubject } from 'rxjs';
+import { VentlyObservable } from "../utils/ventlyObservable";
+import { BaseApi } from "./baseApi";
 
-export class AuthApi {
-    private apiClient: ApiClient;
-
+export class AuthApi extends BaseApi {
     constructor() {
-        this.apiClient = new ApiClient(Service.USER_DATA);
+        super(Service.USER_DATA);
+    }
+
+    public readonly loggedIn = new VentlyObservable<boolean>(false);
+
+    public async setup(): Promise<void> {
+        this.loggedIn.value = await AuthToken.isAuthenticated();
     }
 
     /// Sign in with phone number
@@ -40,5 +47,14 @@ export class AuthApi {
 
     public async signOut() {
         await AuthToken.removeToken();
+        this.loggedIn.value = false;
+    }
+
+    public async isLoggedIn() {
+        const isAuthenticated = await AuthToken.isAuthenticated();
+        this.loggedIn.value = isAuthenticated;
+        return isAuthenticated;
     }
 }
+
+export default new AuthApi();

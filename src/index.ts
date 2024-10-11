@@ -35,3 +35,4 @@ export { NotificationsApi } from "./apis/notificationsApi";
 export { PaymentsApi } from "./apis/paymentsApi";
 export { VentlyPlatforms } from "./VentlyPlatforms";
 export { VentlyEnvironments } from "./utils/configs";
+export { ImageUploadResponse } from "./models/imageUploadResponse";

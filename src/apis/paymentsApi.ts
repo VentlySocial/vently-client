@@ -1,12 +1,15 @@
 import { ApiClient, Service } from '../utils/apiClient';
 import { TicketTier } from '../models/ticketTier';
 import { Currency } from '../models/currency';
+import BaseApi from './baseApi';
 
-export class PaymentsApi {
-    private apiClient: ApiClient;
-
+export class PaymentsApi extends BaseApi {
     constructor() {
-        this.apiClient = new ApiClient(Service.EVENTS);
+        super(Service.EVENTS);
+    }
+
+    public async setup(): Promise<void> {
+        // No setup needed
     }
 
     public async createTicketTier(eventUuid: string, ticketTierData: Partial<TicketTier>): Promise<TicketTier> {

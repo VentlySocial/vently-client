@@ -3,11 +3,15 @@ import { NewEvent } from "../models/newEvent";
 import { Event } from "../models/event";
 import { RsvpRequest } from "../models/rsvpRequest";
 import { SimpleUser } from "../models/simpleUser";
-export class EventsApi {
-    private apiClient: ApiClient;
+import BaseApi from "./baseApi";
 
+export class EventsApi extends BaseApi {
     constructor() {
-        this.apiClient = new ApiClient(Service.EVENTS);
+        super(Service.EVENTS);
+    }
+
+    public async setup(): Promise<void> {
+        // No setup needed
     }
 
     // Creates a new event
@@ -96,8 +100,21 @@ export class EventsApi {
         return await this.getEvents({ ...params, hosting: true, past: true }, abortController);
     }
 
+    public async getPublicEvents(params: {
+        limit?: number;
+        offset?: number;
+        categoryId?: number;
+        keyword?: string;
+        cityId?: string;
+        latitude?: number;
+        longitude?: number;
+        radius?: number;
+    }, abortController?: AbortController): Promise<Event[] | null> {
+        return await this.getEvents({ ...params, attending: false, hosting: false }, abortController);
+    }
+
     // Gets events
-    public async getEvents(params: {
+    private async getEvents(params: {
         limit?: number;
         offset?: number;
         attending?: boolean;
@@ -106,6 +123,9 @@ export class EventsApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
+        latitude?: number;
+        longitude?: number;
+        radius?: number;
     }, abortController?: AbortController): Promise<Event[] | null> {
         const queryParams = new URLSearchParams();
         Object.entries(params).forEach(([key, value]) => {

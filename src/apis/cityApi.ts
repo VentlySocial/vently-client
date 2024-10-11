@@ -1,12 +1,15 @@
 import { ApiClient, Service } from '../utils/apiClient';
 import { City } from '../models/city';
 import { Point } from '../models/point';
+import BaseApi from './baseApi';
 
-export class CityApi {
-    private apiClient: ApiClient;
-
+export class CityApi extends BaseApi {
     constructor() {
-        this.apiClient = new ApiClient(Service.EVENTS);
+        super(Service.EVENTS);
+    }
+
+    public async setup(): Promise<void> {
+        // No setup needed
     }
 
     public async getCityById(uuid: string, abortController?: AbortController): Promise<City | null> {

@@ -2,17 +2,30 @@ import { SimpleUser } from "../models/simpleUser";
 import { UpdateUser } from "../models/updateUser";
 import { UserResponse } from "../models/userResponse";
 import { ApiClient, Service } from "../utils/apiClient";
+import { LocalCache } from "../utils/localCache";
+import { VentlyObservable } from "../utils/ventlyObservable";
+import BaseApi from "./baseApi";
 
-export class UsersApi {
-    private apiClient: ApiClient;
-
+export class UsersApi extends BaseApi {
     constructor() {
-        this.apiClient = new ApiClient(Service.USER_DATA);
+        super(Service.USER_DATA);
+    }
+
+    public readonly currentUser = new VentlyObservable<UserResponse | null>(null);
+
+    public async setup(): Promise<void> {
+        const cachedUser = await LocalCache.getItem<UserResponse>(`current-user`);
+        if (cachedUser) {
+            this.currentUser.value = cachedUser;
+        }
     }
 
     // Saves the current user's profile data
     public async updateUser(updateData: UpdateUser): Promise<UserResponse> {
-        return await this.apiClient.put('/me', updateData);
+        const user = await this.apiClient.put<UserResponse>('/me', updateData);
+        this.currentUser.value = user;
+        await LocalCache.cacheItem(`current-user`, user);
+        return user;
     }
 
     // Deactivates the current user
@@ -27,7 +40,10 @@ export class UsersApi {
 
     // Gets the current user's profile
     public async getCurrentUser(abortController?: AbortController): Promise<UserResponse | null> {
-        return await this.apiClient.get<UserResponse>('/me', abortController);
+        const user = await this.apiClient.get<UserResponse>('/me', abortController);
+        this.currentUser.value = user;
+        await LocalCache.cacheItem(`current-user`, user);
+        return user;
     }
 
     // Gets users that are following a given user

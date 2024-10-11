@@ -2,12 +2,15 @@ import { ApiClient, Service } from "../utils/apiClient";
 import { NewOrganization } from "../models/newOrganization";
 import { Organization } from "../models/organization";
 import { SimpleUser } from "../models/simpleUser";
+import BaseApi from "./baseApi";
 
-export class OrganizationsApi {
-    private apiClient: ApiClient;
-
+export class OrganizationsApi extends BaseApi {
     constructor() {
-        this.apiClient = new ApiClient(Service.USER_DATA);
+        super(Service.USER_DATA);
+    }
+
+    public async setup(): Promise<void> {
+        // No setup needed
     }
 
     public async createOrganization(newOrganization: Partial<NewOrganization>): Promise<Organization> {

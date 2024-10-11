@@ -2,38 +2,54 @@ import axios from 'axios';
 import { PresignedUrlResponse } from '../models/presignedResponse';
 import { ApiClient, Service } from '../utils/apiClient';
 import { VentlyClient } from '../ventlyClient'
+import BaseApi from './baseApi';
+import { generateBlurHash } from '../utils/imageBlur';
+import { ImageUploadResponse } from '../models/imageUploadResponse';
 
 export enum ImageSizes {
   SMALL = 120,
-  MEDIUM = 320,
-  LARGE = 640,
+  MEDIUM = 240,
+  LARGE = 680,
   XLARGE = 1280,
 }
-export class ImagesApi {
-  private apiClient: ApiClient;
-
+export class ImagesApi extends BaseApi {
   constructor() {
-    this.apiClient = new ApiClient(Service.IMAGES);
+    super(Service.IMAGES);
+  }
+
+  public async setup(): Promise<void> {
+    // No setup needed
   }
 
   public async getPresignedUrl(fileExtension: string): Promise<PresignedUrlResponse | null> {
     return await this.apiClient.get<PresignedUrlResponse>(`/images/upload?ext=${fileExtension}`);
   }
 
-  public async uploadImage(image: Blob): Promise<string | null> {
-    const presignedUrlResponse = await this.getPresignedUrl(image.type.split('/')[1]);
+  public async uploadImage(image: Blob): Promise<ImageUploadResponse | null> {
+    try {
+    const fileExt = image.type.split('/')[1];
+    const presignedUrlResponse = await this.getPresignedUrl(fileExt);
     if (presignedUrlResponse) {
       await axios.put(presignedUrlResponse.url, image, {
         headers: {
           'Content-Type': image.type,
         },
       });
-      return presignedUrlResponse.uuid;
+      return {
+        url: presignedUrlResponse.url,
+        uuid: presignedUrlResponse.uuid,
+        blurHash: await generateBlurHash(image),
+      };
+      }
+    } catch (error) {
+      console.error(error);
     }
     return null;
   }
 
   public getImageUrl(imageId: string, size: ImageSizes): string {
-    return `${VentlyClient.Config.IMAGE_URL_BASE}/${size}/${imageId}.jpg`;
+    return `${VentlyClient.Config.IMAGE_URL_BASE}${size}/${imageId}`;
   }
 };
+
+export default new ImagesApi();

@@ -28,10 +28,21 @@ export class VentlyClient {
     static readonly Payments = new PaymentsApi();
     static readonly Config = new Configs();
 
-    public static initialize(platform: VentlyPlatforms, environment: VentlyEnvironments, storage: StorageInterface) {
+    public static async initialize(platform: VentlyPlatforms, environment: VentlyEnvironments, storage: StorageInterface) {
         CurrentPlatform.initialize(platform == VentlyPlatforms.Web, platform == VentlyPlatforms.Apple || platform == VentlyPlatforms.Android);
         CurrentStorage.initialize(storage);
         this.Config.initialize(environment == VentlyEnvironments.Local ? new ConfigsLocal() : environment == VentlyEnvironments.Development ? new ConfigsDev() : new ConfigsProduction());
+
+        await this.Auth.setup();
+        await this.Categories.setup();
+        await this.Users.setup();
+        await this.Organizations.setup();
+        await this.Events.setup();
+        await this.Images.setup();
+        await this.Notifications.setup();
+        await this.Posts.setup();
+        await this.Cities.setup();
+        await this.Payments.setup();
     }
 
     public static async setAuthToken(token: string) {

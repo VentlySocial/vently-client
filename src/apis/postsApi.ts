@@ -1,12 +1,15 @@
 import { ApiClient, Service } from '../utils/apiClient';
 import { Post } from '../models/post';
 import { NewPost } from '../models/newPost';
+import BaseApi from './baseApi';
 
-export class PostsApi {
-    private apiClient: ApiClient;
-
+export class PostsApi extends BaseApi {
     constructor() {
-        this.apiClient = new ApiClient(Service.EVENTS);
+        super(Service.EVENTS);
+    }
+
+    public async setup(): Promise<void> {
+        // No setup needed
     }
 
     public async createCityPost(cityUuid: string, newPost: NewPost): Promise<Post> {
