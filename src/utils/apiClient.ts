@@ -44,9 +44,9 @@ export class ApiClient {
         return `${VentlyClient.Config.BASE_URL}:${port}`;
     }
 
-    private async populateHeaders() {
-        if (await AuthToken.isAuthenticated()) {
-            this.axiosInstance.defaults.headers['Authorization'] = `Bearer ${await AuthToken.getToken()}`;
+    private populateHeaders() {
+        if (AuthToken.isAuthenticated()) {
+            this.axiosInstance.defaults.headers['Authorization'] = `Bearer ${AuthToken.getToken()}`;
         } else {
             delete this.axiosInstance.defaults.headers['Authorization'];
         }
@@ -57,7 +57,7 @@ export class ApiClient {
     public async get<T>(path: string, abortController?: AbortController): Promise<T | null> {
 
         try {
-            await this.populateHeaders();
+            this.populateHeaders();
 
             const response = await this.axiosInstance.get<any, AxiosResponse<T>>(this.getBaseUrl() + path, { signal: abortController?.signal });
 
@@ -80,7 +80,7 @@ export class ApiClient {
 
     public async post<T>(path: string, data: any): Promise<T> {
 
-        await this.populateHeaders();
+        this.populateHeaders();
 
         const response = await this.axiosInstance.post<any, AxiosResponse<T>>(this.getBaseUrl() + path, data);
 
@@ -96,7 +96,7 @@ export class ApiClient {
 
     public async postWithoutResponse(path: string, data: any) {
 
-        await this.populateHeaders();
+        this.populateHeaders();
 
         const response = await this.axiosInstance.post(this.getBaseUrl() + path, data);
 
@@ -110,7 +110,7 @@ export class ApiClient {
 
     public async put<T>(path: string, data: any): Promise<T> {
 
-        await this.populateHeaders();
+        this.populateHeaders();
 
         const response = await this.axiosInstance.put<any, AxiosResponse<T>>(this.getBaseUrl() + path, data);
 
@@ -126,7 +126,7 @@ export class ApiClient {
 
     public async putWithoutResponse(path: string, data: any) {
 
-        await this.populateHeaders();
+        this.populateHeaders();
 
         const response = await this.axiosInstance.put(this.getBaseUrl() + path, data);
 
@@ -140,7 +140,7 @@ export class ApiClient {
 
     public async delete(path: string, data: any) {
 
-        await this.populateHeaders();
+        this.populateHeaders();
 
         const response = await this.axiosInstance.delete(this.getBaseUrl() + path, data);
 

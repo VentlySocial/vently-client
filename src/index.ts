@@ -8,7 +8,7 @@ export { SimpleUser } from "./models/simpleUser";
 export { Social } from "./models/social";
 export { UserResponse } from "./models/userResponse";
 export { Event } from "./models/event";
-export { NewEvent, RSVPType, EventVisibility } from "./models/newEvent";
+export { NewEvent} from "./models/newEvent";
 export { NewOrganization } from "./models/newOrganization";
 export { Organization } from "./models/organization";
 export { City } from "./models/city";

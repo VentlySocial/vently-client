@@ -1,5 +1,3 @@
-import { EventVisibility } from "./newEvent";
-
 import { Point } from "./point";
 
 export interface Event {
@@ -16,7 +14,7 @@ export interface Event {
     eventInvitationTypeId: number;
     start: Date;
     end: Date;
-    visibility: EventVisibility;
+    visibility: number;
     language: string;
     categoryId: number;
     rsvp: number;

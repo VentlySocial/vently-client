@@ -17,9 +17,9 @@ export class ImagesApi extends BaseApi {
     super(Service.IMAGES);
   }
 
-  public async setup(): Promise<void> {
+  public setup() {
     // No setup needed
-  }
+}
 
   public async getPresignedUrl(fileExtension: string): Promise<PresignedUrlResponse | null> {
     return await this.apiClient.get<PresignedUrlResponse>(`/images/upload?ext=${fileExtension}`);

@@ -9,7 +9,7 @@ export class OrganizationsApi extends BaseApi {
         super(Service.USER_DATA);
     }
 
-    public async setup(): Promise<void> {
+    public setup() {
         // No setup needed
     }
 

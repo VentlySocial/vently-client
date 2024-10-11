@@ -14,7 +14,7 @@ export class NotificationsApi extends BaseApi {
         super(Service.NOTIFICATION);
     }
 
-    public async setup(): Promise<void> {
+    public setup() {
         // No setup needed
     }
 

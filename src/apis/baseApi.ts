@@ -8,7 +8,7 @@ export abstract class BaseApi {
         this.apiClient = new ApiClient(service);
     }
 
-    public abstract setup(): Promise<void>;
+    public abstract setup(): void;
 }
 
 export default BaseApi;

@@ -17,8 +17,8 @@ export class AuthApi extends BaseApi {
 
     public readonly loggedIn = new VentlyObservable<boolean>(false);
 
-    public async setup(): Promise<void> {
-        this.loggedIn.value = await AuthToken.isAuthenticated();
+    public setup() {
+        this.loggedIn.value = AuthToken.isAuthenticated();
     }
 
     /// Sign in with phone number

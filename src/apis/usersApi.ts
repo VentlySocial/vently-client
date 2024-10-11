@@ -13,8 +13,8 @@ export class UsersApi extends BaseApi {
 
     public readonly currentUser = new VentlyObservable<UserResponse | null>(null);
 
-    public async setup(): Promise<void> {
-        const cachedUser = await LocalCache.getItem<UserResponse>(`current-user`);
+    public setup() {
+        const cachedUser = LocalCache.getItem<UserResponse>(`current-user`);
         if (cachedUser) {
             this.currentUser.value = cachedUser;
         }
@@ -24,7 +24,7 @@ export class UsersApi extends BaseApi {
     public async updateUser(updateData: UpdateUser): Promise<UserResponse> {
         const user = await this.apiClient.put<UserResponse>('/me', updateData);
         this.currentUser.value = user;
-        await LocalCache.cacheItem(`current-user`, user);
+        LocalCache.cacheItem(`current-user`, user);
         return user;
     }
 
@@ -42,7 +42,7 @@ export class UsersApi extends BaseApi {
     public async getCurrentUser(abortController?: AbortController): Promise<UserResponse | null> {
         const user = await this.apiClient.get<UserResponse>('/me', abortController);
         this.currentUser.value = user;
-        await LocalCache.cacheItem(`current-user`, user);
+        LocalCache.cacheItem(`current-user`, user);
         return user;
     }
 

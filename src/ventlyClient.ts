@@ -33,20 +33,20 @@ export class VentlyClient {
         CurrentStorage.initialize(storage);
         this.Config.initialize(environment == VentlyEnvironments.Local ? new ConfigsLocal() : environment == VentlyEnvironments.Development ? new ConfigsDev() : new ConfigsProduction());
 
-        await this.Auth.setup();
-        await this.Categories.setup();
-        await this.Users.setup();
-        await this.Organizations.setup();
-        await this.Events.setup();
-        await this.Images.setup();
-        await this.Notifications.setup();
-        await this.Posts.setup();
-        await this.Cities.setup();
-        await this.Payments.setup();
+        this.Auth.setup();
+        this.Categories.setup();
+        this.Users.setup();
+        this.Organizations.setup();
+        this.Events.setup();
+        this.Images.setup();
+        this.Notifications.setup();
+        this.Posts.setup();
+        this.Cities.setup();
+        this.Payments.setup();
     }
 
-    public static async setAuthToken(token: string) {
-        await AuthToken.setToken(token);
+    public static setAuthToken(token: string) {
+        AuthToken.setToken(token);
     }
 }
 

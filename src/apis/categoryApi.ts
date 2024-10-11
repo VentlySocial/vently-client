@@ -7,7 +7,7 @@ export class CategoryApi extends BaseApi {
         super(Service.EVENTS);
     }
 
-    public async setup(): Promise<void> {
+    public setup() {
         // No setup needed
     }
 

@@ -1,12 +1,12 @@
 import { CurrentStorage } from "./currentStorage";
 
 export class PushToken {
-    public static async getToken(): Promise<string | null> {
-        return await CurrentStorage.getStorage().getItem("pushToken");
+    public static getToken(): string | null {
+        return CurrentStorage.getStorage().getItem("pushToken");
     }
 
-    public static async setToken(token: string) {
-        await CurrentStorage.getStorage().setItem("pushToken", token);
+    public static setToken(token: string) {
+        CurrentStorage.getStorage().setItem("pushToken", token);
     }
 }
 
