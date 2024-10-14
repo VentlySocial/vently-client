@@ -62,6 +62,7 @@ export class EventsApi extends BaseApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
+        userId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         return await this.getEvents({ ...params, attending: true }, abortController);
     }
@@ -73,6 +74,7 @@ export class EventsApi extends BaseApi {
         categoryId?: number;
         keyword?: string;
         cityId?: string;
+        userId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         return await this.getEvents({ ...params, attending: true, past: true }, abortController);
     }
@@ -85,6 +87,7 @@ export class EventsApi extends BaseApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
+        userId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         return await this.getEvents({ ...params, hosting: true }, abortController);
     }
@@ -96,6 +99,7 @@ export class EventsApi extends BaseApi {
         categoryId?: number;
         keyword?: string;
         cityId?: string;
+        userId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         return await this.getEvents({ ...params, hosting: true, past: true }, abortController);
     }
@@ -126,6 +130,7 @@ export class EventsApi extends BaseApi {
         latitude?: number;
         longitude?: number;
         radius?: number;
+        userId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         const queryParams = new URLSearchParams();
         Object.entries(params).forEach(([key, value]) => {
