@@ -2,14 +2,30 @@ import { ApiClient, Service } from '../utils/apiClient.js';
 import { City } from '../models/city.js';
 import { Point } from '../models/point.js';
 import BaseApi from './baseApi.js';
+import { VentlyObservable } from '../utils/ventlyObservable.js';
+import { LocalCache } from '../utils/localCache.js';
 
 export class CityApi extends BaseApi {
     constructor() {
         super(Service.EVENTS);
     }
 
+    public readonly currentCity = new VentlyObservable<City | null>(null);
+
     public setup() {
-        // No setup needed
+        const cachedCity = LocalCache.getItem<City>(`current-city`);
+        if (cachedCity) {
+            this.currentCity.value = cachedCity;
+        }
+    }
+
+    public setCurrentCity(city: City) {
+        this.currentCity.value = city;
+        LocalCache.cacheItem(`current-city`, city);
+    }
+
+    public getCurrentCity(): City | null {
+        return this.currentCity.value;
     }
 
     public async getCityById(uuid: string, abortController?: AbortController): Promise<City | null> {
@@ -21,7 +37,10 @@ export class CityApi extends BaseApi {
     }
 
     public async getCityByLocation(location: Point, abortController?: AbortController): Promise<City | null> {
-        return await this.apiClient.get<City>(`/cities?latitude=${location.coordinates[0]}&longitude=${location.coordinates[1]}`, abortController);
+        const city = await this.apiClient.get<City>(`/cities?latitude=${location.coordinates[0]}&longitude=${location.coordinates[1]}`, abortController);
+        this.currentCity.value = city;
+        LocalCache.cacheItem(`current-city`, city);
+        return city;
     }
 
     public async getDefaultCity(abortController?: AbortController): Promise<City | null> {
