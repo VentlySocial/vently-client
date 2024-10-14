@@ -62,7 +62,6 @@ export class EventsApi extends BaseApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
-        userId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         return await this.getEvents({ ...params, attending: true }, abortController);
     }
@@ -74,7 +73,6 @@ export class EventsApi extends BaseApi {
         categoryId?: number;
         keyword?: string;
         cityId?: string;
-        userId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         return await this.getEvents({ ...params, attending: true, past: true }, abortController);
     }
@@ -87,7 +85,6 @@ export class EventsApi extends BaseApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
-        userId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         return await this.getEvents({ ...params, hosting: true }, abortController);
     }
@@ -99,7 +96,6 @@ export class EventsApi extends BaseApi {
         categoryId?: number;
         keyword?: string;
         cityId?: string;
-        userId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         return await this.getEvents({ ...params, hosting: true, past: true }, abortController);
     }
@@ -113,6 +109,22 @@ export class EventsApi extends BaseApi {
         latitude?: number;
         longitude?: number;
         radius?: number;
+    }, abortController?: AbortController): Promise<Event[] | null> {
+        return await this.getEvents({ ...params, attending: false, hosting: false }, abortController);
+    }
+
+    public async getPublicEventsForUser(params: {
+        limit?: number;
+        offset?: number;
+        userId?: string;
+    }, abortController?: AbortController): Promise<Event[] | null> {
+        return await this.getEvents({ ...params, attending: false, hosting: false }, abortController);
+    }
+
+    public async getPublicEventsForOrganization(params: {
+        limit?: number;
+        offset?: number;
+        organizationId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
         return await this.getEvents({ ...params, attending: false, hosting: false }, abortController);
     }
@@ -139,6 +151,32 @@ export class EventsApi extends BaseApi {
             }
         });
         return await this.apiClient.get(`/events?${queryParams.toString()}`, abortController);
+    }
+
+    private async _getPublicEventsForUser(userId: string,params: {
+        limit?: number;
+        offset?: number;
+    }, abortController?: AbortController): Promise<Event[] | null> {
+        const queryParams = new URLSearchParams();
+        Object.entries(params).forEach(([key, value]) => {
+            if (value !== undefined) {
+                queryParams.append(key, value.toString());
+            }
+        });
+        return await this.apiClient.get(`/users/${userId}/events?${queryParams.toString()}`, abortController);
+    }
+
+    private async _getPublicEventsForOrganization(organizationId: string,params: {
+        limit?: number;
+        offset?: number;
+    }, abortController?: AbortController): Promise<Event[] | null> {
+        const queryParams = new URLSearchParams();
+        Object.entries(params).forEach(([key, value]) => {
+            if (value !== undefined) {
+                queryParams.append(key, value.toString());
+            }
+        });
+        return await this.apiClient.get(`/organizations/${organizationId}/events?${queryParams.toString()}`, abortController);
     }
 }
 

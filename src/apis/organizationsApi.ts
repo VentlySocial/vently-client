@@ -33,8 +33,8 @@ export class OrganizationsApi extends BaseApi {
         return await this.apiClient.delete(`/organizations/${uuid}`, {});
     }
 
-    public async getAllOrganizations(abortController?: AbortController): Promise<Organization[] | null> {
-        return await this.apiClient.get('/organizations', abortController);
+    public async getAllOrganizationsForCity(cityId: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<Organization[] | null> {
+        return await this.apiClient.get(`/organizations?cityId=${cityId}&limit=${limit}&offset=${offset}`, abortController);
     }
 
     public async followOrganization(uuid: string): Promise<void> {
