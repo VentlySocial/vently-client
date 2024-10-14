@@ -1,9 +1,9 @@
-import { ApiClient, Service } from "../utils/apiClient";
-import { NewEvent } from "../models/newEvent";
-import { Event } from "../models/event";
-import { RsvpRequest } from "../models/rsvpRequest";
-import { SimpleUser } from "../models/simpleUser";
-import BaseApi from "./baseApi";
+import { ApiClient, Service } from "../utils/apiClient.js";
+import { NewEvent } from "../models/newEvent.js";
+import { Event } from "../models/event.js";
+import { RsvpRequest } from "../models/rsvpRequest.js";
+import { SimpleUser } from "../models/simpleUser.js";
+import BaseApi from "./baseApi.js";
 
 export class EventsApi extends BaseApi {
     constructor() {

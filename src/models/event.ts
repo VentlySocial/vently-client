@@ -1,4 +1,6 @@
-import { Point } from "./point";
+import { Point } from "./point.js";
+import { SimpleCohost } from "./simpleCohost.js";
+import { Photo } from "./photo.js";
 
 export interface Event {
     id: string;
@@ -19,4 +21,6 @@ export interface Event {
     categoryId: number;
     rsvp: number;
     hasUserRsvpd: boolean;
+    hosts: SimpleCohost[];
+    rsvpPhotos: Photo[];
 }

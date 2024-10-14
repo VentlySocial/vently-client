@@ -1,4 +1,4 @@
-import { Social } from "./social";
+import { Social } from "./social.js";
 
 export interface UpdateUser {
     firstName?: string;

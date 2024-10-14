@@ -1,7 +1,7 @@
-import { ApiClient, Service } from '../utils/apiClient';
-import { Post } from '../models/post';
-import { NewPost } from '../models/newPost';
-import BaseApi from './baseApi';
+import { ApiClient, Service } from '../utils/apiClient.js';
+import { Post } from '../models/post.js';
+import { NewPost } from '../models/newPost.js';
+import BaseApi from './baseApi.js';
 
 export class PostsApi extends BaseApi {
     constructor() {

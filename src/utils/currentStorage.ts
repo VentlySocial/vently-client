@@ -1,4 +1,4 @@
-import { StorageInterface } from './storageInterface';
+import { StorageInterface } from './storageInterface.js';
 
 export class CurrentStorage {
   private static storage: StorageInterface;

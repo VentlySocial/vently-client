@@ -1,7 +1,7 @@
-import { ApiClient, Service } from '../utils/apiClient';
-import { PushToken } from '../utils/pushToken';
-import { AuthToken } from '../utils/authToken';
-import BaseApi from './baseApi';
+import { ApiClient, Service } from '../utils/apiClient.js';
+import { PushToken } from '../utils/pushToken.js';
+import { AuthToken } from '../utils/authToken.js';
+import BaseApi from './baseApi.js';
 
 export enum Platforms {
     IOS = 1,

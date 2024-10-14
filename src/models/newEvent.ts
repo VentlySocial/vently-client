@@ -1,6 +1,5 @@
-import { Type } from 'class-transformer';
-import { Point } from './point';
-import { TicketTier } from './ticketTier';
+import { Point } from './point.js';
+import { TicketTier } from './ticketTier.js';
 
 export interface NewEvent {
   name: string;

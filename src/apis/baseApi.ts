@@ -1,4 +1,4 @@
-import { ApiClient, Service } from "../utils/apiClient";
+import { ApiClient, Service } from "../utils/apiClient.js";
 
 
 export abstract class BaseApi {

@@ -1,8 +1,8 @@
-import { ApiClient, Service } from "../utils/apiClient";
-import { NewOrganization } from "../models/newOrganization";
-import { Organization } from "../models/organization";
-import { SimpleUser } from "../models/simpleUser";
-import BaseApi from "./baseApi";
+import { ApiClient, Service } from "../utils/apiClient.js";
+import { NewOrganization } from "../models/newOrganization.js";
+import { Organization } from "../models/organization.js";
+import { SimpleUser } from "../models/simpleUser.js";
+import BaseApi from "./baseApi.js";
 
 export class OrganizationsApi extends BaseApi {
     constructor() {

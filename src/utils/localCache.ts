@@ -1,4 +1,4 @@
-import { CurrentStorage } from "./currentStorage";
+import { CurrentStorage } from "./currentStorage.js";
 
 export class LocalCache {
     public static getItem<T>(key: string): T | null {

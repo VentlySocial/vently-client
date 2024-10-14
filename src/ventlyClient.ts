@@ -1,19 +1,19 @@
-import { AuthApi } from "./apis/authApi";
-import { CategoryApi } from "./apis/categoryApi";
-import { EventsApi } from "./apis/eventsApi";
-import { ImagesApi } from "./apis/imagesApi";
-import { NotificationsApi } from "./apis/notificationsApi";
-import { OrganizationsApi } from "./apis/organizationsApi";
-import { PostsApi } from "./apis/postsApi";
-import { UsersApi } from "./apis/usersApi";
-import { CityApi } from "./apis/cityApi";
-import { PaymentsApi } from "./apis/paymentsApi";
-import { CurrentPlatform } from "./utils/currentPlatform";
-import { CurrentStorage } from "./utils/currentStorage";
-import { StorageInterface } from "./utils/storageInterface";
-import { Configs, ConfigInterface, VentlyEnvironments, ConfigsLocal, ConfigsDev, ConfigsProduction } from "./utils/configs"
-import { AuthToken } from "./utils/authToken";
-import { VentlyPlatforms } from "./VentlyPlatforms";
+import { AuthApi } from "./apis/authApi.js";
+import { CategoryApi } from "./apis/categoryApi.js";
+import { EventsApi } from "./apis/eventsApi.js";
+import { ImagesApi } from "./apis/imagesApi.js";
+import { NotificationsApi } from "./apis/notificationsApi.js";
+import { OrganizationsApi } from "./apis/organizationsApi.js";
+import { PostsApi } from "./apis/postsApi.js";
+import { UsersApi } from "./apis/usersApi.js";
+import { CityApi } from "./apis/cityApi.js";
+import { PaymentsApi } from "./apis/paymentsApi.js";
+import { CurrentPlatform } from "./utils/currentPlatform.js";
+import { CurrentStorage } from "./utils/currentStorage.js";
+import { StorageInterface } from "./utils/storageInterface.js";
+import { Configs, ConfigInterface, VentlyEnvironments, ConfigsLocal, ConfigsDev, ConfigsProduction } from "./utils/configs.js"
+import { AuthToken } from "./utils/authToken.js";
+import { VentlyPlatforms } from "./VentlyPlatforms.js";
 
 export class VentlyClient {
     static readonly Auth = new AuthApi();

@@ -1,7 +1,7 @@
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
-import { Configs } from './configs';
-import { AuthToken } from './authToken';
-import { VentlyClient } from '../ventlyClient'
+import { Configs } from './configs.js';
+import { AuthToken } from './authToken.js';
+import { VentlyClient } from '../ventlyClient.js'
 
 export enum Service {
     USER_DATA = 'userData',

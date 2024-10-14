@@ -1,5 +1,5 @@
-import { Point } from "./point";
-import { Social } from "./social";
+import { Point } from "./point.js";
+import { Social } from "./social.js";
 
 export interface NewOrganization {
     name: string;

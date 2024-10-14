@@ -1,7 +1,7 @@
-import { ApiClient, Service } from '../utils/apiClient';
-import { City } from '../models/city';
-import { Point } from '../models/point';
-import BaseApi from './baseApi';
+import { ApiClient, Service } from '../utils/apiClient.js';
+import { City } from '../models/city.js';
+import { Point } from '../models/point.js';
+import BaseApi from './baseApi.js';
 
 export class CityApi extends BaseApi {
     constructor() {

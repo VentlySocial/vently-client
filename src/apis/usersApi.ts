@@ -1,10 +1,10 @@
-import { SimpleUser } from "../models/simpleUser";
-import { UpdateUser } from "../models/updateUser";
-import { UserResponse } from "../models/userResponse";
-import { ApiClient, Service } from "../utils/apiClient";
-import { LocalCache } from "../utils/localCache";
-import { VentlyObservable } from "../utils/ventlyObservable";
-import BaseApi from "./baseApi";
+import { SimpleUser } from "../models/simpleUser.js";
+import { UpdateUser } from "../models/updateUser.js";
+import { UserResponse } from "../models/userResponse.js";
+import { ApiClient, Service } from "../utils/apiClient.js";
+import { LocalCache } from "../utils/localCache.js";
+import { VentlyObservable } from "../utils/ventlyObservable.js";
+import BaseApi from "./baseApi.js";
 
 export class UsersApi extends BaseApi {
     constructor() {
@@ -59,6 +59,14 @@ export class UsersApi extends BaseApi {
     // Follows a user
     public async followUser(uuid: string) {
         return await this.apiClient.postWithoutResponse('/me/following', { followingId: uuid });
+    }
+
+    public async getCurrentUserFollowers(abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get<SimpleUser[]>(`/users/${this.currentUser.value?.uuid}/followers`, abortController);
+    }
+
+    public async getCurrentUserFollowing(abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get<SimpleUser[]>(`/users/${this.currentUser.value?.uuid}/following`, abortController);
     }
 
     // Unfollows a user

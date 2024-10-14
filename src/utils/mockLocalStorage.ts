@@ -1,4 +1,4 @@
-import { StorageInterface } from './storageInterface';
+import { StorageInterface } from './storageInterface.js';
 
 export class MockLocalStorage implements StorageInterface {
 

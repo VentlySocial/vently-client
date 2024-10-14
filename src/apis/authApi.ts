@@ -1,14 +1,14 @@
-import { ConfirmAuthResponse } from "../models/confirmAuthResponse";
-import { AuthToken } from "../utils/authToken";
-import { Service } from "../utils/apiClient";
-import { PushToken } from "../utils/pushToken";
-import { VentlyClient } from "../ventlyClient";
-import { CurrentPlatform } from "../utils/currentPlatform";
-import { Platforms } from "./notificationsApi";
-import { SignInResult } from "../models/signInResuilt";
+import { ConfirmAuthResponse } from "../models/confirmAuthResponse.js";
+import { AuthToken } from "../utils/authToken.js";
+import { Service } from "../utils/apiClient.js";
+import { PushToken } from "../utils/pushToken.js";
+import { VentlyClient } from "../ventlyClient.js";
+import { CurrentPlatform } from "../utils/currentPlatform.js";
+import { Platforms } from "./notificationsApi.js";
+import { SignInResult } from "../models/signInResuilt.js";
 import { BehaviorSubject } from 'rxjs';
-import { VentlyObservable } from "../utils/ventlyObservable";
-import { BaseApi } from "./baseApi";
+import { VentlyObservable } from "../utils/ventlyObservable.js";
+import { BaseApi } from "./baseApi.js";
 
 export class AuthApi extends BaseApi {
     constructor() {

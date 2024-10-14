@@ -1,7 +1,7 @@
-import { ApiClient, Service } from '../utils/apiClient';
-import { TicketTier } from '../models/ticketTier';
-import { Currency } from '../models/currency';
-import BaseApi from './baseApi';
+import { ApiClient, Service } from '../utils/apiClient.js';
+import { TicketTier } from '../models/ticketTier.js';
+import { Currency } from '../models/currency.js';
+import BaseApi from './baseApi.js';
 
 export class PaymentsApi extends BaseApi {
     constructor() {
