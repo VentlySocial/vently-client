@@ -32,8 +32,8 @@ export class CityApi extends BaseApi {
         return await this.apiClient.get<City>(`/cities/${uuid}`, abortController);
     }
 
-    public async getAllCities(limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<City[] | null> {
-        return await this.apiClient.get<City[]>(`/cities?limit=${limit}&offset=${offset}`, abortController);
+    public async getAllCities(limit: number = 10, offset: number = 0, keyword?: string, abortController?: AbortController): Promise<City[] | null> {
+        return await this.apiClient.get<City[]>(`/cities?limit=${limit}&offset=${offset}&keyword=${keyword}`, abortController);
     }
 
     public async getCityByLocation(location: Point, abortController?: AbortController): Promise<City | null> {
