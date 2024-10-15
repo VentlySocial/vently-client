@@ -1,0 +1,135 @@
+import { ServerEventActionParams } from "../models/ventlyNotification";
+import { VentlyNotification } from "../models/ventlyNotification";
+import { VentlyNotificationActionType, VentlyNotificationButton } from "../models/ventlyNotification";
+import { VentlyNotificationButtonActionType } from "../models/ventlyNotification";
+import { VentlyClient } from "../ventlyClient";
+
+export class NotificationService {
+
+    public getButtonsForNotification(notification: VentlyNotification): VentlyNotificationButton[] {
+
+        const buttons: VentlyNotificationButton[] = [];
+
+        if (!notification.actionTypeId) {
+            buttons.push({
+                notification: notification,
+                isPrimary: true,
+                text: 'Clear',
+                actionType: VentlyNotificationButtonActionType.CLEAR_NOTIFICATION,
+                paramId: notification.id
+            });
+        } else {
+            switch (notification.actionTypeId) {
+                case VentlyNotificationActionType.NEW_FOLLOW:
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: true,
+                        text: 'View Profile',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        paramId: notification.actionEntityId
+                    });
+                    break;
+                case VentlyNotificationActionType.NEW_RSVP:
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: true,
+                        text: 'View Event',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        paramId: notification.actionEntityId
+                    });
+                    break;
+                case VentlyNotificationActionType.NEW_RSVP_REQUEST:
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: false,
+                        text: 'View Profile',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        paramId: notification.actionEntityId
+                    });
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: false,
+                        text: 'Approve',
+                        actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
+                        actionParam: ServerEventActionParams.APPROVE_RSVP_REQUEST,
+                        paramId: notification.actionEntityId,
+                        secondaryParamId: notification.secondaryActionEntityId
+                    });
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: false,
+                        text: 'Reject',
+                        actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
+                        actionParam: ServerEventActionParams.REJECT_RSVP_REQUEST,
+                        paramId: notification.actionEntityId,
+                        secondaryParamId: notification.secondaryActionEntityId
+                    });
+                    break;
+                case VentlyNotificationActionType.RSVP_REQUEST_ACCEPTED:
+                case VentlyNotificationActionType.RSVP_REQUEST_REJECTED:
+                case VentlyNotificationActionType.EVENT_UPDATED:
+
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: true,
+                        text: 'View Event',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        paramId: notification.actionEntityId
+                    });
+                    break;
+                case VentlyNotificationActionType.FOLLOWER_EVENT_CREATED:
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: true,
+                        text: 'View Event',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        paramId: notification.actionEntityId
+                    });
+                    break;
+                case VentlyNotificationActionType.FOLLOWER_RSVP:
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: true,
+                        text: 'View Event',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        paramId: notification.actionEntityId
+                    });
+                    break;
+
+                default:
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: true,
+                        text: 'Clear',
+                        actionType: VentlyNotificationButtonActionType.CLEAR_NOTIFICATION,
+                        paramId: notification.id
+                    });
+
+            }
+        }
+
+        return buttons;
+
+
+    }
+    public async processButtonAction(button: VentlyNotificationButton) {
+        switch (button.actionType) {
+            case VentlyNotificationButtonActionType.CLEAR_NOTIFICATION:
+                VentlyClient.Notifications.deleteNotification(button.notification.id);
+                break;
+            case VentlyNotificationButtonActionType.SERVER_EVENT:
+                switch (button.actionParam) {
+                    case ServerEventActionParams.APPROVE_RSVP_REQUEST:
+                        VentlyClient.Events.respondToRsvpRequest(button.paramId!, button.secondaryParamId!, true);
+                        break;
+                    case ServerEventActionParams.REJECT_RSVP_REQUEST:
+                        VentlyClient.Events.respondToRsvpRequest(button.paramId!, button.secondaryParamId!, false);
+                        break;
+                }
+                break;
+        }
+    }
+
+}
+
+export default new NotificationService();

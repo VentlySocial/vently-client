@@ -39,3 +39,8 @@ export { ImageUploadResponse } from "./models/imageUploadResponse.js";
 export { SimpleCohost } from "./models/simpleCohost.js";
 export { Photo } from "./models/photo.js";
 export { SimpleOrganization } from "./models/simpleOrganization.js";
+export { VentlyNotification } from "./models/ventlyNotification.js";
+export { ServerEventActionParams } from "./models/ventlyNotification.js";
+export { VentlyNotificationButton } from "./models/ventlyNotification.js";
+export { VentlyNotificationButtonActionType } from "./models/ventlyNotification.js";
+export { NotificationService } from "./services/notificationServices.js";

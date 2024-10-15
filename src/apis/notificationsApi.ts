@@ -2,6 +2,8 @@ import { ApiClient, Service } from '../utils/apiClient.js';
 import { PushToken } from '../utils/pushToken.js';
 import { AuthToken } from '../utils/authToken.js';
 import BaseApi from './baseApi.js';
+import { VentlyNotification, VentlyNotificationButton } from '../models/ventlyNotification.js';
+import { NotificationService } from '../services/notificationServices.js';
 
 export enum Platforms {
     IOS = 1,
@@ -18,12 +20,25 @@ export class NotificationsApi extends BaseApi {
         // No setup needed
     }
 
-    public async registerPushNotification(platformId: Platforms, token: string){
+    private notificationService = new NotificationService();
+
+    public Services = this.notificationService;
+
+    public async registerPushNotification(platformId: Platforms, token: string) {
 
         PushToken.setToken(token);
         if (await AuthToken.isAuthenticated()) {
             await this.apiClient.postWithoutResponse('/push/register', { platformId, token });
         }
+    }
+
+    public async deleteNotification(notificationId: string) {
+        await this.apiClient.delete(`/notifications/${notificationId}`, {});
+    }
+
+    public async getNotifications(): Promise<VentlyNotification[]> {
+        const notifications = await this.apiClient.get<VentlyNotification[]>('/notifications');
+        return notifications ?? [];
     }
 }
 

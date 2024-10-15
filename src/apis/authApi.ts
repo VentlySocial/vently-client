@@ -39,7 +39,7 @@ export class AuthApi extends BaseApi {
                     VentlyClient.Notifications.registerPushNotification(Platforms.IOS, token);
                 }
             }
-
+            this.loggedIn.value = true;
             return true;
         }
         return false;
