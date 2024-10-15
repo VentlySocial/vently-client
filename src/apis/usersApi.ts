@@ -58,7 +58,7 @@ export class UsersApi extends BaseApi {
 
     // Follows a user
     public async followUser(uuid: string) {
-        return await this.apiClient.postWithoutResponse('/me/following', { followingId: uuid });
+        return await this.apiClient.putWithoutResponse(`/users/${uuid}/followers`, {});
     }
 
     public async getCurrentUserFollowers(abortController?: AbortController): Promise<SimpleUser[] | null> {
