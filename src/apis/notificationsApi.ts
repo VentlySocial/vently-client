@@ -2,8 +2,8 @@ import { ApiClient, Service } from '../utils/apiClient.js';
 import { PushToken } from '../utils/pushToken.js';
 import { AuthToken } from '../utils/authToken.js';
 import BaseApi from './baseApi.js';
-import { VentlyNotification, VentlyNotificationButton } from '../models/ventlyNotification';
-import { NotificationService } from '../services/notificationServices';
+import { VentlyNotification, VentlyNotificationButton } from '../models/ventlyNotification.js';
+import { NotificationService } from '../services/notificationServices.js';
 
 export enum Platforms {
     IOS = 1,
