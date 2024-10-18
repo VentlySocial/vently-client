@@ -15,6 +15,10 @@ export class CategoryApi extends BaseApi {
         return await this.apiClient.get<Category[]>('/categories', abortController);
     }
 
+    public async getCategoryById(uuid: string, abortController?: AbortController): Promise<Category | null> { 
+      return await this.apiClient.get<Category>(`/category/${uuid}`, abortController);
+    }
+
     public getEmojiUnicode(emojiName: string) {
         switch (emojiName) {
           case ":ticket:":

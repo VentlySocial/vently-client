@@ -1,8 +1,8 @@
-import { ServerEventActionParams } from "../models/ventlyNotification";
-import { VentlyNotification } from "../models/ventlyNotification";
-import { VentlyNotificationActionType, VentlyNotificationButton } from "../models/ventlyNotification";
-import { VentlyNotificationButtonActionType } from "../models/ventlyNotification";
-import { VentlyClient } from "../ventlyClient";
+import { ServerEventActionParams } from "../models/ventlyNotification.js";
+import { VentlyNotification } from "../models/ventlyNotification.js";
+import { VentlyNotificationActionType, VentlyNotificationButton } from "../models/ventlyNotification.js";
+import { VentlyNotificationButtonActionType } from "../models/ventlyNotification.js";
+import { VentlyClient } from "../ventlyClient.js";
 
 export class NotificationService {
 
