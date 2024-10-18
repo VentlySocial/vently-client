@@ -1,6 +1,7 @@
 import { Point } from "./point.js";
 import { SimpleCohost } from "./simpleCohost.js";
 import { Photo } from "./photo.js";
+import { SimpleTicketTier } from "./simpleTicketTier.js";
 
 export interface Event {
     id: string;
@@ -17,10 +18,14 @@ export interface Event {
     start: Date;
     end: Date;
     visibility: number;
+    isHost: boolean;
     language: string;
     categoryId: number;
+    categoryName: string;
+    lowestPrice: string;
     rsvp: number;
     hasUserRsvpd: boolean;
     hosts: SimpleCohost[];
     rsvpPhotos: Photo[];
+    ticketTiers: SimpleTicketTier[];
 }

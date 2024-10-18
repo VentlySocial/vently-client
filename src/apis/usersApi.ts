@@ -62,11 +62,11 @@ export class UsersApi extends BaseApi {
     }
 
     public async getCurrentUserFollowers(abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get<SimpleUser[]>(`/users/${this.currentUser.value?.uuid}/followers`, abortController);
+        return await this.apiClient.get<SimpleUser[]>(`/me/followers`, abortController);
     }
 
     public async getCurrentUserFollowing(abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get<SimpleUser[]>(`/users/${this.currentUser.value?.uuid}/following`, abortController);
+        return await this.apiClient.get<SimpleUser[]>(`/me/following`, abortController);
     }
 
     // Unfollows a user

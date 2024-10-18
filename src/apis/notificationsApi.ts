@@ -36,7 +36,7 @@ export class NotificationsApi extends BaseApi {
         await this.apiClient.delete(`/notifications/${notificationId}`, {});
     }
 
-    public async getNotifications(): Promise<VentlyNotification[]> {
+    public async getNotifications(limit: number = 10, offset: number = 0): Promise<VentlyNotification[]> {
         const notifications = await this.apiClient.get<VentlyNotification[]>('/notifications');
         return notifications ?? [];
     }

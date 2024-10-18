@@ -14,6 +14,7 @@ import { StorageInterface } from "./utils/storageInterface.js";
 import { Configs, ConfigInterface, VentlyEnvironments, ConfigsLocal, ConfigsDev, ConfigsProduction } from "./utils/configs.js"
 import { AuthToken } from "./utils/authToken.js";
 import { VentlyPlatforms } from "./VentlyPlatforms.js";
+import { getCurrentPosition } from "geolocation";
 
 export class VentlyClient {
     static readonly Auth = new AuthApi();
@@ -33,6 +34,29 @@ export class VentlyClient {
         CurrentStorage.initialize(storage);
         this.Config.initialize(environment == VentlyEnvironments.Local ? new ConfigsLocal() : environment == VentlyEnvironments.Development ? new ConfigsDev() : new ConfigsProduction());
 
+        this.Cities.setup();
+
+        if (this.Cities.currentCity.value == null) {
+            if (platform == VentlyPlatforms.Web) {
+                getCurrentPosition(async (position) => {
+                    const city = await this.Cities.getCityByLocation({ type: "Point", coordinates: [ position.coords.longitude, position.coords.latitude ] }, true);
+                    if (!city) {
+                        try {
+                            this.Cities.getDefaultCity(true);
+                        } catch (error) {
+                            console.log(error);
+                        }
+                    }
+                }, (error) => {
+                    try {
+                        this.Cities.getDefaultCity(true);
+                } catch (error) {
+                        console.log(error);
+                    }
+                });
+            }
+        }
+
         this.Auth.setup();
         this.Categories.setup();
         this.Users.setup();
@@ -41,7 +65,6 @@ export class VentlyClient {
         this.Images.setup();
         this.Notifications.setup();
         this.Posts.setup();
-        this.Cities.setup();
         this.Payments.setup();
     }
 

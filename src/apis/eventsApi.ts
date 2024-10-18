@@ -34,6 +34,10 @@ export class EventsApi extends BaseApi {
         return await this.apiClient.get(`/events/${uuid}`, abortController);
     }
 
+    public async getEventByShortUrl(shortUrl: string, abortController?: AbortController): Promise<Event | null> {
+        return await this.apiClient.get(`/e/${shortUrl}`, abortController);
+    }
+
     // RSVP to an event
     public async rsvp(eventUuid: string, going: boolean, ticketTierId?: number, stripeTransactionId?: string) {
         return await this.apiClient.putWithoutResponse(`/events/${eventUuid}/rsvps`, { status: going ? 0 : 1, ticketTierId, stripeTransactionId });

@@ -27,7 +27,7 @@ export class ImagesApi extends BaseApi {
     return await this.apiClient.get<PresignedUrlResponse>(`/images/upload?ext=${fileExtension}`);
   }
 
-  public async uploadImage(image: Blob): Promise<ImageUploadResponse | null> {
+  public async uploadImage(image: Blob, includeBlurHash: boolean = true): Promise<ImageUploadResponse | null> {
     try {
     const fileExt = image.type.split('/')[1];
     const presignedUrlResponse = await this.getPresignedUrl(fileExt);
@@ -40,7 +40,7 @@ export class ImagesApi extends BaseApi {
       return {
         url: presignedUrlResponse.url,
         uuid: presignedUrlResponse.uuid,
-        blurHash: await generateBlurHash(image),
+        blurHash: includeBlurHash ? await generateBlurHash(image) : "",
       };
       }
     } catch (error) {

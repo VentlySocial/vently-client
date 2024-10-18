@@ -3,6 +3,13 @@ import { TicketTier } from '../models/ticketTier.js';
 import { Currency } from '../models/currency.js';
 import BaseApi from './baseApi.js';
 
+export enum StripeUI {
+    Onboarding = "onboarding",
+    NotificationBanner = "notification_banner",
+    Payouts = "payouts",
+    Payments = "payments"
+}
+
 export class PaymentsApi extends BaseApi {
     constructor() {
         super(Service.EVENTS);
@@ -26,6 +33,21 @@ export class PaymentsApi extends BaseApi {
 
     public async getCurrencies(abortController?: AbortController): Promise<Currency[] | null> {
         return await this.apiClient.get<Currency[]>('/currencies', abortController);
+    }
+
+    public async getStripeAccountIdForCurrentUser(abortController?: AbortController): Promise<string | null> {
+        const result = await this.apiClient.get<any>('/payments/accounts', abortController);
+        return result.account as string;
+    }
+
+    public async getStripeAccountSessionClientSecretForCurrentUser(ui: StripeUI, abortController?: AbortController): Promise<string | null> {
+        const result = await this.apiClient.get<any>(`/payments/accounts/sessions?ui=${ui}`, abortController);
+        return result.client_secret as string;
+    }
+
+    public async hasSellerAccount(abortController?: AbortController): Promise<boolean> {
+        const result = await this.apiClient.get<any>('/payments/accounts/seller', abortController);
+        return result.hasAccount as boolean;
     }
 }
 

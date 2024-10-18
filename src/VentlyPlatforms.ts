@@ -2,5 +2,7 @@
 export enum VentlyPlatforms {
     Web,
     Apple,
-    Android
+    Android,
+    ServerBackend,
+    Other
 }

@@ -1,6 +1,3 @@
-import { ApiClient } from "../utils/apiClient";
-import { VentlyClient } from "../ventlyClient";
-
 export interface VentlyNotification {
     id: string;
     message: string;

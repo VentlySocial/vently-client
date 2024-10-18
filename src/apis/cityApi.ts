@@ -36,15 +36,22 @@ export class CityApi extends BaseApi {
         return await this.apiClient.get<City[]>(`/cities?limit=${limit}&offset=${offset}&keyword=${keyword}`, abortController);
     }
 
-    public async getCityByLocation(location: Point, abortController?: AbortController): Promise<City | null> {
+    public async getCityByLocation(location: Point, setCurrentCity: boolean = true, abortController?: AbortController): Promise<City | null> {
         const city = await this.apiClient.get<City>(`/cities?latitude=${location.coordinates[0]}&longitude=${location.coordinates[1]}`, abortController);
-        this.currentCity.value = city;
-        LocalCache.cacheItem(`current-city`, city);
+        if (setCurrentCity) {
+            this.currentCity.value = city;
+            LocalCache.cacheItem(`current-city`, city);
+        }
         return city;
     }
 
-    public async getDefaultCity(abortController?: AbortController): Promise<City | null> {
-        return await this.apiClient.get<City>(`/cities/default`, abortController);
+    public async getDefaultCity(setCurrentCity: boolean = true, abortController?: AbortController): Promise<City | null> {
+        const city = await this.apiClient.get<City>(`/cities/default`, abortController);
+        if (setCurrentCity) {
+            this.currentCity.value = city;
+            LocalCache.cacheItem(`current-city`, city);
+        }
+        return city;
     }
 }
 

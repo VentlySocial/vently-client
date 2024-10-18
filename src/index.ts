@@ -44,3 +44,4 @@ export { ServerEventActionParams } from "./models/ventlyNotification.js";
 export { VentlyNotificationButton } from "./models/ventlyNotification.js";
 export { VentlyNotificationButtonActionType } from "./models/ventlyNotification.js";
 export { NotificationService } from "./services/notificationServices.js";
+export { SimpleTicketTier } from "./models/simpleTicketTier.js";
