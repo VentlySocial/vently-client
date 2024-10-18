@@ -46,7 +46,7 @@ export class PaymentsApi extends BaseApi {
     }
 
     public async hasSellerAccount(abortController?: AbortController): Promise<boolean> {
-        const result = await this.apiClient.get<any>('/payments/accounts/seller', abortController);
+        const result = await this.apiClient.get<any>('/me/payments/sellers/account', abortController);
         return result.hasAccount as boolean;
     }
 }
