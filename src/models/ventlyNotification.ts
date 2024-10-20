@@ -8,6 +8,11 @@ export interface VentlyNotification {
     secondaryActionEntityId?: string;
 }
 
+export interface VentlyNotificationResponse {
+    data: VentlyNotification[] | null;
+    success: boolean;
+}
+
 export enum VentlyNotificationActionType {
     NEW_FOLLOW = 1,
     NEW_RSVP = 2,

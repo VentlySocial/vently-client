@@ -2,7 +2,7 @@ import { ApiClient, Service } from '../utils/apiClient.js';
 import { PushToken } from '../utils/pushToken.js';
 import { AuthToken } from '../utils/authToken.js';
 import BaseApi from './baseApi.js';
-import { VentlyNotification, VentlyNotificationButton } from '../models/ventlyNotification.js';
+import { VentlyNotification, VentlyNotificationButton, VentlyNotificationResponse } from '../models/ventlyNotification.js';
 import { NotificationService } from '../services/notificationServices.js';
 
 export enum Platforms {
@@ -36,9 +36,9 @@ export class NotificationsApi extends BaseApi {
         await this.apiClient.delete(`/notifications/${notificationId}`, {});
     }
 
-    public async getNotifications(limit: number = 10, offset: number = 0): Promise<VentlyNotification[]> {
-        const notifications = await this.apiClient.get<VentlyNotification[]>('/notifications');
-        return notifications ?? [];
+    public async getNotifications(limit: number = 10, offset: number = 0): Promise<VentlyNotificationResponse | null> {
+        const notifications = await this.apiClient.get<VentlyNotificationResponse>('/notifications');
+        return notifications ?? null;
     }
 }
 

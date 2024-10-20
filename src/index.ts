@@ -45,3 +45,4 @@ export { VentlyNotificationButton } from "./models/ventlyNotification.js";
 export { VentlyNotificationButtonActionType } from "./models/ventlyNotification.js";
 export { NotificationService } from "./services/notificationServices.js";
 export { SimpleTicketTier } from "./models/simpleTicketTier.js";
+export { VentlyNotificationResponse } from "./models/ventlyNotification.js";
