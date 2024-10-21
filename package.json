@@ -1,6 +1,6 @@
 {
   "name": "vently-client",
-  "version": "1.0.151",
+  "version": "1.0.152",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "type": "module",
