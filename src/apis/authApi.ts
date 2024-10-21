@@ -55,6 +55,20 @@ export class AuthApi extends BaseApi {
         this.loggedIn.value = isAuthenticated;
         return isAuthenticated;
     }
+
+    public async requestPhoneNumberUpdate(newPhoneNumber: string): Promise<void> {
+        await this.apiClient.postWithoutResponse('/auth/update-phone', { newPhoneNumber });
+    }
+
+    public async confirmPhoneNumberUpdate(newPhoneNumber: string, code: string): Promise<boolean> {
+        const response = await this.apiClient.post<ConfirmAuthResponse>('/auth/confirm-update-phone', { newPhoneNumber, code });
+        if (response.jwt) {
+            await AuthToken.setToken(response.jwt);
+            this.loggedIn.value = true;
+            return true;
+        }
+        return false;
+    }
 }
 
 export default new AuthApi();
