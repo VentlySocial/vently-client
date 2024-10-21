@@ -21,7 +21,7 @@ export class UsersApi extends BaseApi {
     }
 
     // Saves the current user's profile data
-    public async updateUser(updateData: UpdateUser): Promise<UserResponse> {
+    public async updateUser(updateData: Partial<UpdateUser>): Promise<UserResponse> {
         const user = await this.apiClient.put<UserResponse>('/me', updateData);
         this.currentUser.value = user;
         LocalCache.cacheItem(`current-user`, user);
