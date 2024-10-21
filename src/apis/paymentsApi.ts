@@ -49,6 +49,11 @@ export class PaymentsApi extends BaseApi {
         const result = await this.apiClient.get<any>('/me/payments/sellers/account', abortController);
         return result.hasAccount as boolean;
     }
+
+    public async getPaymentIntent(ticketTierUuid: number, eventUuid: string): Promise<string | null> {
+        const result = await this.apiClient.post<any>(`/payments/intent'`, { eventUuid, ticketTierUuid });
+        return result.client_secret as string;
+    }
 }
 
 export default new PaymentsApi();
