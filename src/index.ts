@@ -46,3 +46,7 @@ export { VentlyNotificationButtonActionType } from "./models/ventlyNotification.
 export { NotificationService } from "./services/notificationServices.js";
 export { SimpleTicketTier } from "./models/simpleTicketTier.js";
 export { VentlyNotificationResponse } from "./models/ventlyNotification.js";
+export { ContactsApi } from "./apis/contactsApi.js";
+export { ContactList } from "./models/contactList.js";
+export { Invitation } from "./models/invitation.js";
+export { InvitationsApi } from "./apis/invitationsApi.js";

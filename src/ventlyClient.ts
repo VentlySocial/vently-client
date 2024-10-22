@@ -15,6 +15,8 @@ import { Configs, ConfigInterface, VentlyEnvironments, ConfigsLocal, ConfigsDev,
 import { AuthToken } from "./utils/authToken.js";
 import { VentlyPlatforms } from "./VentlyPlatforms.js";
 import { getCurrentPosition } from "geolocation";
+import { ContactsApi } from "./apis/contactsApi.js";
+import { InvitationsApi } from "./apis/invitationsApi.js";
 
 export class VentlyClient {
     static readonly Auth = new AuthApi();
@@ -28,6 +30,8 @@ export class VentlyClient {
     static readonly Cities = new CityApi();
     static readonly Payments = new PaymentsApi();
     static readonly Config = new Configs();
+    static readonly Contacts = new ContactsApi();
+    static readonly Invitations = new InvitationsApi();
 
     public static async initialize(platform: VentlyPlatforms, environment: VentlyEnvironments, storage: StorageInterface) {
         CurrentPlatform.initialize(platform == VentlyPlatforms.Web, platform == VentlyPlatforms.Apple || platform == VentlyPlatforms.Android);
@@ -66,6 +70,8 @@ export class VentlyClient {
         this.Notifications.setup();
         this.Posts.setup();
         this.Payments.setup();
+        this.Contacts.setup();
+        this.Invitations.setup();
     }
 
     public static setAuthToken(token: string) {
