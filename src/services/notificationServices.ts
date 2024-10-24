@@ -20,6 +20,15 @@ export class NotificationService {
             });
         } else {
             switch (notification.actionTypeId) {
+                case VentlyNotificationActionType.INVITE:
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: true,
+                        text: 'View Event',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
+                        paramId: notification.actionEntityId
+                    });
+                    break;
                 case VentlyNotificationActionType.NEW_FOLLOW:
                     buttons.push({
                         notification: notification,

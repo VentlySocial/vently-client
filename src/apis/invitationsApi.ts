@@ -12,19 +12,17 @@ export class InvitationsApi extends BaseApi {
     }
 
     public async getInvitations(eventId: string, abortController?: AbortController): Promise<Invitation[] | null> {
-        return await this.apiClient.get<Invitation[]>(`/events/${eventId}/invitations`, abortController);
+        return await this.apiClient.get<Invitation[]>(`/events/${eventId}/invites`, abortController);
     }
 
-    public async sendInvitationByEmail(eventId: string, firstName: string, lastName: string, email: string) {
-
+    public async createInvitationByEmailAndPhoneNumber(eventId: string, firstName: string, lastName: string, email: string, phoneNumber?: string) {
+        return await this.apiClient.post<Invitation>(`/events/${eventId}/invites`, { firstName, lastName, email, phoneNumber });
     }
 
-    public async lookupPhoneNumber(phoneNumber: string) {
-
+    public async createInvitationByUserId(eventId: string, userId: string) {
+        return await this.apiClient.post<Invitation>(`/events/${eventId}/invites`, { userId });
     }
 
-    public async sendInvitationByUserId(eventId: string, userId: string) {
-    }
 }
 
 export default new InvitationsApi();
