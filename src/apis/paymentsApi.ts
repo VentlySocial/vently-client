@@ -40,14 +40,34 @@ export class PaymentsApi extends BaseApi {
         return result.account as string;
     }
 
+    public async getStripeAccountIdForOrganization(organizationId: string, abortController?: AbortController): Promise<string | null> {
+        const result = await this.apiClient.get<any>(`/organizations/${organizationId}/payments/accounts`, abortController);
+        return result.account as string;
+    }
+
     public async getStripeAccountSessionClientSecretForCurrentUser(ui: StripeUI, abortController?: AbortController): Promise<string | null> {
         const result = await this.apiClient.get<any>(`/payments/accounts/sessions?ui=${ui}`, abortController);
         return result.client_secret as string;
     }
 
+    public async getStripeAccountSessionClientSecretForOrganization(organizationId: string, ui: StripeUI, abortController?: AbortController): Promise<string | null> {
+        const result = await this.apiClient.get<any>(`/organizations/${organizationId}/payments/accounts/sessions?ui=${ui}`, abortController);
+        return result.client_secret as string;
+    }
+
     public async hasSellerAccount(abortController?: AbortController): Promise<boolean> {
-        const result = await this.apiClient.get<any>('/payments/accounts/seller', abortController);
+        const result = await this.apiClient.get<any>('/me/payments/sellers/account', abortController);
         return result.hasAccount as boolean;
+    }
+
+    public async organizationHasSellerAccount(organizationId: string, abortController?: AbortController): Promise<boolean> {
+        const result = await this.apiClient.get<any>(`/organizations/${organizationId}/payments/sellers/account`, abortController);
+        return result.hasAccount as boolean;
+    }
+
+    public async getPaymentIntent(ticketTierUuid: number, eventUuid: string): Promise<string | null> {
+        const result = await this.apiClient.post<any>(`/payments/intent'`, { eventUuid, ticketTierUuid });
+        return result.client_secret as string;
     }
 }
 

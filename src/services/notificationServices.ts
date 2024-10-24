@@ -20,6 +20,15 @@ export class NotificationService {
             });
         } else {
             switch (notification.actionTypeId) {
+                case VentlyNotificationActionType.INVITE:
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: true,
+                        text: 'View Event',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
+                        paramId: notification.actionEntityId
+                    });
+                    break;
                 case VentlyNotificationActionType.NEW_FOLLOW:
                     buttons.push({
                         notification: notification,
@@ -34,8 +43,15 @@ export class NotificationService {
                         notification: notification,
                         isPrimary: true,
                         text: 'View Event',
-                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
                         paramId: notification.actionEntityId
+                    });
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: true,
+                        text: 'View Profile',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        paramId: notification.secondaryActionEntityId
                     });
                     break;
                 case VentlyNotificationActionType.NEW_RSVP_REQUEST:

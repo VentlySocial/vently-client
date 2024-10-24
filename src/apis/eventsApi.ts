@@ -4,6 +4,8 @@ import { Event } from "../models/event.js";
 import { RsvpRequest } from "../models/rsvpRequest.js";
 import { SimpleUser } from "../models/simpleUser.js";
 import BaseApi from "./baseApi.js";
+import { NewTicketTier } from "../models/newTicketTier.js";
+import { TicketTier } from "../models/ticketTier.js";
 
 export class EventsApi extends BaseApi {
     constructor() {
@@ -181,6 +183,18 @@ export class EventsApi extends BaseApi {
             }
         });
         return await this.apiClient.get(`/organizations/${organizationId}/events?${queryParams.toString()}`, abortController);
+    }
+
+    public async addTicketTier(eventId: string, ticketTier: NewTicketTier): Promise<TicketTier | null> {
+        return await this.apiClient.post<TicketTier>(`/events/${eventId}/ticket_tiers`, ticketTier);
+    }
+
+    public async editTicketTier(eventId: string, ticketTierId: string, ticketTier: NewTicketTier): Promise<TicketTier | null> {
+        return await this.apiClient.put<TicketTier>(`/events/${eventId}/ticket_tiers/${ticketTierId}`, ticketTier);
+    }
+
+    public async deleteTicketTier(eventId: string, ticketTierId: string): Promise<void> {
+        await this.apiClient.delete(`/events/${eventId}/ticket_tiers/${ticketTierId}`, {});
     }
 }
 
