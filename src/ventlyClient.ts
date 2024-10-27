@@ -15,6 +15,7 @@ import { Configs, ConfigInterface, VentlyEnvironments, ConfigsLocal, ConfigsDev,
 import { AuthToken } from "./utils/authToken.js";
 import { VentlyPlatforms } from "./VentlyPlatforms.js";
 import { getCurrentPosition } from "geolocation";
+import { CurrentPosition } from "./utils/currentPosition.js";
 import { ContactsApi } from "./apis/contactsApi.js";
 import { InvitationsApi } from "./apis/invitationsApi.js";
 
@@ -32,6 +33,7 @@ export class VentlyClient {
     static readonly Config = new Configs();
     static readonly Contacts = new ContactsApi();
     static readonly Invitations = new InvitationsApi();
+    static CurrentPosition: CurrentPosition | undefined;
 
     public static async initialize(platform: VentlyPlatforms, environment: VentlyEnvironments, storage: StorageInterface) {
         CurrentPlatform.initialize(platform == VentlyPlatforms.Web, platform == VentlyPlatforms.Apple || platform == VentlyPlatforms.Android);
@@ -40,24 +42,25 @@ export class VentlyClient {
 
         this.Cities.setup();
 
-        if (this.Cities.currentCity.value == null) {
-            if (platform == VentlyPlatforms.Web) {
-                getCurrentPosition(async (position) => {
-                    const city = await this.Cities.getCityByLocation({ type: "Point", coordinates: [ position.coords.longitude, position.coords.latitude ] }, true);
-                    if (!city) {
-                        try {
-                            this.Cities.getDefaultCity(true);
-                        } catch (error) {
-                            console.log(error);
+        if (platform == VentlyPlatforms.Web) {
+
+            if (!this.CurrentPosition) {
+                this.CurrentPosition = new CurrentPosition();
+                this.CurrentPosition.currentPosition.subscribe(async (position) => {
+                    if (position) {
+                        if (this.Cities.currentCity.value == null) {
+                            const city = await this.Cities.getCityByLocation(position, true);
+                            if (!city) {
+                                try {
+                                    this.Cities.getDefaultCity(true);
+                                } catch (error) {
+                                    console.log(error);
+                                }
+                            }
                         }
                     }
-                }, (error) => {
-                    try {
-                        this.Cities.getDefaultCity(true);
-                } catch (error) {
-                        console.log(error);
-                    }
                 });
+                this.CurrentPosition.setup();
             }
         }
 

@@ -6,6 +6,7 @@ import { SimpleUser } from "../models/simpleUser.js";
 import BaseApi from "./baseApi.js";
 import { NewTicketTier } from "../models/newTicketTier.js";
 import { TicketTier } from "../models/ticketTier.js";
+import { SimpleEvent } from "../models/simpleEvent.js";
 
 export class EventsApi extends BaseApi {
     constructor() {
@@ -68,7 +69,7 @@ export class EventsApi extends BaseApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         return await this.getEvents({ ...params, attending: true }, abortController);
     }
 
@@ -79,7 +80,7 @@ export class EventsApi extends BaseApi {
         categoryId?: number;
         keyword?: string;
         cityId?: string;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         return await this.getEvents({ ...params, attending: true, past: true }, abortController);
     }
 
@@ -91,7 +92,7 @@ export class EventsApi extends BaseApi {
         keyword?: string;
         past?: boolean;
         cityId?: string;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         return await this.getEvents({ ...params, hosting: true }, abortController);
     }
 
@@ -102,7 +103,7 @@ export class EventsApi extends BaseApi {
         categoryId?: number;
         keyword?: string;
         cityId?: string;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         return await this.getEvents({ ...params, hosting: true, past: true }, abortController);
     }
 
@@ -115,7 +116,7 @@ export class EventsApi extends BaseApi {
         latitude?: number;
         longitude?: number;
         radius?: number;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         return await this.getEvents({ ...params, attending: false, hosting: false }, abortController);
     }
 
@@ -123,7 +124,7 @@ export class EventsApi extends BaseApi {
         limit?: number;
         offset?: number;
         userId?: string;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         return await this.getEvents({ ...params, attending: false, hosting: false }, abortController);
     }
 
@@ -131,7 +132,7 @@ export class EventsApi extends BaseApi {
         limit?: number;
         offset?: number;
         organizationId?: string;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         return await this.apiClient.get(`/organizations/${params.organizationId}/events`, abortController);
     }
 
@@ -149,7 +150,7 @@ export class EventsApi extends BaseApi {
         longitude?: number;
         radius?: number;
         userId?: string;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         const queryParams = new URLSearchParams();
         Object.entries(params).forEach(([key, value]) => {
             if (value !== undefined) {
@@ -162,7 +163,7 @@ export class EventsApi extends BaseApi {
     private async _getPublicEventsForUser(userId: string,params: {
         limit?: number;
         offset?: number;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         const queryParams = new URLSearchParams();
         Object.entries(params).forEach(([key, value]) => {
             if (value !== undefined) {
@@ -175,7 +176,7 @@ export class EventsApi extends BaseApi {
     private async _getPublicEventsForOrganization(organizationId: string,params: {
         limit?: number;
         offset?: number;
-    }, abortController?: AbortController): Promise<Event[] | null> {
+    }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         const queryParams = new URLSearchParams();
         Object.entries(params).forEach(([key, value]) => {
             if (value !== undefined) {
@@ -190,7 +191,7 @@ export class EventsApi extends BaseApi {
     }
 
     public async editTicketTier(eventId: string, ticketTierId: string, ticketTier: NewTicketTier): Promise<TicketTier | null> {
-        return await this.apiClient.put<TicketTier>(`/events/${eventId}/ticket_tiers/${ticketTierId}`, ticketTier);
+        return await this.apiClient.post<TicketTier>(`/events/${eventId}/ticket_tiers/${ticketTierId}`, ticketTier);
     }
 
     public async deleteTicketTier(eventId: string, ticketTierId: string): Promise<void> {

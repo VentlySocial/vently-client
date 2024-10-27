@@ -50,3 +50,5 @@ export { ContactsApi } from "./apis/contactsApi.js";
 export { ContactList } from "./models/contactList.js";
 export { Invitation } from "./models/invitation.js";
 export { InvitationsApi } from "./apis/invitationsApi.js";
+export { SimpleEvent } from "./models/simpleEvent.js";
+export { Configs } from "./utils/configs.js";

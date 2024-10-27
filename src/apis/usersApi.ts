@@ -71,7 +71,7 @@ export class UsersApi extends BaseApi {
 
     // Unfollows a user
     public async unfollowUser(uuid: string) {
-        return await this.apiClient.delete(`/users/${uuid}/unfollow`, {});
+        return await this.apiClient.delete(`/users/${uuid}/followers`, {});
     }
 
     // Gets all users that the current user has blocked

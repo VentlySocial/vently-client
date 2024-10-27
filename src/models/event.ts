@@ -23,6 +23,7 @@ export interface Event {
     language: string;
     categoryId: number;
     categoryName: string;
+    categoryEmoji: string;
     lowestPrice: string;
     rsvp: number;
     hasUserRsvpd: boolean;

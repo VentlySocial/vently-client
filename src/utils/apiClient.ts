@@ -1,5 +1,4 @@
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
-import { Configs } from './configs.js';
 import { AuthToken } from './authToken.js';
 import { VentlyClient } from '../ventlyClient.js'
 
