@@ -132,7 +132,7 @@ export class EventsApi extends BaseApi {
         offset?: number;
         organizationId?: string;
     }, abortController?: AbortController): Promise<Event[] | null> {
-        return await this.getEvents({ ...params, attending: false, hosting: false }, abortController);
+        return await this.apiClient.get(`/organizations/${params.organizationId}/events`, abortController);
     }
 
     // Gets events
