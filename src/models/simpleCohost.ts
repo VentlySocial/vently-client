@@ -3,6 +3,7 @@ export interface SimpleCohost {
     isOrganization: boolean;
     uuid: string;
     name: string;
-    profilePicture: string;
+    profilePicture?: string;
     profilePictureBlurhash: string;
+    profilePhotoId?: string;
 }

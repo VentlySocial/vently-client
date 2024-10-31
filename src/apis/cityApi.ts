@@ -37,7 +37,7 @@ export class CityApi extends BaseApi {
     }
 
     public async getCityByLocation(location: Point, setCurrentCity: boolean = true, abortController?: AbortController): Promise<City | null> {
-        const city = await this.apiClient.get<City>(`/cities?latitude=${location.coordinates[0]}&longitude=${location.coordinates[1]}`, abortController);
+        const city = await this.apiClient.get<City>(`/cities?latitude=${location.coordinates[1]}&longitude=${location.coordinates[0]}`, abortController);
         if (setCurrentCity) {
             this.currentCity.value = city;
             LocalCache.cacheItem(`current-city`, city);

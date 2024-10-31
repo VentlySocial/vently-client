@@ -33,7 +33,7 @@ export class VentlyClient {
     static readonly Config = new Configs();
     static readonly Contacts = new ContactsApi();
     static readonly Invitations = new InvitationsApi();
-    static CurrentPosition: CurrentPosition | undefined;
+    static CurrentPosition: CurrentPosition = new CurrentPosition();
 
     public static async initialize(platform: VentlyPlatforms, environment: VentlyEnvironments, storage: StorageInterface) {
         CurrentPlatform.initialize(platform == VentlyPlatforms.Web, platform == VentlyPlatforms.Apple || platform == VentlyPlatforms.Android);
@@ -44,25 +44,23 @@ export class VentlyClient {
 
         if (platform == VentlyPlatforms.Web) {
 
-            if (!this.CurrentPosition) {
-                this.CurrentPosition = new CurrentPosition();
-                this.CurrentPosition.currentPosition.subscribe(async (position) => {
-                    if (position) {
-                        if (this.Cities.currentCity.value == null) {
-                            const city = await this.Cities.getCityByLocation(position, true);
-                            if (!city) {
-                                try {
-                                    this.Cities.getDefaultCity(true);
-                                } catch (error) {
-                                    console.log(error);
-                                }
+            this.CurrentPosition.currentPosition.subscribe(async (position) => {
+                if (position) {
+                    if (this.Cities.currentCity.value == null) {
+                        const city = await this.Cities.getCityByLocation(position, true);
+                        if (!city) {
+                            try {
+                                this.Cities.getDefaultCity(true);
+                            } catch (error) {
+                                console.log(error);
                             }
                         }
                     }
-                });
-                this.CurrentPosition.setup();
-            }
+                }
+            });
         }
+
+        this.CurrentPosition.setup(platform);
 
         this.Auth.setup();
         this.Categories.setup();
