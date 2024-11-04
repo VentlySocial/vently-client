@@ -2,6 +2,8 @@ import { ApiClient, Service } from '../utils/apiClient.js';
 import { TicketTier } from '../models/ticketTier.js';
 import { Currency } from '../models/currency.js';
 import BaseApi from './baseApi.js';
+import { Configs } from '../utils/configs.js';
+import { VentlyClient } from '../ventlyClient.js';
 
 export enum StripeUI {
     Onboarding = "onboarding",
@@ -17,6 +19,10 @@ export class PaymentsApi extends BaseApi {
 
     public setup() {
         // No setup needed
+    }
+
+    public getStripePublishableKey(): string {
+        return VentlyClient.Config.STRIPE_PUBLISHABLE_KEY;
     }
 
     public async createTicketTier(eventUuid: string, ticketTierData: Partial<TicketTier>): Promise<TicketTier> {

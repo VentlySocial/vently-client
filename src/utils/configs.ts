@@ -8,6 +8,7 @@ export interface ConfigInterface {
     readonly NOTIFICATION_SERVICE_PORT: number;
     readonly CLIENT_VERSION: string;
     readonly IMAGE_URL_BASE: string;
+    readonly STRIPE_PUBLISHABLE_KEY: string;
 }
 
 export enum VentlyEnvironments {
@@ -26,6 +27,7 @@ export class ConfigsProduction implements ConfigInterface {
     readonly NOTIFICATION_SERVICE_PORT = 443;
     readonly CLIENT_VERSION = '1.0.0';
     readonly IMAGE_URL_BASE = 'https://images.ventlyapp.com/';
+    readonly STRIPE_PUBLISHABLE_KEY = 'pk_live_51P9bEjIaKFTWPhULuGCWinbdTIfBI9cZGcXatfLTC3zzTlnVUhnV9e95PxPNB7nNA9vOgQLQTK4bRXUtvxe0H1jH00rbDpt2V2';
 }
 
 export class ConfigsDev implements ConfigInterface {
@@ -38,6 +40,7 @@ export class ConfigsDev implements ConfigInterface {
     readonly NOTIFICATION_SERVICE_PORT = 443;
     readonly CLIENT_VERSION = '1.0.0';
     readonly IMAGE_URL_BASE = 'https://images.dev.ventlyapp.com/';
+    readonly STRIPE_PUBLISHABLE_KEY = 'pk_test_51QBC6fIH6N1XsZdWHa4ng1UT3nqPRmr8VQb0atMDV4K6nZnKO363xoj1dx3l0VktTz29sKntflbV8Tdp400cnT4C002EbR4OND';
 }
 
 export class ConfigsLocal implements ConfigInterface {
@@ -50,6 +53,7 @@ export class ConfigsLocal implements ConfigInterface {
     readonly NOTIFICATION_SERVICE_PORT = 3005;
     readonly CLIENT_VERSION = '1.0.0';
     readonly IMAGE_URL_BASE = '';
+    readonly STRIPE_PUBLISHABLE_KEY = 'pk_test_51QBC6fIH6N1XsZdWHa4ng1UT3nqPRmr8VQb0atMDV4K6nZnKO363xoj1dx3l0VktTz29sKntflbV8Tdp400cnT4C002EbR4OND';
 }
 
 export class Configs {
@@ -63,7 +67,8 @@ export class Configs {
     NOTIFICATION_SERVICE_PORT: number = 3005;
     CLIENT_VERSION: string = "1.0.0";
     IMAGE_URL_BASE: string = "";
-
+    STRIPE_PUBLISHABLE_KEY: string = "";
+    
     initialize(config: ConfigInterface) {
         this.ENV = config.ENV;
         this.BASE_URL = config.BASE_URL;
@@ -74,5 +79,6 @@ export class Configs {
         this.NOTIFICATION_SERVICE_PORT = config.NOTIFICATION_SERVICE_PORT;
         this.CLIENT_VERSION = config.CLIENT_VERSION;
         this.IMAGE_URL_BASE = config.IMAGE_URL_BASE;
+        this.STRIPE_PUBLISHABLE_KEY = config.STRIPE_PUBLISHABLE_KEY;
     }
 }
