@@ -1,5 +1,5 @@
 import { Point } from './point.js';
-import { TicketTier } from './ticketTier.js';
+import { NewTicketTier } from './newTicketTier.js';
 
 export interface NewEvent {
   name: string;
@@ -16,7 +16,7 @@ export interface NewEvent {
   location_label: string;
   photoId?: string;
   photoBlurhash?: string;
-  ticketTiers: TicketTier[];
+  ticketTiers: NewTicketTier[];
 }
 
 
