@@ -1,7 +1,7 @@
 export interface SimpleTicketTier {
     id: string,
     ticketLimit: number,
-    expires: Date,
+    expires?: Date,
     currencyId: number,
     remaining: number,
     price: number,
