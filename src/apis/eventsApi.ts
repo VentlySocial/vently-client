@@ -24,7 +24,7 @@ export class EventsApi extends BaseApi {
 
     // Updates an event
     public async updateEvent(uuid: string, updateData: Event): Promise<Event> {
-        return await this.apiClient.put(`/events/${uuid}`, updateData);
+        return await this.apiClient.post(`/events/${uuid}`, updateData);
     }
 
     // Deletes an event
