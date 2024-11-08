@@ -23,7 +23,7 @@ export class NotificationService {
                 case VentlyNotificationActionType.INVITE:
                     buttons.push({
                         notification: notification,
-                        isPrimary: true,
+                        isPrimary: false,
                         text: 'View Event',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
                         paramId: notification.actionEntityId
@@ -32,7 +32,7 @@ export class NotificationService {
                 case VentlyNotificationActionType.NEW_FOLLOW:
                     buttons.push({
                         notification: notification,
-                        isPrimary: true,
+                        isPrimary: false,
                         text: 'View Profile',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
                         paramId: notification.actionEntityId
@@ -41,14 +41,14 @@ export class NotificationService {
                 case VentlyNotificationActionType.NEW_RSVP:
                     buttons.push({
                         notification: notification,
-                        isPrimary: true,
+                        isPrimary: false,
                         text: 'View Event',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
                         paramId: notification.actionEntityId
                     });
                     buttons.push({
                         notification: notification,
-                        isPrimary: true,
+                        isPrimary: false,
                         text: 'View Profile',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
                         paramId: notification.secondaryActionEntityId
@@ -87,9 +87,9 @@ export class NotificationService {
 
                     buttons.push({
                         notification: notification,
-                        isPrimary: true,
+                        isPrimary: false,
                         text: 'View Event',
-                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
                         paramId: notification.actionEntityId
                     });
                     break;
@@ -98,8 +98,15 @@ export class NotificationService {
                         notification: notification,
                         isPrimary: true,
                         text: 'View Event',
-                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
                         paramId: notification.actionEntityId
+                    });
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: false,
+                        text: 'View Profile',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        paramId: notification.secondaryActionEntityId
                     });
                     break;
                 case VentlyNotificationActionType.FOLLOWER_RSVP:
@@ -107,7 +114,39 @@ export class NotificationService {
                         notification: notification,
                         isPrimary: true,
                         text: 'View Event',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
+                        paramId: notification.actionEntityId
+                    });
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: false,
+                        text: 'View Profile',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
+                        paramId: notification.secondaryActionEntityId
+                    });
+                    break;
+                case VentlyNotificationActionType.COHOST_INVITATION:
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: false,
+                        text: 'View Event',
+                        actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
+                        paramId: notification.actionEntityId
+                    });
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: false,
+                        text: 'ACCEPT',
+                        actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
+                        actionParam: ServerEventActionParams.APPROVE_COHOST_INVITATION,
+                        paramId: notification.actionEntityId
+                    });
+                    buttons.push({
+                        notification: notification,
+                        isPrimary: false,
+                        text: 'REJECT',
+                        actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
+                        actionParam: ServerEventActionParams.REJECT_COHOST_INVITATION,
                         paramId: notification.actionEntityId
                     });
                     break;
@@ -130,9 +169,6 @@ export class NotificationService {
     }
     public async processButtonAction(button: VentlyNotificationButton) {
         switch (button.actionType) {
-            case VentlyNotificationButtonActionType.CLEAR_NOTIFICATION:
-                VentlyClient.Notifications.deleteNotification(button.notification.id);
-                break;
             case VentlyNotificationButtonActionType.SERVER_EVENT:
                 switch (button.actionParam) {
                     case ServerEventActionParams.APPROVE_RSVP_REQUEST:
@@ -141,9 +177,17 @@ export class NotificationService {
                     case ServerEventActionParams.REJECT_RSVP_REQUEST:
                         VentlyClient.Events.respondToRsvpRequest(button.paramId!, button.secondaryParamId!, false);
                         break;
+                    case ServerEventActionParams.APPROVE_COHOST_INVITATION:
+                        VentlyClient.Events.respondToCoHostInvitation(button.paramId!, true);
+                        break;
+                    case ServerEventActionParams.REJECT_COHOST_INVITATION:
+                        VentlyClient.Events.respondToCoHostInvitation(button.paramId!, false);
+                        break;
                 }
                 break;
         }
+
+        VentlyClient.Notifications.deleteNotification(button.notification.id);
     }
 
 }

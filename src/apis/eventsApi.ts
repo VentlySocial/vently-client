@@ -197,6 +197,10 @@ export class EventsApi extends BaseApi {
     public async deleteTicketTier(eventId: string, ticketTierId: string): Promise<void> {
         await this.apiClient.delete(`/events/${eventId}/ticket_tiers/${ticketTierId}`, {});
     }
+
+    public async respondToCoHostInvitation(eventId: string, accept: boolean): Promise<void> {
+        await this.apiClient.putWithoutResponse(`/events/${eventId}/cohosts`, { status: accept ? 'accepted' : 'rejected' });
+    }
 }
 
 export default new EventsApi();
