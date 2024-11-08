@@ -23,7 +23,7 @@ export class NotificationService {
                 case VentlyNotificationActionType.INVITE:
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'View Event',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
                         paramId: notification.actionEntityId
@@ -32,7 +32,7 @@ export class NotificationService {
                 case VentlyNotificationActionType.NEW_FOLLOW:
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'View Profile',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
                         paramId: notification.actionEntityId
@@ -41,14 +41,14 @@ export class NotificationService {
                 case VentlyNotificationActionType.NEW_RSVP:
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'View Event',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
                         paramId: notification.actionEntityId
                     });
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'View Profile',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
                         paramId: notification.secondaryActionEntityId
@@ -64,7 +64,7 @@ export class NotificationService {
                     });
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'Approve',
                         actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
                         actionParam: ServerEventActionParams.APPROVE_RSVP_REQUEST,
@@ -73,7 +73,7 @@ export class NotificationService {
                     });
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'Reject',
                         actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
                         actionParam: ServerEventActionParams.REJECT_RSVP_REQUEST,
@@ -87,7 +87,7 @@ export class NotificationService {
 
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'View Event',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_EVENT,
                         paramId: notification.actionEntityId
@@ -119,7 +119,7 @@ export class NotificationService {
                     });
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'View Profile',
                         actionType: VentlyNotificationButtonActionType.DEEP_LINK_PROFILE,
                         paramId: notification.secondaryActionEntityId
@@ -135,7 +135,7 @@ export class NotificationService {
                     });
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'ACCEPT',
                         actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
                         actionParam: ServerEventActionParams.APPROVE_COHOST_INVITATION,
@@ -143,7 +143,7 @@ export class NotificationService {
                     });
                     buttons.push({
                         notification: notification,
-                        isPrimary: false,
+                        isPrimary: true,
                         text: 'REJECT',
                         actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
                         actionParam: ServerEventActionParams.REJECT_COHOST_INVITATION,
