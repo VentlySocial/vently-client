@@ -1,12 +1,13 @@
 import { ApiClient, Service } from "../utils/apiClient.js";
 import { NewEvent } from "../models/newEvent.js";
-import { Event } from "../models/event.js";
+import { Event as VentlyEvent } from "../models/event.js";
 import { RsvpRequest } from "../models/rsvpRequest.js";
 import { SimpleUser } from "../models/simpleUser.js";
 import BaseApi from "./baseApi.js";
 import { NewTicketTier } from "../models/newTicketTier.js";
 import { TicketTier } from "../models/ticketTier.js";
 import { SimpleEvent } from "../models/simpleEvent.js";
+import { VentlyClient } from "../ventlyClient.js";
 
 export class EventsApi extends BaseApi {
     constructor() {
@@ -18,12 +19,21 @@ export class EventsApi extends BaseApi {
     }
 
     // Creates a new event
-    public async createEvent(newEvent: NewEvent): Promise<Event> {
-        return await this.apiClient.post('/events', newEvent);
+    public async createEvent(newEvent: NewEvent): Promise<VentlyEvent> {
+        const evt = await this.apiClient.post<VentlyEvent>('/events', newEvent);
+        if (evt.cityId) {
+            if (VentlyClient.Cities.currentCity.value?.uuid != evt.cityId) {
+                const newCity = await VentlyClient.Cities.getCityById(evt.cityId);
+                if (newCity) {
+                    VentlyClient.Cities.setCurrentCity(newCity);
+                }
+            }
+        }
+        return evt;
     }
 
     // Updates an event
-    public async updateEvent(uuid: string, updateData: Event): Promise<Event> {
+    public async updateEvent(uuid: string, updateData: Event): Promise<VentlyEvent> {
         return await this.apiClient.post(`/events/${uuid}`, updateData);
     }
 
@@ -33,11 +43,11 @@ export class EventsApi extends BaseApi {
     }
 
     // Gets an event by uuid
-    public async getEvent(uuid: string, abortController?: AbortController): Promise<Event | null> {
+    public async getEvent(uuid: string, abortController?: AbortController): Promise<VentlyEvent | null> {
         return await this.apiClient.get(`/events/${uuid}`, abortController);
     }
 
-    public async getEventByShortUrl(shortUrl: string, abortController?: AbortController): Promise<Event | null> {
+    public async getEventByShortUrl(shortUrl: string, abortController?: AbortController): Promise<VentlyEvent | null> {
         return await this.apiClient.get(`/e/${shortUrl}`, abortController);
     }
 
