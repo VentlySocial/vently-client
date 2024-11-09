@@ -27,7 +27,7 @@ export class ConfigsProduction implements ConfigInterface {
     readonly NOTIFICATION_SERVICE_PORT = 443;
     readonly CLIENT_VERSION = '1.0.0';
     readonly IMAGE_URL_BASE = 'https://images.ventlyapp.com/';
-    readonly STRIPE_PUBLISHABLE_KEY = 'pk_live_51P9bEjIaKFTWPhULuGCWinbdTIfBI9cZGcXatfLTC3zzTlnVUhnV9e95PxPNB7nNA9vOgQLQTK4bRXUtvxe0H1jH00rbDpt2V2';
+    readonly STRIPE_PUBLISHABLE_KEY = 'pk_live_51QDcq1E1ZLSX23BtvK13nNW0gOY8Lc0uN68Tt5deC8KIOSZ8MBqvLIEPGwMjI3xd2CwLhLnxP6a1bkXjFwzhlTGp00TwJ6VPwZ';
 }
 
 export class ConfigsDev implements ConfigInterface {
