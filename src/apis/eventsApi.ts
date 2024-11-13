@@ -142,9 +142,9 @@ export class EventsApi extends BaseApi {
     public async getPublicEventsForUser(params: {
         limit?: number;
         offset?: number;
-        userId?: string;
+        userId: string;
     }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
-        return await this.getEvents({ ...params, attending: false, hosting: false }, abortController);
+        return await this._getPublicEventsForUser(params.userId, params, abortController);
     }
 
     public async getPublicEventsForOrganization(params: {
