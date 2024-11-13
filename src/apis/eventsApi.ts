@@ -9,6 +9,14 @@ import { TicketTier } from "../models/ticketTier.js";
 import { SimpleEvent } from "../models/simpleEvent.js";
 import { VentlyClient } from "../ventlyClient.js";
 
+export enum MaxDateFilter {
+    NONE = "none",
+    TODAY = "today",
+    TOMORROW = "tomorrow",
+    WEEK = "week",
+    MONTH = "month"
+}
+
 export class EventsApi extends BaseApi {
     constructor() {
         super(Service.EVENTS);
@@ -126,8 +134,9 @@ export class EventsApi extends BaseApi {
         latitude?: number;
         longitude?: number;
         radius?: number;
+        maxDate?: MaxDateFilter;
     }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
-        return await this.getEvents({ ...params, attending: false, hosting: false }, abortController);
+        return await this.getEvents({ ...params, attending: false, hosting: false, maxDate: params.maxDate }, abortController);
     }
 
     public async getPublicEventsForUser(params: {
@@ -160,6 +169,7 @@ export class EventsApi extends BaseApi {
         longitude?: number;
         radius?: number;
         userId?: string;
+        maxDate?: MaxDateFilter;
     }, abortController?: AbortController): Promise<SimpleEvent[] | null> {
         const queryParams = new URLSearchParams();
         Object.entries(params).forEach(([key, value]) => {
