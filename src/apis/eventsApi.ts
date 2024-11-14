@@ -8,6 +8,7 @@ import { NewTicketTier } from "../models/newTicketTier.js";
 import { TicketTier } from "../models/ticketTier.js";
 import { SimpleEvent } from "../models/simpleEvent.js";
 import { VentlyClient } from "../ventlyClient.js";
+import { SimpleCohost } from "../models/simpleCohost.js";
 
 export enum MaxDateFilter {
     NONE = "none",
@@ -220,6 +221,18 @@ export class EventsApi extends BaseApi {
 
     public async respondToCoHostInvitation(eventId: string, accept: boolean): Promise<void> {
         await this.apiClient.putWithoutResponse(`/events/${eventId}/cohosts`, { status: accept ? 'accepted' : 'rejected' });
+    }
+
+    public async getCohosts(eventUuid: string, abortController?: AbortController): Promise<SimpleCohost[] | null> {
+        return await this.apiClient.get(`/events/${eventUuid}/cohosts`, abortController);
+    }
+
+    public async addCohost(eventUuid: string, userId: string): Promise<void> {
+        await this.apiClient.post(`/events/${eventUuid}/cohosts`, { userId });
+    }
+
+    public async removeCohost(eventUuid: string, cohostId: string): Promise<void> {
+        await this.apiClient.delete(`/events/${eventUuid}/cohosts/${cohostId}`, {});
     }
 }
 
