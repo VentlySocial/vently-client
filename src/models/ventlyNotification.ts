@@ -23,7 +23,8 @@ export enum VentlyNotificationActionType {
     FOLLOWER_EVENT_CREATED = 8,
     FOLLOWER_RSVP = 9,
     GENERAL_MESSAGE = 10,
-    INVITE = 11
+    INVITE = 11,
+    COHOST_INVITATION = 12
 }
 
 export enum VentlyNotificationButtonActionType {
@@ -35,7 +36,9 @@ export enum VentlyNotificationButtonActionType {
 
 export enum ServerEventActionParams {
     APPROVE_RSVP_REQUEST = "approve-rsvp-request",
-    REJECT_RSVP_REQUEST = "reject-rsvp-request"
+    REJECT_RSVP_REQUEST = "reject-rsvp-request",
+    APPROVE_COHOST_INVITATION = "approve-cohost-invitation",
+    REJECT_COHOST_INVITATION = "reject-cohost-invitation"
 }
 
 export interface VentlyNotificationButton {

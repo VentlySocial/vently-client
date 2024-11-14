@@ -14,7 +14,6 @@ import { StorageInterface } from "./utils/storageInterface.js";
 import { Configs, ConfigInterface, VentlyEnvironments, ConfigsLocal, ConfigsDev, ConfigsProduction } from "./utils/configs.js"
 import { AuthToken } from "./utils/authToken.js";
 import { VentlyPlatforms } from "./VentlyPlatforms.js";
-import { getCurrentPosition } from "geolocation";
 import { CurrentPosition } from "./utils/currentPosition.js";
 import { ContactsApi } from "./apis/contactsApi.js";
 import { InvitationsApi } from "./apis/invitationsApi.js";

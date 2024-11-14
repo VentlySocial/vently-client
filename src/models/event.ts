@@ -9,6 +9,7 @@ export interface Event {
     shortUrl: string;
     userId: string;
     organizationId: string;
+    cityId: string;
     name: string;
     location: Point;
     locationLabel: string;

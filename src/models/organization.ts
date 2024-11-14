@@ -1,3 +1,5 @@
+import { Social } from "./social.js";
+
 export interface Organization {
     uuid: string,
     name: string,
@@ -10,5 +12,6 @@ export interface Organization {
     isFollowing: boolean,
     address: string,
     latitude: number,
-    longitude: number
+    longitude: number,
+    socials: Social[]
 }
