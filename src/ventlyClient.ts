@@ -17,7 +17,7 @@ import { VentlyPlatforms } from "./VentlyPlatforms.js";
 import { CurrentPosition } from "./utils/currentPosition.js";
 import { ContactsApi } from "./apis/contactsApi.js";
 import { InvitationsApi } from "./apis/invitationsApi.js";
-
+import { AdminUserApi } from "./apis/adminUserApi.js";
 export class VentlyClient {
     static readonly Auth = new AuthApi();
     static readonly Categories = new CategoryApi();
@@ -32,6 +32,7 @@ export class VentlyClient {
     static readonly Config = new Configs();
     static readonly Contacts = new ContactsApi();
     static readonly Invitations = new InvitationsApi();
+    static readonly AdminUser = new AdminUserApi();
     static CurrentPosition: CurrentPosition = new CurrentPosition();
 
     public static async initialize(platform: VentlyPlatforms, environment: VentlyEnvironments, storage: StorageInterface) {
