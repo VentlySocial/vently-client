@@ -20,6 +20,11 @@ export class UsersApi extends BaseApi {
         }
     }
 
+    public async removeCurrentUser() {
+        this.currentUser.value = null;
+        LocalCache.removeItem(`current-user`);
+    }
+
     // Saves the current user's profile data
     public async updateUser(updateData: Partial<UpdateUser>): Promise<UserResponse> {
         const user = await this.apiClient.put<UserResponse>('/me', updateData);

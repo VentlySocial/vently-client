@@ -47,6 +47,7 @@ export class AuthApi extends BaseApi {
 
     public async signOut() {
         await AuthToken.removeToken();
+        VentlyClient.Users.removeCurrentUser();
         this.loggedIn.value = false;
     }
 
