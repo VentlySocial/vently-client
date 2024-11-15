@@ -3,4 +3,5 @@ export interface SimpleUser {
     name: string;
     profilePicture: string;
     profilePictureBlurhash: string;
+    isFollowing?: boolean;
 }
