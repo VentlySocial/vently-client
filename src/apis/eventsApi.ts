@@ -66,8 +66,8 @@ export class EventsApi extends BaseApi {
     }
 
     // Gets the RSVPs for an event
-    public async getRsvpsByEvent(eventUuid: string, abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get(`/events/${eventUuid}/rsvps`, abortController);
+    public async getRsvpsByEvent(eventUuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get(`/events/${eventUuid}/rsvps?limit=${limit}&offset=${offset}`, abortController);
     }
 
     // Gets the RSVP requests for an event
