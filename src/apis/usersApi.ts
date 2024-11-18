@@ -52,13 +52,13 @@ export class UsersApi extends BaseApi {
     }
 
     // Gets users that are following a given user
-    public async getFollowing(uuid: string, abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get<SimpleUser[]>(`/users/${uuid}/following`, abortController);
+    public async getFollowing(uuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get<SimpleUser[]>(`/users/${uuid}/following?limit=${limit}&offset=${offset}`, abortController);
     }
 
     // Gets users that a given user is following
-    public async getFollowers(uuid: string, abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get<SimpleUser[]>(`/users/${uuid}/followers`, abortController);
+    public async getFollowers(uuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get<SimpleUser[]>(`/users/${uuid}/followers?limit=${limit}&offset=${offset}`, abortController);
     }
 
     // Follows a user
@@ -66,12 +66,12 @@ export class UsersApi extends BaseApi {
         return await this.apiClient.putWithoutResponse(`/users/${uuid}/followers`, {});
     }
 
-    public async getCurrentUserFollowers(abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get<SimpleUser[]>(`/me/followers`, abortController);
+    public async getCurrentUserFollowers(limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get<SimpleUser[]>(`/me/followers?limit=${limit}&offset=${offset}`, abortController);
     }
 
-    public async getCurrentUserFollowing(abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get<SimpleUser[]>(`/me/following`, abortController);
+    public async getCurrentUserFollowing(limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get<SimpleUser[]>(`/me/following?limit=${limit}&offset=${offset}`, abortController);
     }
 
     // Unfollows a user

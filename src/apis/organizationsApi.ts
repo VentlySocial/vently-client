@@ -17,8 +17,8 @@ export class OrganizationsApi extends BaseApi {
         return await this.apiClient.post('/organizations', newOrganization);
     }
 
-    public async getOrganizationFollowers(uuid: string, abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get(`/organizations/${uuid}/followers`, abortController);
+    public async getOrganizationFollowers(uuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get(`/organizations/${uuid}/followers?limit=${limit}&offset=${offset}`, abortController);
     }
 
     public async getOrganization(uuid: string, abortController?: AbortController): Promise<Organization | null> {
