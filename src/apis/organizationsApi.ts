@@ -56,6 +56,10 @@ export class OrganizationsApi extends BaseApi {
     public async respondToOwnerInvitation(organizationUuid: string, accepted: boolean): Promise<void> {
         return await this.apiClient.post(`/organizations/${organizationUuid}/owners`, {accepted});
     }
+
+    public async getUserOrganizations(userUuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<Organization[] | null> {
+        return await this.apiClient.get(`/users/${userUuid}/organizations?limit=${limit}&offset=${offset}`, abortController);
+    }
 }
 
 export default new OrganizationsApi();
