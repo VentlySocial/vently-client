@@ -93,6 +93,11 @@ export class UsersApi extends BaseApi {
     public async removeBlock(uuid: string): Promise<void> {
         return await this.apiClient.delete(`/users/blocks/${uuid}`, {});
     }
+
+    // Searches for users by query
+    public async searchUsers(query: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get<SimpleUser[]>(`/users/search?query=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`, abortController);
+    }
 }
 
 export default new UsersApi();
