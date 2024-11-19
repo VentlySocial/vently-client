@@ -42,7 +42,7 @@ export class EventsApi extends BaseApi {
     }
 
     // Updates an event
-    public async updateEvent(uuid: string, updateData: Event): Promise<VentlyEvent> {
+    public async updateEvent(uuid: string, updateData: VentlyEvent): Promise<VentlyEvent> {
         return await this.apiClient.post(`/events/${uuid}`, updateData);
     }
 
