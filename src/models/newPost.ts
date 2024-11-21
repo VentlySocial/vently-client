@@ -1,6 +1,6 @@
 export interface NewPost {
     text: string;
-    photoId?: number;
-    photoBlurHash?: number;
+    photoId?: string;
+    photoBlurHash?: string;
   }
   

@@ -6,13 +6,15 @@ export interface Post {
     postedByPhotoBlurHash: string;
     postedOn: string;
     text: string;
-    photoId: string;
-    photoBlurHash: string;
+    photoId?: string;
+    photoBlurHash?: string;
     postTypeId: number;
-    eventId: string;
-    eventName: string;
+    eventId?: string;
+    eventName?: string;
     cityId: string;
     cityName: string;
     hasLikedPost: boolean;
     likeCount: number;
+    organizationId?: string;
+    commentCount?: number;
 }
