@@ -17,4 +17,5 @@ export interface Post {
     likeCount: number;
     organizationId?: string;
     commentCount?: number;
+    highlight: boolean;
 }
