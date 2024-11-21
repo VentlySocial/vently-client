@@ -96,7 +96,7 @@ export class UsersApi extends BaseApi {
 
     // Searches for users by query
     public async searchUsers(query: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get<SimpleUser[]>(`/users/search?query=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`, abortController);
+        return await this.apiClient.get<SimpleUser[]>(`/users?keyword=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`, abortController);
     }
 }
 
