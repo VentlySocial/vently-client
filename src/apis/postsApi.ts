@@ -20,6 +20,10 @@ export class PostsApi extends BaseApi {
         return await this.apiClient.post<Post>(`/events/${eventUuid}/posts`, newPost);
     }
 
+    public async createOrganizationPost(organizationUuid: string, newPost: NewPost): Promise<Post> {
+        return await this.apiClient.post<Post>(`/organizations/${organizationUuid}/posts`, newPost);
+    }
+
     public async createPostComment(postUuid: string, newPost: NewPost): Promise<Post> {
         return await this.apiClient.post<Post>(`/posts/${postUuid}/comments`, newPost);
     }
@@ -42,6 +46,10 @@ export class PostsApi extends BaseApi {
 
     public async getPostsByUser(userUuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<Post[] | null> {
         return await this.apiClient.get<Post[]>(`/users/${userUuid}/posts?limit=${limit}&offset=${offset}`, abortController);
+    }
+
+    public async getPostsByOrganization(organizationUuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<Post[] | null> {
+        return await this.apiClient.get<Post[]>(`/organizations/${organizationUuid}/posts?limit=${limit}&offset=${offset}`, abortController);
     }
 
     public async likePost(postId: string) {
