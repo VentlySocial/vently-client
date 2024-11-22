@@ -40,6 +40,10 @@ export class PostsApi extends BaseApi {
         return await this.apiClient.get<Post[]>(`/cities/${cityUuid}/posts?limit=${limit}&offset=${offset}`, abortController);
     }
 
+    public async getTrendingPostsByCity(cityUuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<Post[] | null> {
+        return await this.apiClient.get<Post[]>(`/cities/${cityUuid}/posts/trending?limit=${limit}&offset=${offset}`, abortController);
+    }
+
     public async getPostsByEvent(eventUuid: string, limit: number = 10, offset: number = 0, abortController?: AbortController): Promise<Post[] | null> {
         return await this.apiClient.get<Post[]>(`/events/${eventUuid}/posts?limit=${limit}&offset=${offset}`, abortController);
     }
