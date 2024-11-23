@@ -18,4 +18,5 @@ export interface Post {
     organizationId?: string;
     commentCount?: number;
     highlight: boolean;
+    organizationName?: string;
 }
