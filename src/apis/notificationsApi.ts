@@ -40,6 +40,15 @@ export class NotificationsApi extends BaseApi {
         const notifications = await this.apiClient.get<VentlyNotificationResponse>('/notifications');
         return notifications ?? null;
     }
+
+    public async getSmsConsent(): Promise<boolean> {
+        const response = await this.apiClient.get<{ data: { hasConsented: boolean } }>('/sms-consent');
+        return response?.data?.hasConsented ?? false;
+    }
+
+    public async updateSmsConsent(hasConsented: boolean): Promise<void> {
+        await this.apiClient.post('/sms-consent', { hasConsented });
+    }
 }
 
 export default new NotificationsApi();

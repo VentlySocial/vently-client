@@ -150,7 +150,32 @@ export class NotificationService {
                         paramId: notification.actionEntityId
                     });
                     break;
-
+                case VentlyNotificationActionType.COOWNER_INVITATION:
+                        buttons.push({
+                            notification: notification,
+                            isPrimary: false,
+                            text: 'View Community',
+                            actionType: VentlyNotificationButtonActionType.DEEP_LINK_COMMUNITY,
+                            paramId: notification.actionEntityId
+                        });
+                        buttons.push({
+                            notification: notification,
+                            isPrimary: true,
+                            text: 'ACCEPT',
+                            actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
+                            actionParam: ServerEventActionParams.APPROVE_COOWNER_INVITATION,
+                            paramId: notification.actionEntityId
+                        });
+                        buttons.push({
+                            notification: notification,
+                            isPrimary: true,
+                            text: 'REJECT',
+                            actionType: VentlyNotificationButtonActionType.SERVER_EVENT,
+                            actionParam: ServerEventActionParams.REJECT_COOWNER_INVITATION,
+                            paramId: notification.actionEntityId
+                        });
+                        break;
+    
                 default:
                     buttons.push({
                         notification: notification,
@@ -182,6 +207,12 @@ export class NotificationService {
                         break;
                     case ServerEventActionParams.REJECT_COHOST_INVITATION:
                         VentlyClient.Events.respondToCoHostInvitation(button.paramId!, false);
+                        break;
+                    case ServerEventActionParams.APPROVE_COOWNER_INVITATION:
+                        VentlyClient.Organizations.respondToOwnerInvitation(button.paramId!, true);
+                        break;
+                    case ServerEventActionParams.REJECT_COOWNER_INVITATION:
+                        VentlyClient.Organizations.respondToOwnerInvitation(button.paramId!, false);
                         break;
                 }
                 break;
