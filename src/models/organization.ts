@@ -1,3 +1,4 @@
+import { Point } from "./point.js";
 import { Social } from "./social.js";
 
 export interface Organization {
@@ -11,7 +12,6 @@ export interface Organization {
     isOwner: boolean,
     isFollowing: boolean,
     address: string,
-    latitude: number,
-    longitude: number,
+    location: Point,
     socials: Social[]
 }
