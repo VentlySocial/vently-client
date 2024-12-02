@@ -47,7 +47,7 @@ export class NotificationsApi extends BaseApi {
     }
 
     public async updateSmsConsent(hasConsented: boolean): Promise<void> {
-        await this.apiClient.post('/sms-consent', { hasConsented });
+        await this.apiClient.put('/sms-consent', { hasConsented });
     }
 }
 
