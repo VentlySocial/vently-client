@@ -12,8 +12,8 @@ export class ContactsApi extends BaseApi {
         
     }
 
-    public async getContactLists(abortController?: AbortController): Promise<SimpleUser[] | null> {
-        return await this.apiClient.get<SimpleUser[]>('/contacts', abortController);
+    public async getContacts(eventId: string, abortController?: AbortController): Promise<SimpleUser[] | null> {
+        return await this.apiClient.get<SimpleUser[]>(`/events/${eventId}/contacts`, abortController);
     }
 }
 
