@@ -1,0 +1,70 @@
+{
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "organizationId": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "start": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "end": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "rsvpType": {
+            "type": "integer",
+            "enum": [0, 1]
+        },
+        "categoryId": {
+            "type": "integer"
+        },
+        "cityId": {
+            "type": "string"
+        },
+        "visibility": {
+            "type": "integer",
+            "enum": [0, 1]
+        },
+        "language": {
+            "type": "string"
+        },
+        "location": {
+            "$ref": "#/components/schemas/Point"
+        },
+        "location_label": {
+            "type": "string"
+        },
+        "photoId": {
+            "type": "string"
+        },
+        "photoBlurhash": {
+            "type": "string"
+        },
+        "ticketTiers": {
+            "type": "array",
+            "items": {
+                "$ref": "#/components/schemas/NewTicketTier"
+            }
+        }
+    },
+    "required": [
+        "name",
+        "description",
+        "start",
+        "rsvpType",
+        "categoryId",
+        "cityId",
+        "visibility",
+        "language",
+        "location",
+        "location_label",
+        "ticketTiers"
+    ]
+}

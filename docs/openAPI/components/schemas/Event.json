@@ -1,0 +1,122 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "shortUrl": {
+            "type": "string"
+        },
+        "userId": {
+            "type": "string"
+        },
+        "organizationId": {
+            "type": "string"
+        },
+        "cityId": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "location": {
+            "$ref": "#/components/schemas/Point"
+        },
+        "locationLabel": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "photoBlurhash": {
+        "type": "string"
+        },
+        "eventInvitationTypeId": {
+            "type": "integer"
+        },
+        "start": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "end": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "visibility": {
+            "type": "integer"
+        },
+        "isHost": {
+            "type": "boolean"
+        },
+        "language": {
+            "type": "string"
+        },
+        "categoryId": {
+            "type": "integer"
+        },
+        "categoryName": {
+            "type": "string"
+        },
+        "categoryEmoji": {
+        "type": "string"
+        },
+        "lowestPrice": {
+            "type": "string"
+        },
+        "rsvp": {
+            "type": "integer"
+        },
+        "hasUserRsvpd": {
+            "type": "boolean"
+        },
+        "hosts": {
+            "type": "array",
+            "items": {
+                "$ref": "#/components/schemas/SimpleCohost"
+            }
+        },
+        "rsvpPhotos": {
+            "type": "array",
+            "items": {
+                "$ref": "#/components/schemas/Photo"
+            }
+        },
+        "ticketTiers": {
+            "type": "array",
+            "items": {
+                "$ref": "#/components/schemas/SimpleTicketTier"
+            }
+        },
+        "rsvpType": {
+            "$ref": "#/components/schemas/RSVPType"
+        }
+    },
+    "required": [
+        "id",
+        "shortUrl",
+        "userId",
+        "organizationId",
+        "cityId",
+        "name",
+        "location",
+        "locationLabel",
+        "description",
+        "photoId",
+        "photoBlurhash",
+        "eventInvitationTypeId",
+        "start",
+        "visibility",
+        "isHost",
+        "language",
+        "categoryId",
+        "categoryName",
+        "categoryEmoji",
+        "lowestPrice",
+        "rsvp",
+        "hasUserRsvpd",
+        "hosts",
+        "rsvpPhotos",
+        "ticketTiers",
+        "rsvpType"
+    ]
+}

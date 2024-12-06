@@ -1,0 +1,81 @@
+{
+    "type": "object",
+    "properties": {
+        "uuid": {
+            "type": "string"
+        },
+        "userId": {
+            "type": "string"
+        },
+        "postedBy": {
+            "type": "string"
+        },
+        "postedByPhotoId": {
+            "type": "string"
+        },
+        "postedByPhotoBlurHash": {
+            "type": "string"
+        },
+        "postedOn": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "text": {
+            "type": "string"
+        },
+        "photoId": {
+            "type": "string"
+        },
+        "photoBlurHash": {
+            "type": "string"
+        },
+        "postTypeId": {
+            "type": "integer"
+        },
+        "eventId": {
+            "type": "string"
+        },
+        "eventName": {
+            "type": "string"
+        },
+        "cityId": {
+            "type": "string"
+        },
+        "cityName": {
+            "type": "string"
+        },
+        "hasLikedPost": {
+            "type": "boolean"
+        },
+        "likeCount": {
+            "type": "integer"
+        },
+        "organizationId": {
+            "type": "string"
+        },
+        "commentCount": {
+            "type": "integer"
+        },
+        "highlight": {
+            "type": "boolean"
+        },
+        "organizationName": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "uuid",
+        "userId",
+        "postedBy",
+        "postedByPhotoId",
+        "postedByPhotoBlurHash",
+        "postedOn",
+        "text",
+        "postTypeId",
+        "cityId",
+        "cityName",
+        "hasLikedPost",
+        "likeCount",
+        "highlight"
+    ]
+} 

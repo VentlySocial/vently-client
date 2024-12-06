@@ -1,0 +1,19 @@
+{
+    "type": "object",
+    "properties": {
+        "uuid": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "timezone": {
+            "type": "integer"
+        }
+    },
+    "required": [
+        "uuid",
+        "name",
+        "timezone"
+    ]
+} 

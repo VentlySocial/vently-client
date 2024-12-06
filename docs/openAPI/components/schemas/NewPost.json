@@ -1,0 +1,17 @@
+{
+    "type": "object",
+    "properties": {
+        "text": {
+            "type": "string"
+        },
+        "photoId": {
+            "type": "string"
+        },
+        "photoBlurHash": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "text"
+    ]
+} 
