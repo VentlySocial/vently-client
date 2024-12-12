@@ -12,6 +12,78 @@
     },
     "components": {
         "schemas": {
+            "Category": {
+                "$ref": "./components/schemas/Category.json"
+            },
+            "City": {
+                "$ref": "./components/schemas/City.json"
+            },
+            "ConfirmAuthResponse": {
+                "$ref": "./components/schemas/ConfirmAuthResponse.json"
+            },
+            "Currency": {
+                "$ref": "./components/schemas/Currency.json"
+            },
+            "Event": {
+                "$ref": "./components/schemas/Event.json"
+            },
+            "EventVisibility": {
+                "$ref": "./components/schemas/EventVisibility.json"
+            },
+            "ImageUploadResponse": {
+                "$ref": "./components/schemas/ImageUploadResponse.json"
+            },
+            "Invitation": {
+                "$ref": "./components/schemas/Invitation.json"
+            },
+            "NewEvent": {
+                "$ref": "./components/schemas/NewEvent.json"
+            },
+            "NewOrganization": {
+                "$ref": "./components/schemas/NewOrganization.json"
+            },
+            "NewPost": {
+                "$ref": "./components/schemas/NewPost.json"
+            },
+            "NewTicketTier": {
+                "$ref": "./components/schemas/NewTicketTier.json"
+            },
+            "Organization": {
+                "$ref": "./components/schemas/Organization.json"
+            },
+            "Photo": {
+                "$ref": "./components/schemas/Photo.json"
+            },
+            "Point": {
+                "$ref": "./components/schemas/Point.json"
+            },
+            "Post": {
+                "$ref": "./components/schemas/Post.json"
+            },
+            "PresignedResponse": {
+                "$ref": "./components/schemas/PresignedResponse.json"
+            },
+            "RsvpRequest": {
+                "$ref": "./components/schemas/RsvpRequest.json"
+            },
+            "RsvpType": {
+                "$ref": "./components/schemas/RsvpType.json"
+            },
+            "SignInResult": {
+                "$ref": "./components/schemas/SignInResult.json"
+            },
+            "SimpleCohost": {
+                "$ref": "./components/schemas/SimpleCohost.json"
+            },
+            "SimpleOrganization": {
+                "$ref": "./components/schemas/SimpleOrganization.json"
+            },
+            "SimpleUser": {
+                "$ref": "./components/schemas/SimpleUser.json"
+            },
+            "Social": {
+                "$ref": "./components/schemas/Social.json"
+            }
         }
     }
 }

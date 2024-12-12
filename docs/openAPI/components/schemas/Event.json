@@ -20,7 +20,7 @@
             "type": "string"
         },
         "location": {
-            "$ref": "#/components/schemas/Point"
+            "$ref": "./Point.json"
         },
         "locationLabel": {
             "type": "string"
@@ -72,23 +72,23 @@
         "hosts": {
             "type": "array",
             "items": {
-                "$ref": "#/components/schemas/SimpleCohost"
+                "$ref": "./SimpleCohost.json"
             }
         },
         "rsvpPhotos": {
             "type": "array",
             "items": {
-                "$ref": "#/components/schemas/Photo"
+                "$ref": "./Photo.json"
             }
         },
         "ticketTiers": {
             "type": "array",
             "items": {
-                "$ref": "#/components/schemas/SimpleTicketTier"
+                "$ref": "./SimpleTicketTier.json"
             }
         },
         "rsvpType": {
-            "$ref": "#/components/schemas/RSVPType"
+            "$ref": "./RsvpType.json"
         }
     },
     "required": [

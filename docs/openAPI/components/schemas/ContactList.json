@@ -1,0 +1,22 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "attendees": {
+            "type": "array",
+            "items": {
+                "$ref": "#/components/schemas/SimpleUser"
+            }
+        }
+    },
+    "required": [
+        "id",
+        "name",
+        "attendees"
+    ]
+} 

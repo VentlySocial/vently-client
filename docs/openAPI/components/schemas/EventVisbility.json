@@ -1,0 +1,9 @@
+{
+    "EventVisibility": {
+        "type": "integer",
+        "enum": [0, 1],
+        "x-enumNames": ["PUBLIC", "INVITE_ONLY"],
+        "description": "Defines the visibility level of an event",
+        "example": 0
+    }
+}

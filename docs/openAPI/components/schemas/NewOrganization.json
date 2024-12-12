@@ -22,11 +22,11 @@
         "socials": {
             "type": "array",
             "items": {
-                "$ref": "#/components/schemas/Social"
+                "$ref": "./Social.json"
         }
         },
         "location": {
-            "$ref": "#/components/schemas/Point"
+            "$ref": "./Point.json"
         }
     },
     "required": [

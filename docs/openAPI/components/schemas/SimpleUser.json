@@ -1,0 +1,27 @@
+{
+    "type": "object",
+    "properties": {
+        "uuid": {
+            "type": "integer"
+        },
+        "name": {
+            "type": "string"
+        },
+        "profilePicture": {
+            "type": "string"
+        },
+        "profilePictureBlurhash": {
+            "type": "string"
+        },
+        "isFollowing": {
+            "type": "boolean"
+        }
+    },
+    "required": [
+        "uuid",
+        "name",
+        "profilePicture",
+        "profilePictureBlurhash",
+        "isFollowing"
+    ]
+} 

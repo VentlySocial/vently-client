@@ -36,7 +36,7 @@
             "type": "string"
         },
         "location": {
-            "$ref": "#/components/schemas/Point"
+            "$ref": "./Point.json"
         },
         "location_label": {
             "type": "string"
@@ -50,7 +50,7 @@
         "ticketTiers": {
             "type": "array",
             "items": {
-                "$ref": "#/components/schemas/NewTicketTier"
+                "$ref": "./NewTicketTier.json"
             }
         }
     },

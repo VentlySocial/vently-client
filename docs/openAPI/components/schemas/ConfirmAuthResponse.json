@@ -1,0 +1,18 @@
+{
+    "type": "object",
+    "properties": {
+        "message": {
+            "type": "string"
+        },
+        "jwt": {
+            "type": "string"
+        },
+        "error": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "message",
+        "error"
+    ]
+} 

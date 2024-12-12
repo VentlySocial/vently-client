@@ -1,0 +1,21 @@
+{
+    "type": "object",
+    "properties": {
+        "event_id": {
+            "type": "string"
+        },
+        "inviter": {
+            "type": "@components/schemas/SimpleUser"
+        },
+        "invitee": {
+            "type": "@components/schemas/SimpleUser"
+        },
+        "email": {
+            "type": "string"
+        },
+        "status": {
+            "type": "boolean"
+        }
+    },
+    "required": ["event_id", "inviter", "email", "status"]
+}

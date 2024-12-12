@@ -32,13 +32,13 @@
             "type": "string"
         },
         "location": {
-            "$ref": "#/components/schemas/Point"
+            "$ref": "./Point.json"
         },
         "socials": {
             "type": "array",
-        "items": {
-            "$ref": "#/components/schemas/Social"
-        }
+            "items": {
+                "$ref": "./Social.json"
+            }
         }
     },
     "required": [
