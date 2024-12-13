@@ -19,4 +19,5 @@ export interface SimpleEvent {
   cohosts: SimpleCohost[];
   attendees: SimpleUser[];
   location: Point;
+  location_label: string;
 }
