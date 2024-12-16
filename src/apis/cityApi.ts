@@ -13,8 +13,6 @@ export class CityApi extends BaseApi {
     public readonly currentCity = new VentlyObservable<City | null>(null);
 
     public setup() {
-        this.currentCity.value = null;
-        LocalCache.removeItem(`current-city`);
         const cachedCity = LocalCache.getItem<City>(`current-city`);
         if (cachedCity) {
             this.currentCity.value = cachedCity;
