@@ -6,8 +6,50 @@
         "description": "API for Vently website"
     },
     "paths": {
+        "/adminUser": {
+            "$ref": "./paths/adminUserApi/addRoleToUser.json"
+        },
+        "/auth/signin": {
+            "$ref": "./paths/authApi/signIn.json"
+        },
+        "/auth/confirm": {
+            "$ref": "./paths/authApi/confirm.json"
+        },
+        "/auth/signout": {
+            "$ref": "./paths/authApi/signOut.json"
+        },
+        "/base": {
+            "$ref": "./paths/baseApi.json"
+        },
+        "/category": {
+            "$ref": "./paths/categoryApi.json"
+        },
         "/cities": {
-            "$ref": "./paths/cityApi.json"
+            "$ref": "./paths/cityApi/getAllCities.json"
+        },
+        "/cities/{uuid}": {
+            "$ref": "./paths/cityApi/getCitybyUUID.json"
+        },
+        "/cities/default": {
+            "$ref": "./paths/cityApi/getCityDefault.json"
+        },
+        "/events": {
+            "$ref": "./paths/eventsApi.json"
+        },
+        "/images": {
+            "$ref": "./paths/imagesApi.json"
+        },
+        "/notifications": {
+            "$ref": "./paths/notificationsApi.json"
+        },
+        "/organization": {
+            "$ref": "./paths/organizationsApi.json"
+        },
+        "/payments": {
+            "$ref": "./paths/paymentsApi.json"
+        },
+        "/posts": {
+            "$ref": "./paths/postsApi.json"
         }
     },
     "components": {
@@ -83,6 +125,9 @@
             },
             "Social": {
                 "$ref": "./components/schemas/Social.json"
+            },
+            "ErrorResponse": {
+                "$ref": "./components/schemas/ErrorResponse.json"
             }
         }
     }

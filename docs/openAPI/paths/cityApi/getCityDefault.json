@@ -1,0 +1,40 @@
+{
+  "get": {
+    "summary": "Retrieve the default city",
+    "description": "Fetches the default city. Optionally sets it as the current city.",
+    "parameters": [
+      {
+        "name": "setCurrentCity",
+        "in": "query",
+        "description": "Flag to set the retrieved city as the current city",
+        "required": false,
+        "schema": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Default city details",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../../components/schemas/City.json"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Default city not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+          }
+        }
+      }
+    }
+  }
+}

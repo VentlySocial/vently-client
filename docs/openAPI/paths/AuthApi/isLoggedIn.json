@@ -1,0 +1,21 @@
+{
+    "get": {
+        "summary": "Checks if the user is logged in",
+        "description": "Checks if the user is logged in",
+        "responses": {
+            "200": {
+                "description": "User is logged in",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

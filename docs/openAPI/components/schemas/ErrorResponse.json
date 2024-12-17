@@ -1,0 +1,21 @@
+{
+    "type": "object",
+    "properties": {
+        "message": {
+            "type": "string",
+            "description": "The error message"
+        },
+        "statusCode": {
+            "type": "number",
+            "description": "The HTTP status code"
+        },
+        "details": {
+            "type": "array",
+            "description": "The details of the error",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": ["message", "statusCode"]
+}

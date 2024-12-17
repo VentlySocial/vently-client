@@ -1,0 +1,14 @@
+{
+    "post": {
+        "summary": "Signs out the current user",
+        "description": "Signs out the current user",
+        "responses": {
+            "200": {
+                "description": "Sign out successful"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

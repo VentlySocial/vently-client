@@ -1,0 +1,40 @@
+{
+    "get": {
+        "summary": "Retrieve a city by its UUID",
+        "description": "Fetches a single city using its unique identifier.",
+        "parameters": [
+            {
+            "name": "uuid",
+            "in": "path",
+            "description": "Unique identifier of the city",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "format": "uuid"
+            }
+            }
+        ],
+        "responses": {
+            "200": {
+            "description": "City details",
+            "content": {
+                "application/json": {
+                "schema": {
+                    "$ref": "../../components/schemas/City.json"
+                }
+                }
+            }
+            },
+            "404": {
+            "description": "City not found",
+            "content": {
+                "application/json": {
+                "schema": {
+                    "$ref": "../../components/schemas/ErrorResponse.json"
+                }
+                }
+            }
+            }
+        }
+    }
+}

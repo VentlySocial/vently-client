@@ -1,0 +1,32 @@
+{
+    "post": {
+        "summary": "Sign in with phone number",
+        "description": "Sign in with phone number",
+        "parameters": [
+            {
+                "name": "phoneNumber",
+                "in": "body",
+                "description": "The phone number to sign in with",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Sign in successful",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/SignInResult.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}
