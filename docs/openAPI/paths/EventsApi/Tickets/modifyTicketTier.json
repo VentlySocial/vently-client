@@ -1,4 +1,48 @@
 {
+    "delete": {
+        "tags": ["Events"],
+        "summary": "Delete a ticket tier",
+        "description": "Delete a ticket tier",
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            },
+            {
+                "name": "ticketTierId",
+                "in": "path",
+                "description": "The ID of the ticket tier",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Ticket tier deleted successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Event not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
     "post": {
         "tags": ["Events"],
         "summary": "Edit a ticket tier",
@@ -7,7 +51,7 @@
             "content": {
                 "application/json": {
                     "schema": {
-                        "$ref": "../../components/schemas/NewTicketTier.json"
+                        "$ref": "../../../components/schemas/NewTicketTier.json"
                     }
                 }
             }
@@ -40,7 +84,7 @@
                 "content": {
                     "application/json": {
                         "schema": {
-                            "$ref": "../../components/schemas/TicketTier.json"
+                            "$ref": "../../../components/schemas/TicketTier.json"
                         }
                     }
                 }
@@ -55,7 +99,7 @@
                 "description": "Internal Server Error"
             },
             "default": {
-                "$ref": "../../components/schemas/ErrorResponse.json"
+                "$ref": "../../../components/schemas/ErrorResponse.json"
             }
         }
     }

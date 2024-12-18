@@ -1,8 +1,8 @@
 {
     "get": {
         "tags": ["Events"],
-        "summary": "Get public events for a user",
-        "description": "Get public events for a user",
+        "summary": "Get past attended events",
+        "description": "Get past attended events",
         "parameters": [
             {
                 "name": "params",
@@ -31,10 +31,28 @@
                             },
                             "example": 0
                         },
-                        "userId": {
+                        "categoryId": {
+                            "type": "number",
+                            "description": "The category ID to filter by",
+                            "nullable": true,
+                            "schema": {
+                                "type": "number"
+                            },
+                            "example": 1
+                        },
+                        "keyword": {
                             "type": "string",
-                            "description": "The ID of the user",
-                            "nullable": false,
+                            "description": "The keyword to filter by",
+                            "nullable": true,
+                            "schema": {
+                                "type": "string"
+                            },
+                            "example": "keyword"
+                        },
+                        "cityId": {
+                            "type": "string",
+                            "description": "The city ID to filter by",
+                            "nullable": true,
                             "schema": {
                                 "type": "string"
                             },
@@ -51,8 +69,9 @@
                     "application/json": {
                         "schema": {
                             "type": "array",
+                            "nullable": true,
                             "items": {
-                                "$ref": "../../components/schemas/SimpleEvent.json"
+                                "$ref": "../../../components/schemas/SimpleEvent.json"
                             }
                         }
                     }
@@ -68,7 +87,7 @@
                 "description": "Internal Server Error"
             },
             "default": {
-                "$ref": "../../components/schemas/ErrorResponse.json"
+                "$ref": "../../../components/schemas/ErrorResponse.json"
             }
         }
     }

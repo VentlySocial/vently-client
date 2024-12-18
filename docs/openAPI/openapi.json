@@ -6,7 +6,7 @@
         "description": "API for Vently website"
     },
     "paths": {
-        "/adminUser": {
+        "/users/{uuid}/roles": {
             "$ref": "./paths/AdminUserApi/addRoleToUser.json"
         },
         "/auth/signin": {
@@ -18,23 +18,71 @@
         "/auth/signout": {
             "$ref": "./paths/AuthApi/signOut.json"
         },
+        "/auth/isloggedin": {
+            "$ref": "./paths/AuthApi/isLoggedIn.json"
+        },
         "/categories": {
             "$ref": "./paths/CategoryApi/getCategories.json"
         },
-        "/cities": {
+        "/cities?{limit}&{offset}&{keyword}": {
             "$ref": "./paths/CityApi/getAllCities.json"
-        },
-        "/cities/{uuid}": {
-            "$ref": "./paths/CityApi/getCitybyUUID.json"
         },
         "/cities/default": {
             "$ref": "./paths/CityApi/getDefaultCity.json"
         },
+        "/cities/{uuid}": {
+            "$ref": "./paths/CityApi/getCitybyUUID.json"
+        },
         "/events": {
-            "$ref": "./paths/EventsApi/createEvent.json"
+            "$ref": "./paths/EventsApi/Event/createEvent.json"
         },
         "/events/{uuid}": {
-            "$ref": "./paths/EventsApi/updateEvent.json"
+            "$ref": "./paths/EventsApi/Event/uuid.json"
+        },
+        "/events/{shortUrl}": {
+            "$ref": "./paths/EventsApi/Event/shortUrl.json"
+        },
+        "/events/{eventUuid}/rsvps": {
+            "$ref": "./paths/EventsApi/RSVP/rsvps.json"
+        },
+        "/events/{eventUuid}/request": {
+            "$ref": "./paths/EventsApi/RSVP/requests.json"
+        },
+        "/events/getAttendingEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getAttendingEvents.json"
+        },
+        "/events/getPastAttendedEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPastAttendedEvents.json"
+        },
+        "/events/getHostingEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getHostingEvents.json"
+        },
+        "/events/getPastHostedEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPastHostedEvents.json"
+        },
+        "/events/getPublicEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPublicEvents.json"
+        },
+        "/events/getPublicEventsForUser/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPublicEventsForUser.json"
+        },
+        "/events/getPublicEventsForOrganization/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPublicEventsForOrganization.json"
+        },
+        "/events/getEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getEvents.json"
+        },
+        "/events/{eventId}/ticket_tiers": {
+            "$ref": "./paths/EventsApi/Tickets/addTicketTier.json"
+        },
+        "/events/{eventId}/ticket_tiers/{ticketTierId}": {
+            "$ref": "./paths/EventsApi/Tickets/modifyTicketTier.json"
+        },
+        "/events/{eventUuid}/cohosts": {
+            "$ref": "./paths/EventsApi/Cohosts/cohosts.json"
+        },
+        "/events/{eventUuid}/cohosts/{cohostId}": {
+            "$ref": "./paths/EventsApi/Cohosts/removeCohost.json"
         }
     },
     "components": {

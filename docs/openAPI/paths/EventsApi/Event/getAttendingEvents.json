@@ -1,14 +1,14 @@
 {
     "get": {
         "tags": ["Events"],
-        "summary": "Get past attended events",
-        "description": "Get past attended events",
+        "summary": "Get attending events",
+        "description": "Get attending events",
         "parameters": [
             {
                 "name": "params",
                 "in": "query",
                 "description": "The parameters to filter by",
-                "required": false,
+                "required": true,
                 "schema": {
                     "type": "object",
                     "additionalProperties": true,
@@ -71,7 +71,7 @@
                             "type": "array",
                             "nullable": true,
                             "items": {
-                                "$ref": "../../components/schemas/SimpleEvent.json"
+                                "$ref": "../../../components/schemas/SimpleEvent.json"
                             }
                         }
                     }
@@ -87,7 +87,7 @@
                 "description": "Internal Server Error"
             },
             "default": {
-                "$ref": "../../components/schemas/ErrorResponse.json"
+                "$ref": "../../../components/schemas/ErrorResponse.json"
             }
         }
     }

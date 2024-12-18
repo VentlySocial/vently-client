@@ -90,7 +90,7 @@
                             "description": "The maximum date to filter by",
                             "nullable": true,
                             "schema": {
-                                "$ref": "../../components/schemas/MaxDateFilter.json"
+                                "$ref": "../../../components/schemas/MaxDateFilter.json"
                             },
                             "example": "none"
                         }
@@ -107,7 +107,7 @@
                             "type": "array",
                             "nullable": true,
                             "items": {
-                                "$ref": "../../components/schemas/SimpleEvent.json"
+                                "$ref": "../../../components/schemas/SimpleEvent.json"
                             }
                         }
                     }

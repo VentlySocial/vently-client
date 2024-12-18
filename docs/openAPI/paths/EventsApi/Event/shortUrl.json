@@ -1,13 +1,13 @@
 {
-    "post": {
+    "get": {
         "tags": ["Events"],
-        "summary": "Update an event",
-        "description": "Update an existing event",
+        "summary": "Get event by short url",
+        "description": "Get event by short url",
         "parameters": [
             {
-                "name": "uuid",
+                "name": "shortUrl",
                 "in": "path",
-                "description": "The UUID of the event to update",
+                "description": "The shortUrl of the event to get",
                 "required": true,
                 "schema": {
                     "type": "string"
@@ -16,11 +16,12 @@
         ],
         "responses": {
             "200": {
-                "description": "Event updated successfully",
+                "description": "Event found",
+                "nullable": true,
                 "content": {
                     "application/json": {
                         "schema": {
-                            "$ref": "../../components/schemas/Event.json"
+                            "$ref": "../../../components/schemas/Event.json"
                         }
                     }
                 }
@@ -35,7 +36,7 @@
                 "description": "Internal Server Error"
             },
             "default": {
-                "$ref": "../../components/schemas/ErrorResponse.json"
+                "$ref": "../../../components/schemas/ErrorResponse.json"
             }
         }
     }

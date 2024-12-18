@@ -1,8 +1,8 @@
 {
     "get": {
         "tags": ["Events"],
-        "summary": "Get events",
-        "description": "Get events",
+        "summary": "Get hosting events",
+        "description": "Get hosting events",
         "parameters": [
             {
                 "name": "params",
@@ -31,27 +31,9 @@
                             },
                             "example": 0
                         },
-                        "attending": {
-                            "type": "boolean",
-                            "description": "Whether to filter by attending",
-                            "nullable": true,
-                            "schema": {
-                                "type": "boolean"
-                            },
-                            "example": false
-                        },
-                        "hosting": {
-                            "type": "boolean",
-                            "description": "Whether to filter by hosting",
-                            "nullable": true,
-                            "schema": {
-                                "type": "boolean"
-                            },
-                            "example": false
-                        },
                         "categoryId": {
                             "type": "number",
-                            "description": "The ID of the category",
+                            "description": "The category ID to filter by",
                             "nullable": true,
                             "schema": {
                                 "type": "number"
@@ -60,7 +42,7 @@
                         },
                         "keyword": {
                             "type": "string",
-                            "description": "The keyword to search for",
+                            "description": "The keyword to filter by",
                             "nullable": true,
                             "schema": {
                                 "type": "string"
@@ -69,7 +51,7 @@
                         },
                         "past": {
                             "type": "boolean",
-                            "description": "Whether to filter by past events",
+                            "description": "Whether to include past events",
                             "nullable": true,
                             "schema": {
                                 "type": "boolean"
@@ -78,62 +60,17 @@
                         },
                         "cityId": {
                             "type": "string",
-                            "description": "The ID of the city",
+                            "description": "The city ID to filter by",
                             "nullable": true,
                             "schema": {
                                 "type": "string"
                             },
                             "example": "1"
-                        },
-                        "latitude": {
-                            "type": "number",
-                            "description": "The latitude",
-                            "nullable": true,
-                            "schema": {
-                                "type": "number"
-                            },
-                            "example": 1
-                        },
-                        "longitude": {
-                            "type": "number",
-                            "description": "The longitude",
-                            "nullable": true,
-                            "schema": {
-                                "type": "number"
-                            },
-                            "example": 1
-                        },
-                        "radius": {
-                            "type": "number",
-                            "description": "The radius",
-                            "nullable": true,
-                            "schema": {
-                                "type": "number"
-                            },
-                            "example": 1
-                        },
-                        "userId": {
-                            "type": "string",
-                            "description": "The ID of the user",
-                            "nullable": true,
-                            "schema": {
-                                "type": "string"
-                            },
-                            "example": "1"
-                        },
-                        "maxDate": {
-                            "type": "string",
-                            "description": "The maximum date",
-                            "nullable": true,
-                            "schema": {
-                                "type": "string"
-                            },
-                            "example": "2024-01-01"
                         }
                     }
                 }
             }
-        ],  
+        ],
         "responses": {
             "200": {
                 "description": "Events retrieved successfully",
@@ -143,7 +80,7 @@
                             "type": "array",
                             "nullable": true,
                             "items": {
-                                "$ref": "../../components/schemas/SimpleEvent.json"
+                                "$ref": "../../../components/schemas/SimpleEvent.json"
                             }
                         }
                     }
@@ -159,7 +96,7 @@
                 "description": "Internal Server Error"
             },
             "default": {
-                "$ref": "../../components/schemas/ErrorResponse.json"
+                "$ref": "../../../components/schemas/ErrorResponse.json"
             }
         }
     }
