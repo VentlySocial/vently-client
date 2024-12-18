@@ -1,5 +1,6 @@
 {
     "get": {
+        "tags": ["City"],
         "summary": "Retrieve a city by its UUID",
         "description": "Fetches a single city using its unique identifier.",
         "parameters": [

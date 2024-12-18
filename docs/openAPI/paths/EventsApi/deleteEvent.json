@@ -1,0 +1,35 @@
+{
+    "delete": {
+        "tags": ["Events"],
+        "summary": "Delete an event",
+        "description": "Delete an existing event",
+        "parameters": [
+            {
+                "name": "uuid",
+                "in": "path",
+                "description": "The UUID of the event to delete",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Event deleted successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Event not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

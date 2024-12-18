@@ -1,5 +1,6 @@
 {
     "post": {
+        "tags": ["Auth"],
         "summary": "Confirm sign in with verification code",
         "description": "Confirm sign in with verification code",
         "parameters": [

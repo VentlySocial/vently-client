@@ -1,0 +1,76 @@
+{
+    "get": {
+        "tags": ["Events"],
+        "summary": "Get public events for an organization",
+        "description": "Get public events for an organization",
+        "parameters": [
+            {
+                "name": "params",
+                "in": "query",
+                "description": "The parameters to filter by",
+                "required": false,
+                "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "properties": {
+                        "limit": {
+                            "type": "number",
+                            "description": "The number of events to return",
+                            "nullable": true,
+                            "schema": {
+                                "type": "number"
+                            },
+                            "example": 10
+                        },
+                        "offset": {
+                            "type": "number",
+                            "description": "The number of events to skip",
+                            "nullable": true,
+                            "schema": {
+                                "type": "number"
+                            },
+                            "example": 0
+                        },
+                        "organizationId": {
+                            "type": "string",
+                            "description": "The ID of the organization",
+                            "nullable": false,
+                            "schema": {
+                                "type": "string"
+                            },
+                            "example": "1"
+                        }
+                    }
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Events retrieved successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "nullable": true,
+                            "items": {
+                                "$ref": "../../components/schemas/SimpleEvent.json"
+                            }
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Events not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

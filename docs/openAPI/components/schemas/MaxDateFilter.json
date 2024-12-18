@@ -1,0 +1,4 @@
+{
+    "type": "string",
+    "enum": ["none", "today", "tomorrow", "week", "month"]
+}

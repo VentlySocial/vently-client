@@ -1,0 +1,53 @@
+{
+    "put": {
+        "tags": ["Events"],
+        "summary": "Respond to RSVP request",
+        "description": "Respond to RSVP request",
+        "parameters": [
+            {
+                "name": "eventUuid",
+                "in": "path",
+                "description": "The UUID of the event to respond to RSVP request for",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "name": "userId",
+                "in": "path",
+                "description": "The ID of the user to respond to RSVP request for",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "name": "accept",
+                "in": "body",
+                "description": "Whether to accept or reject the RSVP request",
+                "required": true,
+                "schema": {
+                    "type": "boolean"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "RSVP request responded to successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Event or user not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

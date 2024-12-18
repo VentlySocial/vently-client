@@ -1,0 +1,42 @@
+{
+    "post": {
+        "tags": ["Events"],
+        "summary": "Update an event",
+        "description": "Update an existing event",
+        "parameters": [
+            {
+                "name": "uuid",
+                "in": "path",
+                "description": "The UUID of the event to update",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Event updated successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/Event.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Event not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

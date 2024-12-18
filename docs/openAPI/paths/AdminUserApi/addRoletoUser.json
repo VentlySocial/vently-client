@@ -1,5 +1,6 @@
 {
     "post": {
+        "tags": ["AdminUser"],
         "summary": "Adds a role to a user",
         "description": "Adds a role to a user",
         "parameters": [

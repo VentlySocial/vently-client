@@ -1,0 +1,46 @@
+{
+    "delete": {
+        "tags": ["Events"],
+        "summary": "Remove a co-host from an event",
+        "description": "Remove a co-host from an event",
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            },
+            {
+                "name": "cohostId",
+                "in": "path",
+                "description": "The ID of the co-host to remove",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Co-host removed successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Event not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

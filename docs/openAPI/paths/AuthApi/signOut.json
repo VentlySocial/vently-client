@@ -1,5 +1,6 @@
 {
     "post": {
+        "tags": ["Auth"],
         "summary": "Signs out the current user",
         "description": "Signs out the current user",
         "responses": {

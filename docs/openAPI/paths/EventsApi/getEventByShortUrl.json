@@ -1,0 +1,43 @@
+{
+    "get": {
+        "tags": ["Events"],
+        "summary": "Get event by short url",
+        "description": "Get event by short url",
+        "parameters": [
+            {
+                "name": "shortUrl",
+                "in": "path",
+                "description": "The shortUrl of the event to get",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Event found",
+                "nullable": true,
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/Event.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Event not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

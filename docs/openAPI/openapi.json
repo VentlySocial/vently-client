@@ -7,28 +7,34 @@
     },
     "paths": {
         "/adminUser": {
-            "$ref": "./paths/adminUserApi/addRoleToUser.json"
+            "$ref": "./paths/AdminUserApi/addRoleToUser.json"
         },
         "/auth/signin": {
-            "$ref": "./paths/authApi/signIn.json"
+            "$ref": "./paths/AuthApi/signIn.json"
         },
         "/auth/confirm": {
-            "$ref": "./paths/authApi/confirm.json"
+            "$ref": "./paths/AuthApi/confirm.json"
         },
         "/auth/signout": {
-            "$ref": "./paths/authApi/signOut.json"
+            "$ref": "./paths/AuthApi/signOut.json"
         },
         "/categories": {
-            "$ref": "./paths/categoryApi/getCategories.json"
+            "$ref": "./paths/CategoryApi/getCategories.json"
         },
         "/cities": {
-            "$ref": "./paths/cityApi/getAllCities.json"
+            "$ref": "./paths/CityApi/getAllCities.json"
         },
         "/cities/{uuid}": {
-            "$ref": "./paths/cityApi/getCitybyUUID.json"
+            "$ref": "./paths/CityApi/getCitybyUUID.json"
         },
         "/cities/default": {
-            "$ref": "./paths/cityApi/getCityDefault.json"
+            "$ref": "./paths/CityApi/getDefaultCity.json"
+        },
+        "/events": {
+            "$ref": "./paths/EventsApi/createEvent.json"
+        },
+        "/events/{uuid}": {
+            "$ref": "./paths/EventsApi/updateEvent.json"
         }
     },
     "components": {

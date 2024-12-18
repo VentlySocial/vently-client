@@ -1,5 +1,6 @@
 {
     "get": {
+        "tags": ["Auth"],
         "summary": "Checks if the user is logged in",
         "description": "Checks if the user is logged in",
         "responses": {

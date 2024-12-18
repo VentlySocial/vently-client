@@ -1,5 +1,6 @@
 {
   "get": {
+    "tags": ["City"],
     "summary": "Retrieve the default city",
     "description": "Fetches the default city. Optionally sets it as the current city.",
     "parameters": [

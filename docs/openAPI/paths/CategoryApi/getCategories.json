@@ -2,17 +2,7 @@
     "get": {
         "tags": ["Category"],
         "summary": "Get all categories",
-        "parameters": [
-            {
-                "name": "AbortController",
-                "in": "query",
-                "description": "AbortController",
-                "required": false,
-                "schema": {
-                    "$ref": "../../components/schemas/AbortController.json"
-                }
-            }
-        ],
+        "description": "Get all categories",
         "responses": {
             "200": {
                 "description": "Categories retrieved successfully",
@@ -20,6 +10,7 @@
                     "application/json": {
                         "schema": {
                             "type": "array",
+                            "nullable": true,
                             "items": {
                                 "$ref": "../../components/schemas/Category.json"
                             }
@@ -29,6 +20,9 @@
             },
             "400": {
                 "description": "Bad Request"
+            },
+            "404": {
+                "description": "Categories not found"
             },
             "500": {
                 "description": "Internal Server Error"

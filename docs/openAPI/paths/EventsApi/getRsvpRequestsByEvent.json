@@ -1,0 +1,46 @@
+{
+    "get": {
+        "tags": ["Events"],
+        "summary": "Get RSVP requests by event",
+        "description": "Get RSVP requests by event",
+        "parameters": [
+            {
+                "name": "eventUuid",
+                "in": "path",
+                "description": "The UUID of the event to get RSVP requests for",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "RSVP requests retrieved successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "nullable": true,
+                            "items": {
+                                "$ref": "../../components/schemas/RsvpRequest.json"
+                            }
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Event not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

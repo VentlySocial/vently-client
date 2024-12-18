@@ -1,0 +1,59 @@
+{
+    "put": {
+        "tags": ["Events"],
+        "summary": "RSVP to an event",
+        "description": "RSVP to an event",
+        "parameters": [
+            {
+                "name": "eventUuid",
+                "in": "path",
+                "description": "The UUID of the event to RSVP to",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "name": "going",
+                "in": "body",
+                "description": "Whether the user is going to the event",
+                "required": true,
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "name": "ticketTierId",
+                "in": "body",
+                "description": "The ID of the ticket tier the user is RSVPing to",
+                "required": false,
+                "schema": {
+                    "type": "number"
+                }
+            },
+            {
+                "name": "stripeTransactionId",
+                "in": "body",
+                "description": "The ID of the stripe transaction the user is RSVPing to",
+                "required": false,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "RSVP created successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

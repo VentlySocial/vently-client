@@ -1,0 +1,35 @@
+{
+    "get": {
+        "tags": ["Contacts"],
+        "summary": "Get Contacts Lists",
+        "description": "Get Contacts Lists",
+        "responses": {
+            "200": {
+                "description": "Contacts Lists retrieved successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "nullable": true,
+                            "items": {
+                                "$ref": "../../components/schemas/ContactList.json"
+                            }
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Contact Lists not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "description": "An unexpected error occurred"
+            }
+        }
+    }
+}

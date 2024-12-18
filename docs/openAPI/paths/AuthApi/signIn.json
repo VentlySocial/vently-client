@@ -1,5 +1,6 @@
 {
     "post": {
+        "tags": ["Auth"],
         "summary": "Sign in with phone number",
         "description": "Sign in with phone number",
         "parameters": [
