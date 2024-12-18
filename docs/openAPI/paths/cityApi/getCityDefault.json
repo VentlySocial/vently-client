@@ -25,6 +25,9 @@
           }
         }
       },
+      "400": {
+        "description": "Bad Request"
+      },
       "404": {
         "description": "Default city not found",
         "content": {
@@ -34,6 +37,12 @@
             }
           }
         }
+      },
+      "500": {
+        "description": "Internal Server Error"
+      },
+      "default": {
+        "$ref": "../../components/schemas/ErrorResponse.json"
       }
     }
   }

@@ -16,24 +16,30 @@
         ],
         "responses": {
             "200": {
-            "description": "City details",
-            "content": {
-                "application/json": {
-                "schema": {
-                    "$ref": "../../components/schemas/City.json"
+                "description": "City details",
+                "content": {
+                    "application/json": {
+                    "schema": {
+                        "$ref": "../../components/schemas/City.json"
+                    }
+                    }
                 }
-                }
-            }
             },
             "404": {
-            "description": "City not found",
-            "content": {
-                "application/json": {
-                "schema": {
-                    "$ref": "../../components/schemas/ErrorResponse.json"
+                "description": "City not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
                 }
-                }
-            }
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
             }
         }
     }

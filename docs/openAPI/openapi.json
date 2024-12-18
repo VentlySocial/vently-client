@@ -18,11 +18,8 @@
         "/auth/signout": {
             "$ref": "./paths/authApi/signOut.json"
         },
-        "/base": {
-            "$ref": "./paths/baseApi.json"
-        },
-        "/category": {
-            "$ref": "./paths/categoryApi.json"
+        "/categories": {
+            "$ref": "./paths/categoryApi/getCategories.json"
         },
         "/cities": {
             "$ref": "./paths/cityApi/getAllCities.json"
@@ -32,28 +29,13 @@
         },
         "/cities/default": {
             "$ref": "./paths/cityApi/getCityDefault.json"
-        },
-        "/events": {
-            "$ref": "./paths/eventsApi.json"
-        },
-        "/images": {
-            "$ref": "./paths/imagesApi.json"
-        },
-        "/notifications": {
-            "$ref": "./paths/notificationsApi.json"
-        },
-        "/organization": {
-            "$ref": "./paths/organizationsApi.json"
-        },
-        "/payments": {
-            "$ref": "./paths/paymentsApi.json"
-        },
-        "/posts": {
-            "$ref": "./paths/postsApi.json"
         }
     },
     "components": {
         "schemas": {
+            "AbortController": {
+                "$ref": "./components/schemas/AbortController.json"
+            },
             "Category": {
                 "$ref": "./components/schemas/Category.json"
             },

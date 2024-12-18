@@ -57,27 +57,33 @@
         ],
         "responses": {
             "200": {
-            "description": "A list of cities",
-            "content": {
-                "application/json": {
-                "schema": {
-                    "type": "array",
-                    "items": {
-                    "$ref": "../../components/schemas/City.json"
+                "description": "A list of cities",
+                "content": {
+                    "application/json": {
+                    "schema": {
+                        "type": "array",
+                        "items": {
+                        "$ref": "../../components/schemas/City.json"
+                        }
+                    }
                     }
                 }
-                }
-            }
             },
             "400": {
-            "description": "Invalid query parameters",
-            "content": {
-                "application/json": {
-                "schema": {
-                    "$ref": "../../components/schemas/ErrorResponse.json"
+                "description": "Invalid query parameters",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
                 }
-                }
-            }
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
             }
         }
     }
