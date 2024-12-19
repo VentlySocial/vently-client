@@ -153,6 +153,9 @@
             "SimpleCohost": {
                 "$ref": "./components/schemas/SimpleCohost.json"
             },
+            "SimpleEvent": {
+                "$ref": "./components/schemas/SimpleEvent.json"
+            },
             "SimpleOrganization": {
                 "$ref": "./components/schemas/SimpleOrganization.json"
             },

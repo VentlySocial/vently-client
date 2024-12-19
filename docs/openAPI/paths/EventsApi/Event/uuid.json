@@ -94,6 +94,7 @@
                 "content": {
                     "application/json": {
                         "schema": {
+                            "nullable": true,
                             "$ref": "../../../components/schemas/Event.json"
                         }
                     }

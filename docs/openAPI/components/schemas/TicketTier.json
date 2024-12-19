@@ -1,0 +1,28 @@
+{
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "price": {
+            "type": "number"
+        },
+        "label": {
+            "type": "string"
+        },
+        "currencyId": {
+            "type": "number"
+        },
+        "ticketLimit": {
+            "type": "number"
+        },
+        "expires": {
+            "type": "string",
+            "format": "date-time"
+        }
+    },
+    "required": ["name", "description", "price", "label", "currencyId", "ticketLimit", "expires"]
+}
