@@ -1,0 +1,36 @@
+{
+    "delete": {
+        "tags": ["Payments"],
+        "summary": "Delete a ticket tier",
+        "description": "Delete a ticket tier",
+        "parameters": [
+            {
+                "name": "ticketTierId",
+                "in": "path",
+                "description": "Ticket tier ID",
+                "required": true,
+                "schema": {
+                    "type": "number"
+                },
+                "example": 1
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Ticket tier deleted successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

@@ -131,6 +131,36 @@
         },
         "/users/{userUuid}/organizations?{limit}&{offset}": {
             "$ref": "./paths/OrganizationApi/getUserOrganizations.json"
+        },
+        "/events/{eventUuid}/ticket-tiers": {
+            "$ref": "./paths/PaymentsApi/ticketTier.json"
+        },
+        "/ticket-tiers/{ticketTierId}": {
+            "$ref": "./paths/PaymentsApi/deleteTicketTier.json"
+        },
+        "/currencies": {
+            "$ref": "./paths/PaymentsApi/getCurrencies.json"
+        },
+        "/payments/accounts": {
+            "$ref": "./paths/PaymentsApi/getStripeAccountIdForCurrentUser.json"
+        },
+        "/organizations/{organizationId}/payments/accounts": {
+            "$ref": "./paths/PaymentsApi/getStripeAccountIdForOrganization.json"
+        },
+        "/payments/accounts/sessions?ui={ui}": {
+            "$ref": "./paths/PaymentsApi/getStripeAccountSessionClientSecretForCurrentUser.json"
+        },
+        "/organizations/{organizationId}/payments/accounts/sessions?ui={ui}": {
+            "$ref": "./paths/PaymentsApi/getStripeAccountSessionClientSecretForOrganization.json"
+        },
+        "/me/payments/sellers/account": {
+            "$ref": "./paths/PaymentsApi/hasSellerAccount.json"
+        },
+        "/organizations/{organizationId}/payments/sellers/account": {
+            "$ref": "./paths/PaymentsApi/organizationHasSellerAccount.json"
+        },
+        "/payments/intent": {
+            "$ref": "./paths/PaymentsApi/getPaymentIntent.json"
         }
     },
     "components": {

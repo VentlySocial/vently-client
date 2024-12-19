@@ -1,0 +1,31 @@
+{
+    "get": {
+        "tags": ["Payments"],
+        "summary": "Check if organization has a seller account",
+        "description": "Check if organization has a seller account",
+        "responses": {
+            "200": {
+                "description": "Organization has a seller account",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

@@ -1,0 +1,54 @@
+{
+    "post": {
+        "tags": ["Payments"],
+        "summary": "Get payment intent",
+        "description": "Get payment intent",
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "ticketTierUuid": {
+                                "type": "string",
+                                "description": "Ticket tier UUID",
+                                "example": "123e4567-e89b-12d3-a456-426614174000"
+                            },
+                            "eventUuid": {
+                                "type": "string",
+                                "description": "Event UUID",
+                                "example": "123e4567-e89b-12d3-a456-426614174000"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Payment intent fetched successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "string",
+                            "nullable": true
+                        },
+                        "example": "pi_3P9dY2EeZvKYlo2C18q6Qq5s"
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

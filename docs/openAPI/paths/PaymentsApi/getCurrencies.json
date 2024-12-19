@@ -1,0 +1,33 @@
+{
+    "get": {
+        "tags": ["Payments"],
+        "summary": "Get currencies",
+        "description": "Get currencies"
+    },
+    "responses": {
+        "200": {
+            "description": "Currencies fetched successfully",
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "array",
+                        "$ref": "../../components/schemas/Currency.json",
+                        "nullable": true
+                    }
+                }
+            }
+        },
+        "400": {
+            "description": "Bad Request"
+        },
+        "404": {
+            "description": "Not Found"
+        },
+        "500": {
+            "description": "Internal Server Error"
+        },
+        "default": {
+            "$ref": "../../components/schemas/ErrorResponse.json"
+        }
+    }
+}
