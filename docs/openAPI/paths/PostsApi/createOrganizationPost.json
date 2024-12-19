@@ -1,0 +1,28 @@
+{
+    "post": {
+        "tags": ["Posts"],
+        "summary": "Create a post for an organization",
+        "description": "Create a post for an organization",
+        "parameters": [
+            {
+                "name": "organizationUuid",
+                "in": "path",
+                "description": "Organization UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            }
+        ],
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../../components/schemas/NewPost.json"
+                    }
+                }
+            }
+        }
+    }
+}

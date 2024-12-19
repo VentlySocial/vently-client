@@ -161,6 +161,39 @@
         },
         "/payments/intent": {
             "$ref": "./paths/PaymentsApi/getPaymentIntent.json"
+        },
+        "/cities/{cityUuid}/posts": {
+            "$ref": "./paths/PostsApi/createCityPost.json"
+        },
+        "/events/{eventUuid}/posts": {
+            "$ref": "./paths/PostsApi/createEventPost.json"
+        },
+        "/organizations/{organizationUuid}/posts": {
+            "$ref": "./paths/PostsApi/createOrganizationPost.json"
+        },
+        "/posts/{postUuid}/comments": {
+            "$ref": "./paths/PostsApi/createPostComment.json"
+        },
+        "/posts/{postUuid}": {
+            "$ref": "./paths/PostsApi/post.json"
+        },
+        "/cities/{cityUuid}/posts?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostsByCity.json"
+        },
+        "/events/{eventUuid}/posts?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostsByEvent.json"
+        },
+        "/users/{userUuid}/posts?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostsByUser.json"
+        },
+        "/organizations/{organizationUuid}/posts?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostsByOrganization.json"
+        },
+        "/posts/{postUuid}/likes": {
+            "$ref": "./paths/PostsApi/likePost.json"
+        },
+        "/posts/{postUuid}/comments?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostComments.json"
         }
     },
     "components": {
