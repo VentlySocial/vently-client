@@ -83,6 +83,12 @@
         },
         "/events/{eventUuid}/cohosts/{cohostId}": {
             "$ref": "./paths/EventsApi/Cohosts/removeCohost.json"
+        },
+        "/images/upload": {
+            "$ref": "./paths/ImagesApi/uploadImage.json"
+        },
+        "/images/upload/presigned/{fileExtension}": {
+            "$ref": "./paths/ImagesApi/getPresignedUrl.json"
         }
     },
     "components": {
@@ -99,8 +105,14 @@
             "ConfirmAuthResponse": {
                 "$ref": "./components/schemas/ConfirmAuthResponse.json"
             },
+            "ContactList": {
+                "$ref": "./components/schemas/ContactList.json"
+            },
             "Currency": {
                 "$ref": "./components/schemas/Currency.json"
+            },
+            "ErrorResponse": {
+                "$ref": "./components/schemas/ErrorResponse.json"
             },
             "Event": {
                 "$ref": "./components/schemas/Event.json"
@@ -113,6 +125,9 @@
             },
             "Invitation": {
                 "$ref": "./components/schemas/Invitation.json"
+            },
+            "MaxDateFilter": {
+                "$ref": "./components/schemas/MaxDateFilter.json"
             },
             "NewEvent": {
                 "$ref": "./components/schemas/NewEvent.json"
@@ -159,14 +174,17 @@
             "SimpleOrganization": {
                 "$ref": "./components/schemas/SimpleOrganization.json"
             },
+            "SimpleTicketTier": {
+                "$ref": "./components/schemas/SimpleTicketTier.json"
+            },
             "SimpleUser": {
                 "$ref": "./components/schemas/SimpleUser.json"
             },
             "Social": {
                 "$ref": "./components/schemas/Social.json"
             },
-            "ErrorResponse": {
-                "$ref": "./components/schemas/ErrorResponse.json"
+            "TicketTier": {
+                "$ref": "./components/schemas/TicketTier.json"
             }
         }
     }

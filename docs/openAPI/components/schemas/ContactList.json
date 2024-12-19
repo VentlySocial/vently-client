@@ -10,7 +10,7 @@
         "attendees": {
             "type": "array",
             "items": {
-                "$ref": "#/components/schemas/SimpleUser"
+                "$ref": "./SimpleUser.json"
             }
         }
     },
