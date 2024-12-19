@@ -20,8 +20,7 @@
             "type": "number"
         },
         "expires": {
-            "type": "string",
-            "format": "date-time"
+            "$ref": "./Date.json"
         }
     },
     "required": ["name", "description", "price", "label", "currencyId", "ticketLimit", "expires"]

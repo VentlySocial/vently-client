@@ -29,8 +29,7 @@
             "type": "string"
         },
         "start": {
-            "type": "string",
-            "format": "date-time"
+            "$ref": "./Date.json"
         },
         "rsvps": {
             "type": "number"

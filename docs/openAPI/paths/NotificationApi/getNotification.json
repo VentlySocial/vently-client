@@ -1,0 +1,55 @@
+{
+    "get": {
+        "tags": ["Notifications"],
+        "summary": "Get notifications",
+        "description": "Get notifications",
+        "parameters": [
+            {
+                "name": "limit",
+                "in": "query",
+                "description": "The number of notifications to retrieve",
+                "required": false,
+                "default": 10,
+                "schema": {
+                    "type": "number",
+                    "example": 10
+                }
+            },
+            {
+                "name": "offset",
+                "in": "query",
+                "description": "The offset of the notifications to retrieve",
+                "required": false,
+                "default": 0,
+                "schema": {
+                    "type": "number",
+                    "example": 0
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Notifications retrieved successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/VentlyNotificationResponse.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

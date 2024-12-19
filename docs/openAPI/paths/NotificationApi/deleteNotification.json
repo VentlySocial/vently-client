@@ -1,0 +1,36 @@
+{
+    "delete": {
+        "tags": ["Notifications"],
+        "summary": "Delete a notification",
+        "description": "Delete a notification",
+        "parameters": [
+            {
+                "name": "notificationId",
+                "in": "path",
+                "description": "The ID of the notification to delete",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Notification deleted successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

@@ -89,6 +89,21 @@
         },
         "/images/upload/presigned/{fileExtension}": {
             "$ref": "./paths/ImagesApi/getPresignedUrl.json"
+        },
+        "/events/{eventId}/invites": {
+            "$ref": "./paths/InvitationsApi/invitations.json"
+        },
+        "/push/register": {
+            "$ref": "./paths/NotificationApi/pushNotification.json"
+        },
+        "/notifications": {
+            "$ref": "./paths/NotificationApi/getNotification.json"
+        },
+        "/notifications/{notificationId}": {
+            "$ref": "./paths/NotificationApi/deleteNotification.json"
+        },
+        "/sms-consent": {
+            "$ref": "./paths/NotificationApi/smsConsent.json"
         }
     },
     "components": {

@@ -11,12 +11,10 @@
             "type": "string"
         },
         "start": {
-            "type": "string",
-            "format": "date-time"
+            "$ref": "./Date.json"
         },
         "end": {
-            "type": "string",
-            "format": "date-time"
+            "$ref": "./Date.json"
         },
         "rsvpType": {
             "type": "integer",

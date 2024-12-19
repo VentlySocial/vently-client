@@ -1,0 +1,66 @@
+{
+    "get": {
+        "tags": ["Notifications"],
+        "summary": "Get SMS consent",
+        "description": "Get SMS consent",
+        "responses": {
+            "200": {
+                "description": "SMS consent retrieved successfully",
+                "content": {
+                    "boolean": {
+                        "example": true
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
+    "put": {
+        "tags": ["Notifications"],
+        "summary": "Update SMS consent",
+        "description": "Update SMS consent",
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "hasConsented": {
+                                "type": "boolean",
+                                "example": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "SMS consent updated successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

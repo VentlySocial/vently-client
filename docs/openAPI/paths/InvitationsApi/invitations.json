@@ -1,0 +1,138 @@
+{
+    "get": {
+        "tags": ["Invitations"],
+        "summary": "Get invitations for an event",
+        "description": "Get invitations for an event",
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Invitations retrieved successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "../../components/schemas/Invitation.json"
+                            },
+                            "nullable": true
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
+    "post": {
+        "tags": ["Invitations"],
+        "summary": "Create an invitation for an event",
+        "description": "Create an invitation for an event",
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "oneOf": [
+                        {
+                            "type": "object",
+                            "properties": {
+                                "userId": {
+                                    "name": "userId",
+                                    "in": "body",
+                                    "description": "The ID of the user to invite",
+                                    "required": true,
+                                    "type": "string",
+                                    "example": "123"
+                                }
+                            }
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "firstName": {
+                                    "name": "firstName",
+                                    "in": "body",
+                                    "description": "The first name of the user to invite",
+                                    "required": true,
+                                    "type": "string",
+                                    "example": "John"
+                                },
+                                "lastName": {
+                                    "name": "lastName",
+                                    "in": "body",
+                                    "description": "The last name of the user to invite",
+                                    "required": true,
+                                    "type": "string",
+                                    "example": "Doe"
+                                },
+                                "email": {
+                                    "name": "email",
+                                    "in": "body",
+                                    "description": "The email of the user to invite",
+                                    "required": true,
+                                    "type": "string",
+                                    "example": "test@test.com"
+                                },
+                                "phoneNumber": {
+                                    "name": "phoneNumber",
+                                    "in": "body",
+                                    "description": "The phone number of the user to invite",
+                                    "required": false,
+                                    "type": "string",
+                                    "example": "1234567890"
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Invitation created successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

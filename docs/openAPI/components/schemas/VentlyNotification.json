@@ -1,0 +1,41 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string",
+            "description": "The ID of the notification",
+            "required": true,
+            "example": "123"
+        },
+        "message": {
+            "type": "string",
+            "description": "The message of the notification",
+            "required": true,
+            "example": "You have a new follower"
+        },
+        "isRead": {
+            "type": "boolean",
+            "description": "Whether the notification has been read",
+            "required": true,
+            "example": false
+        },
+        "notificationTimestamp": {
+            "$ref": "../../components/schemas/Date.json"
+        },
+        "actionTypeId": {
+            "$ref": "../../components/schemas/VentlyNotificationActionType.json",
+            "description": "The type of action for the notification",
+            "required": false
+        },
+        "actionEntityId": {
+            "type": "string",
+            "description": "The ID of the entity related to the action",
+            "required": false
+        },
+        "secondaryActionEntityId": {
+            "type": "string",
+            "description": "The ID of the secondary entity related to the action",
+            "required": false
+        }
+    }
+}
