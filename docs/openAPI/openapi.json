@@ -194,6 +194,36 @@
         },
         "/posts/{postUuid}/comments?{limit}&{offset}": {
             "$ref": "./paths/PostsApi/getPostComments.json"
+        },
+        "/me": {
+            "$ref": "./paths/usersApi/currentUser.json"
+        },
+        "/users/{uuid}": {
+            "$ref": "./paths/usersApi/getUser.json"
+        },
+        "/users/{uuid}/followers?{limit}&{offset}": {
+            "$ref": "./paths/usersApi/getFollowers.json"
+        },
+        "/users/{uuid}/following?{limit}&{offset}": {
+            "$ref": "./paths/usersApi/getFollowing.json"
+        },
+        "/users/{uuid}/followers": {
+            "$ref": "./paths/usersApi/followUser.json"
+        },
+        "/me/followers?{limit}&{offset}": {
+            "$ref": "./paths/usersApi/getCurrentUserFollowers.json"
+        },
+        "/me/following?{limit}&{offset}": {
+            "$ref": "./paths/usersApi/getCurrentUserFollowing.json"
+        },
+        "/users/blocks": {
+            "$ref": "./paths/usersApi/getBlocks.json"
+        },
+        "/users/blocks/{uuid}": {
+            "$ref": "./paths/usersApi/block.json"
+        },
+        "/users/search?{query}&{limit}&{offset}": {
+            "$ref": "./paths/usersApi/searchUser.json"
         }
     },
     "components": {

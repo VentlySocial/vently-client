@@ -46,10 +46,34 @@
                 "description": "RSVP created successfully"
             },
             "400": {
-                "description": "Bad Request"
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
             },
             "500": {
-                "description": "Internal Server Error"
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
             },
             "default": {
                 "$ref": "../../../components/schemas/ErrorResponse.json"
@@ -76,7 +100,8 @@
                 "description": "The number of RSVPs to return",
                 "required": false,
                 "schema": {
-                    "type": "number"
+                    "type": "number",
+                    "minimum": 1
                 },
                 "default": 10
             },
@@ -86,7 +111,8 @@
                 "description": "The number of RSVPs to skip",
                 "required": false,
                 "schema": {
-                    "type": "number"
+                    "type": "number",
+                    "minimum": 0
                 },
                 "default": 0
             }
@@ -107,13 +133,34 @@
                 }
             },
             "400": {
-                "description": "Bad Request"
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
             },
             "404": {
-                "description": "Event not found"
+                "description": "Event not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
             },
             "500": {
-                "description": "Internal Server Error"
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
             },
             "default": {
                 "$ref": "../../../components/schemas/ErrorResponse.json"

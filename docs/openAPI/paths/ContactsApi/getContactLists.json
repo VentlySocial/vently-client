@@ -19,16 +19,37 @@
                 }
             },
             "400": {
-                "description": "Bad Request"
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
             },
             "404": {
-                "description": "Contact Lists not found"
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
             },
             "500": {
-                "description": "Internal Server Error"
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
             },
             "default": {
-                "description": "An unexpected error occurred"
+                "$ref": "../../components/schemas/ErrorResponse.json"
             }
         }
     }

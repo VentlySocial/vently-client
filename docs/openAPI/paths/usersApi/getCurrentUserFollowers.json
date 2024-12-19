@@ -1,0 +1,80 @@
+{
+    "get": {
+        "tags": ["Users"],
+        "summary": "Get the current user's followers",
+        "description": "Get the current user's followers",
+        "parameters": [
+            {
+                "name": "limit",
+                "in": "query",
+                "description": "The number of followers to return",
+                "required": false,
+                "schema": {
+                    "type": "number",
+                    "default": 10
+                },
+                "example": 10
+            },
+            {
+                "name": "offset",
+                "in": "query",
+                "description": "The number of followers to skip",
+                "required": false,
+                "schema": {
+                    "type": "number",
+                    "default": 0
+                },
+                "example": 0
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Followers found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "../../components/schemas/SimpleUser.json"
+                            },
+                            "nullable": true
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

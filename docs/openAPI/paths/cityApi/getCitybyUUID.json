@@ -27,8 +27,18 @@
                     }
                 }
             },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
             "404": {
-                "description": "City not found",
+                "description": "User not found",
                 "content": {
                     "application/json": {
                         "schema": {
@@ -38,7 +48,14 @@
                 }
             },
             "500": {
-                "description": "Internal Server Error"
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
             },
             "default": {
                 "$ref": "../../components/schemas/ErrorResponse.json"
