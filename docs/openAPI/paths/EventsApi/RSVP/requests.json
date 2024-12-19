@@ -33,7 +33,7 @@
             }
         ],
         "responses": {
-            "200": {
+            "204": {
                 "description": "RSVP request responded to successfully"
             },
             "400": {

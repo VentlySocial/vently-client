@@ -1,0 +1,46 @@
+{
+    "post": {
+        "tags": ["Organizations"],
+        "summary": "Respond to an owner invitation",
+        "description": "Respond to an owner invitation",
+        "parameters": [
+            {
+                "name": "organizationUuid",
+                "in": "path",
+                "description": "Organization UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            },
+            {
+                "name": "accepted",
+                "in": "body",
+                "description": "Accepted",
+                "required": true,
+                "schema": {
+                    "type": "boolean"
+                },
+                "example": true
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Owner invitation responded to successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Organization not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

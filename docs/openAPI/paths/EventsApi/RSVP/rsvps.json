@@ -42,7 +42,7 @@
             }
         ],
         "responses": {
-            "200": {
+            "204": {
                 "description": "RSVP created successfully"
             },
             "400": {

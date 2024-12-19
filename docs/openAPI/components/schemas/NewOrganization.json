@@ -23,7 +23,7 @@
             "type": "array",
             "items": {
                 "$ref": "./Social.json"
-        }
+            }
         },
         "location": {
             "$ref": "./Point.json"

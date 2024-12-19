@@ -46,7 +46,7 @@
             }
         },
         "responses": {
-            "200": {
+            "204": {
                 "description": "SMS consent updated successfully"
             },
             "400": {

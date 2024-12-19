@@ -1,0 +1,70 @@
+{
+    "post": {
+        "tags": ["Organizations"],
+        "summary": "Follow an organization",
+        "description": "Follow an organization",
+        "parameters": [
+            {
+                "name": "organizationUuid",
+                "in": "path",
+                "description": "Organization UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Organization followed successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Organization not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
+    "delete": {
+        "tags": ["Organizations"],
+        "summary": "Unfollow an organization",
+        "description": "Unfollow an organization",
+        "parameters": [
+            {
+                "name": "organizationUuid",
+                "in": "path",
+                "description": "Organization UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Organization unfollowed successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Organization not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

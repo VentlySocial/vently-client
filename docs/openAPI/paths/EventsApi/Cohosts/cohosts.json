@@ -77,7 +77,7 @@
             }
         ],
         "responses": {
-            "200": {
+            "204": {
                 "description": "Co-host added successfully"
             },
             "400": {
@@ -127,7 +127,7 @@
             }
         ],
         "responses": {
-            "200": {
+            "204": {
                 "description": "Co-host invitation responded to successfully"
             },
             "400": {

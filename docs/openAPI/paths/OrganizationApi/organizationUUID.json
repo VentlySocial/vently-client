@@ -1,0 +1,166 @@
+{
+    "get": {
+        "tags": ["Organizations"],
+        "summary": "Get organization",
+        "description": "Get organization",
+        "parameters": [
+            {
+                "name": "uuid",
+                "in": "path",
+                "description": "Organization UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Organization retrieved successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/Organization.json",
+                            "nullable": true
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Organization not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
+    "put": {
+        "tags": ["Organizations"],
+        "summary": "Update organization",
+        "description": "Update organization",
+        "parameters": [
+            {
+                "name": "uuid",
+                "in": "path",
+                "description": "Organization UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            }
+        ],
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "bio": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "cityId": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "profilePhotoId": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "profilePhotoBlurhash": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "address": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "socials": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "../../components/schemas/Social.json"
+                                },
+                                "nullable": true
+                            },
+                            "location": {
+                                "$ref": "../../components/schemas/Point.json",
+                                "nullable": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Organization updated successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/Organization.json",
+                            "nullable": true
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Organization not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
+    "delete": {
+        "tags": ["Organizations"],
+        "summary": "Delete organization",
+        "description": "Delete organization",
+        "parameters": [
+            {
+                "name": "uuid",
+                "in": "path",
+                "description": "Organization UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Organization deleted successfully"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Organization not found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

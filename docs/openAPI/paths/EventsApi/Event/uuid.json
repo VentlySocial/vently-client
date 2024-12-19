@@ -55,7 +55,7 @@
             }
         ],
         "responses": {
-            "200": {
+            "204": {
                 "description": "Event deleted successfully"
             },
             "400": {

@@ -1,0 +1,77 @@
+{
+    "post": {
+        "tags": ["Organizations"],
+        "summary": "Create an organization",
+        "description": "Create an organization",
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "bio": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "cityId": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "profilePhotoId": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "profilePhotoBlurhash": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "address": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "socials": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "../../components/schemas/Social.json"
+                                },
+                                "nullable": true
+                            },
+                            "location": {
+                                "$ref": "../../components/schemas/Point.json",
+                                "nullable": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Organization created successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/Organization.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "500": {
+                "description": "Internal Server Error"
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

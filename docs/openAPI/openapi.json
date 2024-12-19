@@ -104,6 +104,33 @@
         },
         "/sms-consent": {
             "$ref": "./paths/NotificationApi/smsConsent.json"
+        },
+        "/organizations": {
+            "$ref": "./paths/OrganizationApi/createOrganization.json"
+        },
+        "/organizations/{uuid}/followers?{limit}&{offset}": {
+            "$ref": "./paths/OrganizationApi/getOrganizationFollowers.json"
+        },
+        "/organizations/{uuid}": {
+            "$ref": "./paths/OrganizationApi/organizationUUID.json"
+        },
+        "/organizations?{cityId}&{keyword}&{limit}&{offset}": {
+            "$ref": "./paths/OrganizationApi/getAllOrganizationsForCity.json"
+        },
+        "/me/organizations?{limit}&{offset}": {
+            "$ref": "./paths/OrganizationApi/getMyOrganizations.json"
+        },
+        "/organizations/{uuid}/followers": {
+            "$ref": "./paths/OrganizationApi/followOrganization.json"
+        },
+        "/organizations/{organizationUuid}/owners": {
+            "$ref": "./paths/OrganizationApi/respondToOwnerInvitation.json"
+        },
+        "/organizations/{organizationUuid}/owners/{invitedUserUuid}": {
+            "$ref": "./paths/OrganizationApi/inviteOwner.json"
+        },
+        "/users/{userUuid}/organizations?{limit}&{offset}": {
+            "$ref": "./paths/OrganizationApi/getUserOrganizations.json"
         }
     },
     "components": {
