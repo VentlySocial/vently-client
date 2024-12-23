@@ -1,0 +1,38 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "ticketLimit": {
+            "type": "integer"
+        },
+        "expires": {
+            "$ref": "./Date.json"
+        },
+        "currencyId": {
+            "type": "integer"
+        },
+        "remaining": {
+            "type": "integer"
+        },
+        "price": {
+            "type": "integer"
+        },
+        "label": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "id",
+        "ticketLimit",
+        "currencyId",
+        "remaining",
+        "price",
+        "label",
+        "description"
+    ]
+}

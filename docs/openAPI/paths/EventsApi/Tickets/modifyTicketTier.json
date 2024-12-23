@@ -1,0 +1,148 @@
+{
+    "delete": {
+        "tags": ["Events"],
+        "summary": "Delete a ticket tier",
+        "description": "Delete a ticket tier",
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            },
+            {
+                "name": "ticketTierId",
+                "in": "path",
+                "description": "The ID of the ticket tier",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Ticket tier deleted successfully"
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
+    "post": {
+        "tags": ["Events"],
+        "summary": "Edit a ticket tier",
+        "description": "Edit a ticket tier",
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../../../components/schemas/NewTicketTier.json"
+                    }
+                }
+            }
+        },
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            },
+            {
+                "name": "ticketTierId",
+                "in": "path",
+                "description": "The ID of the ticket tier",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Ticket tier edited successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/TicketTier.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

@@ -1,0 +1,90 @@
+{
+    "get": {
+        "tags": ["Posts"],
+        "summary": "Get trending posts by city",
+        "description": "Get trending posts by city",
+        "parameters": [
+            {
+                "name": "cityUuid",
+                "in": "path",
+                "description": "City UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "description": "Limit",
+                "required": false,
+                "schema": {
+                    "type": "number",
+                    "default": 10,
+                    "minimum": 1
+                },
+                "example": 10
+            },
+            {
+                "name": "offset",
+                "in": "query",
+                "description": "Offset",
+                "required": false,
+                "schema": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0
+                },
+                "example": 0
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Posts fetched successfully",
+                "content": {
+                    "application/json": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "../../components/schemas/Post.json"
+                        },
+                        "nullable": true
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

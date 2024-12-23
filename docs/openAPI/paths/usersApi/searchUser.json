@@ -1,0 +1,94 @@
+{
+    "get": {
+        "tags": ["Users"],
+        "summary": "Search for users",
+        "description": "Search for users",
+        "parameters": [
+            {
+                "name": "query",
+                "in": "query",
+                "description": "The query to search for",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "style": "form",
+                "explode": false,
+                "allowReserved": false
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "description": "The number of users to return",
+                "required": false,
+                "schema": {
+                    "type": "integer",
+                    "default": 10,
+                    "minimum": 1
+                },
+                "example": 10
+            },
+            {
+                "name": "offset",
+                "in": "query",
+                "description": "The offset of the users to return",
+                "required": false,
+                "schema": {
+                    "type": "integer",
+                    "default": 0,
+                    "minimum": 0
+                },
+                "example": 0
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Users found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "../../components/schemas/SimpleUser.json"
+                            },
+                            "nullable": true
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

@@ -1,0 +1,5 @@
+apis:
+  docs/openAPI/adminUserApi.json:
+    alias: admin-user-api
+  docs/openapi/openapi.yaml:
+    alias: vently-api

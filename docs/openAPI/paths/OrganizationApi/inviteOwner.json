@@ -1,0 +1,74 @@
+{
+    "post": {
+        "tags": ["Organizations"],
+        "summary": "Invite an owner to an organization",
+        "description": "Invite an owner to an organization",
+        "parameters": [
+            {
+                "name": "organizationUuid",
+                "in": "path",
+                "description": "Organization UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            },
+            {
+                "name": "invitedUserUuid",
+                "in": "path",
+                "description": "Invited User UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Owner invited successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

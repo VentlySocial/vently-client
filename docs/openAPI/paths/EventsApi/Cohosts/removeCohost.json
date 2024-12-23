@@ -1,0 +1,67 @@
+{
+    "delete": {
+        "tags": ["Events"],
+        "summary": "Remove a co-host from an event",
+        "description": "Remove a co-host from an event",
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            },
+            {
+                "name": "cohostId",
+                "in": "path",
+                "description": "The ID of the co-host to remove",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Co-host removed successfully"
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

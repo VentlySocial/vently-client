@@ -1,0 +1,55 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "shortUrl": {
+            "type": "string"
+        },
+        "photoId": {
+            "type": "string"
+        },
+        "photoBlurhash": {
+            "type": "string"
+        },
+        "hostPhotoId": {
+            "type": "string"
+        },
+        "hostPhotoBlurhash": {
+            "type": "string"
+        },
+        "categoryName": {
+            "type": "string"
+        },
+        "categoryEmoji": {
+            "type": "string"
+        },
+        "start": {
+            "$ref": "./Date.json"
+        },
+        "rsvps": {
+            "type": "number"
+        },
+        "location": {
+            "$ref": "./Point.json"
+        }
+    },
+    "required": [
+        "id",
+        "name",
+        "shortUrl",
+        "photoId",
+        "photoBlurhash",
+        "hostPhotoId",
+        "hostPhotoBlurhash",
+        "categoryName",
+        "categoryEmoji",
+        "start",
+        "rsvps",
+        "location"
+    ]
+}

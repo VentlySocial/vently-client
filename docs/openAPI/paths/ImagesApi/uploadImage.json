@@ -1,0 +1,75 @@
+{
+    "put": {
+        "tags": ["Images"],
+        "summary": "Upload an image",
+        "description": "Upload an image",
+        "requestBody": {
+            "content": {
+                "image/*": {
+                    "schema": {
+                        "type": "string",
+                        "format": "binary"
+                    }
+                }
+            }
+        },
+        "parameters": [
+            {
+                "name": "includeBlurHash",
+                "in": "query",
+                "description": "Whether to include a blur hash in the response",
+                "required": false,
+                "schema": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "example": true
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Image uploaded successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ImageUploadResponse.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

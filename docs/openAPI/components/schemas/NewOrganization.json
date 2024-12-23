@@ -1,0 +1,38 @@
+{
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "bio": {
+            "type": "string"
+        },
+        "cityId": {
+            "type": "string"
+        },
+        "profilePhotoId": {
+            "type": "string"
+        },
+        "profilePhotoBlurhash": {
+            "type": "string"
+        },
+        "address": {
+            "type": "string"
+        },
+        "socials": {
+            "type": "array",
+            "items": {
+                "$ref": "./Social.json"
+            }
+        },
+        "location": {
+            "$ref": "./Point.json"
+        }
+    },
+    "required": [
+        "name",
+        "cityId",
+        "address",
+        "location"
+    ]
+} 

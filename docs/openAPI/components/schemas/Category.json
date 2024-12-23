@@ -1,0 +1,24 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "label": {
+            "type": "string"
+        },
+        "emoji": {
+            "type": "string"
+        }
+    },
+    "example": {
+        "id": 1,
+        "label": "Music",
+        "emoji": "🎶"
+    },
+    "required": [
+        "id",
+        "label",
+        "emoji"
+    ]
+} 

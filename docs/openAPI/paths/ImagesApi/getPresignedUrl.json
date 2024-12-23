@@ -1,0 +1,63 @@
+{
+    "get": {
+        "tags": ["Images"],
+        "summary": "Get a presigned URL for uploading an image",
+        "parameters": [
+            {
+                "name": "fileExtension",
+                "in": "query",
+                "description": "The file extension of the image",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Presigned URL for uploading an image",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "nullable": false,
+                            "$ref": "../../components/schemas/PresignedResponse.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

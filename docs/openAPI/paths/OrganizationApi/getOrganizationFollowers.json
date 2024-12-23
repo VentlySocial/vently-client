@@ -1,0 +1,92 @@
+{
+    "get": {
+        "tags": ["Organizations"],
+        "summary": "Get organization followers",
+        "description": "Get organization followers",
+        "parameters": [
+            {
+                "name": "uuid",
+                "in": "path",
+                "description": "Organization UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "description": "Limit",
+                "required": false,
+                "default": 10,
+                "schema": {
+                    "type": "number",
+                    "minimum": 1
+                },
+                "example": 10
+            },
+            {
+                "name": "offset",
+                "in": "query",
+                "description": "Offset",
+                "required": false,
+                "default": 0,
+                "schema": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "example": 0
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Organization followers retrieved successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "../../components/schemas/SimpleUser.json"
+                            },
+                            "nullable": true
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

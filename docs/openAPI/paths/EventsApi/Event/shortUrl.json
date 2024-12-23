@@ -1,0 +1,65 @@
+{
+    "get": {
+        "tags": ["Events"],
+        "summary": "Get event by short url",
+        "description": "Get event by short url",
+        "parameters": [
+            {
+                "name": "shortUrl",
+                "in": "path",
+                "description": "The shortUrl of the event to get",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Event found",
+                "nullable": true,
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "nullable": true,
+                            "$ref": "../../../components/schemas/Event.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

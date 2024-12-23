@@ -1,0 +1,210 @@
+{
+    "get": {
+        "tags": ["Events"],
+        "summary": "Get co-hosts for an event",
+        "description": "Get co-hosts for an event",
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Co-hosts retrieved successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "../../../components/schemas/SimpleCohost.json"
+                            }
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
+    "post": {
+        "tags": ["Events"],
+        "summary": "Add a co-host to an event",
+        "description": "Add a co-host to an event",
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "userId": {
+                                "type": "string",
+                                "description": "The ID of the user to add as a co-host",
+                                "example": "1"
+                            }
+                        },
+                        "required": ["userId"]
+                    }
+                }
+            }
+        },
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Co-host added successfully"
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
+    "put": {
+        "tags": ["Events"],
+        "summary": "Respond to a co-host invitation",
+        "description": "Respond to a co-host invitation",
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "accept": {
+                                "type": "boolean",
+                                "description": "Whether to accept the invitation",
+                                "example": true
+                            }
+                        },
+                        "required": ["accept"]
+                    }
+                }
+            }
+        },
+        "parameters": [
+            {
+                "name": "eventId",
+                "in": "path",
+                "description": "The ID of the event",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Co-host invitation responded to successfully"
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

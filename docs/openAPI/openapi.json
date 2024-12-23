@@ -1,0 +1,326 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Vently API",
+        "version": "1.0.0",
+        "description": "API for Vently website"
+    },
+    "paths": {
+        "/users/{uuid}/roles": {
+            "$ref": "./paths/AdminUserApi/addRoleToUser.json"
+        },
+        "/auth/signin": {
+            "$ref": "./paths/AuthApi/signIn.json"
+        },
+        "/auth/confirm": {
+            "$ref": "./paths/AuthApi/confirm.json"
+        },
+        "/auth/signout": {
+            "$ref": "./paths/AuthApi/signOut.json"
+        },
+        "/auth/isloggedin": {
+            "$ref": "./paths/AuthApi/isLoggedIn.json"
+        },
+        "/categories": {
+            "$ref": "./paths/CategoryApi/getCategories.json"
+        },
+        "/cities?{limit}&{offset}&{keyword}": {
+            "$ref": "./paths/CityApi/getAllCities.json"
+        },
+        "/cities/default": {
+            "$ref": "./paths/CityApi/getDefaultCity.json"
+        },
+        "/cities/{uuid}": {
+            "$ref": "./paths/CityApi/getCitybyUUID.json"
+        },
+        "/events": {
+            "$ref": "./paths/EventsApi/Event/createEvent.json"
+        },
+        "/events/{uuid}": {
+            "$ref": "./paths/EventsApi/Event/uuid.json"
+        },
+        "/events/{shortUrl}": {
+            "$ref": "./paths/EventsApi/Event/shortUrl.json"
+        },
+        "/events/{eventUuid}/rsvps": {
+            "$ref": "./paths/EventsApi/RSVP/rsvps.json"
+        },
+        "/events/{eventUuid}/request": {
+            "$ref": "./paths/EventsApi/RSVP/requests.json"
+        },
+        "/events/getAttendingEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getAttendingEvents.json"
+        },
+        "/events/getPastAttendedEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPastAttendedEvents.json"
+        },
+        "/events/getHostingEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getHostingEvents.json"
+        },
+        "/events/getPastHostedEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPastHostedEvents.json"
+        },
+        "/events/getPublicEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPublicEvents.json"
+        },
+        "/events/getPublicEventsForUser/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPublicEventsForUser.json"
+        },
+        "/events/getPublicEventsForOrganization/{params}": {
+            "$ref": "./paths/EventsApi/Event/getPublicEventsForOrganization.json"
+        },
+        "/events/getEvents/{params}": {
+            "$ref": "./paths/EventsApi/Event/getEvents.json"
+        },
+        "/events/{eventId}/ticket_tiers": {
+            "$ref": "./paths/EventsApi/Tickets/addTicketTier.json"
+        },
+        "/events/{eventId}/ticket_tiers/{ticketTierId}": {
+            "$ref": "./paths/EventsApi/Tickets/modifyTicketTier.json"
+        },
+        "/events/{eventUuid}/cohosts": {
+            "$ref": "./paths/EventsApi/Cohosts/cohosts.json"
+        },
+        "/events/{eventUuid}/cohosts/{cohostId}": {
+            "$ref": "./paths/EventsApi/Cohosts/removeCohost.json"
+        },
+        "/images/upload": {
+            "$ref": "./paths/ImagesApi/uploadImage.json"
+        },
+        "/images/upload/presigned/{fileExtension}": {
+            "$ref": "./paths/ImagesApi/getPresignedUrl.json"
+        },
+        "/events/{eventId}/invites": {
+            "$ref": "./paths/InvitationsApi/invitations.json"
+        },
+        "/push/register": {
+            "$ref": "./paths/NotificationApi/pushNotification.json"
+        },
+        "/notifications": {
+            "$ref": "./paths/NotificationApi/getNotification.json"
+        },
+        "/notifications/{notificationId}": {
+            "$ref": "./paths/NotificationApi/deleteNotification.json"
+        },
+        "/sms-consent": {
+            "$ref": "./paths/NotificationApi/smsConsent.json"
+        },
+        "/organizations": {
+            "$ref": "./paths/OrganizationApi/createOrganization.json"
+        },
+        "/organizations/{uuid}/followers?{limit}&{offset}": {
+            "$ref": "./paths/OrganizationApi/getOrganizationFollowers.json"
+        },
+        "/organizations/{uuid}": {
+            "$ref": "./paths/OrganizationApi/organizationUUID.json"
+        },
+        "/organizations?{cityId}&{keyword}&{limit}&{offset}": {
+            "$ref": "./paths/OrganizationApi/getAllOrganizationsForCity.json"
+        },
+        "/me/organizations?{limit}&{offset}": {
+            "$ref": "./paths/OrganizationApi/getMyOrganizations.json"
+        },
+        "/organizations/{uuid}/followers": {
+            "$ref": "./paths/OrganizationApi/followOrganization.json"
+        },
+        "/organizations/{organizationUuid}/owners": {
+            "$ref": "./paths/OrganizationApi/respondToOwnerInvitation.json"
+        },
+        "/organizations/{organizationUuid}/owners/{invitedUserUuid}": {
+            "$ref": "./paths/OrganizationApi/inviteOwner.json"
+        },
+        "/users/{userUuid}/organizations?{limit}&{offset}": {
+            "$ref": "./paths/OrganizationApi/getUserOrganizations.json"
+        },
+        "/events/{eventUuid}/ticket-tiers": {
+            "$ref": "./paths/PaymentsApi/ticketTier.json"
+        },
+        "/ticket-tiers/{ticketTierId}": {
+            "$ref": "./paths/PaymentsApi/deleteTicketTier.json"
+        },
+        "/currencies": {
+            "$ref": "./paths/PaymentsApi/getCurrencies.json"
+        },
+        "/payments/accounts": {
+            "$ref": "./paths/PaymentsApi/getStripeAccountIdForCurrentUser.json"
+        },
+        "/organizations/{organizationId}/payments/accounts": {
+            "$ref": "./paths/PaymentsApi/getStripeAccountIdForOrganization.json"
+        },
+        "/payments/accounts/sessions?ui={ui}": {
+            "$ref": "./paths/PaymentsApi/getStripeAccountSessionClientSecretForCurrentUser.json"
+        },
+        "/organizations/{organizationId}/payments/accounts/sessions?ui={ui}": {
+            "$ref": "./paths/PaymentsApi/getStripeAccountSessionClientSecretForOrganization.json"
+        },
+        "/me/payments/sellers/account": {
+            "$ref": "./paths/PaymentsApi/hasSellerAccount.json"
+        },
+        "/organizations/{organizationId}/payments/sellers/account": {
+            "$ref": "./paths/PaymentsApi/organizationHasSellerAccount.json"
+        },
+        "/payments/intent": {
+            "$ref": "./paths/PaymentsApi/getPaymentIntent.json"
+        },
+        "/cities/{cityUuid}/posts": {
+            "$ref": "./paths/PostsApi/createCityPost.json"
+        },
+        "/events/{eventUuid}/posts": {
+            "$ref": "./paths/PostsApi/createEventPost.json"
+        },
+        "/organizations/{organizationUuid}/posts": {
+            "$ref": "./paths/PostsApi/createOrganizationPost.json"
+        },
+        "/posts/{postUuid}/comments": {
+            "$ref": "./paths/PostsApi/createPostComment.json"
+        },
+        "/posts/{postUuid}": {
+            "$ref": "./paths/PostsApi/post.json"
+        },
+        "/cities/{cityUuid}/posts?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostsByCity.json"
+        },
+        "/events/{eventUuid}/posts?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostsByEvent.json"
+        },
+        "/users/{userUuid}/posts?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostsByUser.json"
+        },
+        "/organizations/{organizationUuid}/posts?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostsByOrganization.json"
+        },
+        "/posts/{postUuid}/likes": {
+            "$ref": "./paths/PostsApi/likePost.json"
+        },
+        "/posts/{postUuid}/comments?{limit}&{offset}": {
+            "$ref": "./paths/PostsApi/getPostComments.json"
+        },
+        "/me": {
+            "$ref": "./paths/usersApi/currentUser.json"
+        },
+        "/users/{uuid}": {
+            "$ref": "./paths/usersApi/getUser.json"
+        },
+        "/users/{uuid}/followers?{limit}&{offset}": {
+            "$ref": "./paths/usersApi/getFollowers.json"
+        },
+        "/users/{uuid}/following?{limit}&{offset}": {
+            "$ref": "./paths/usersApi/getFollowing.json"
+        },
+        "/users/{uuid}/followers": {
+            "$ref": "./paths/usersApi/followUser.json"
+        },
+        "/me/followers?{limit}&{offset}": {
+            "$ref": "./paths/usersApi/getCurrentUserFollowers.json"
+        },
+        "/me/following?{limit}&{offset}": {
+            "$ref": "./paths/usersApi/getCurrentUserFollowing.json"
+        },
+        "/users/blocks": {
+            "$ref": "./paths/usersApi/getBlocks.json"
+        },
+        "/users/blocks/{uuid}": {
+            "$ref": "./paths/usersApi/block.json"
+        },
+        "/users/search?{query}&{limit}&{offset}": {
+            "$ref": "./paths/usersApi/searchUser.json"
+        }
+    },
+    "components": {
+        "schemas": {
+            "AbortController": {
+                "$ref": "./components/schemas/AbortController.json"
+            },
+            "Category": {
+                "$ref": "./components/schemas/Category.json"
+            },
+            "City": {
+                "$ref": "./components/schemas/City.json"
+            },
+            "ConfirmAuthResponse": {
+                "$ref": "./components/schemas/ConfirmAuthResponse.json"
+            },
+            "ContactList": {
+                "$ref": "./components/schemas/ContactList.json"
+            },
+            "Currency": {
+                "$ref": "./components/schemas/Currency.json"
+            },
+            "ErrorResponse": {
+                "$ref": "./components/schemas/ErrorResponse.json"
+            },
+            "Event": {
+                "$ref": "./components/schemas/Event.json"
+            },
+            "EventVisibility": {
+                "$ref": "./components/schemas/EventVisibility.json"
+            },
+            "ImageUploadResponse": {
+                "$ref": "./components/schemas/ImageUploadResponse.json"
+            },
+            "Invitation": {
+                "$ref": "./components/schemas/Invitation.json"
+            },
+            "MaxDateFilter": {
+                "$ref": "./components/schemas/MaxDateFilter.json"
+            },
+            "NewEvent": {
+                "$ref": "./components/schemas/NewEvent.json"
+            },
+            "NewOrganization": {
+                "$ref": "./components/schemas/NewOrganization.json"
+            },
+            "NewPost": {
+                "$ref": "./components/schemas/NewPost.json"
+            },
+            "NewTicketTier": {
+                "$ref": "./components/schemas/NewTicketTier.json"
+            },
+            "Organization": {
+                "$ref": "./components/schemas/Organization.json"
+            },
+            "Photo": {
+                "$ref": "./components/schemas/Photo.json"
+            },
+            "Point": {
+                "$ref": "./components/schemas/Point.json"
+            },
+            "Post": {
+                "$ref": "./components/schemas/Post.json"
+            },
+            "PresignedResponse": {
+                "$ref": "./components/schemas/PresignedResponse.json"
+            },
+            "RsvpRequest": {
+                "$ref": "./components/schemas/RsvpRequest.json"
+            },
+            "RsvpType": {
+                "$ref": "./components/schemas/RsvpType.json"
+            },
+            "SignInResult": {
+                "$ref": "./components/schemas/SignInResult.json"
+            },
+            "SimpleCohost": {
+                "$ref": "./components/schemas/SimpleCohost.json"
+            },
+            "SimpleEvent": {
+                "$ref": "./components/schemas/SimpleEvent.json"
+            },
+            "SimpleOrganization": {
+                "$ref": "./components/schemas/SimpleOrganization.json"
+            },
+            "SimpleTicketTier": {
+                "$ref": "./components/schemas/SimpleTicketTier.json"
+            },
+            "SimpleUser": {
+                "$ref": "./components/schemas/SimpleUser.json"
+            },
+            "Social": {
+                "$ref": "./components/schemas/Social.json"
+            },
+            "TicketTier": {
+                "$ref": "./components/schemas/TicketTier.json"
+            }
+        }
+    }
+}

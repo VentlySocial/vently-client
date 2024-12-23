@@ -1,0 +1,68 @@
+{
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "organizationId": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "start": {
+            "$ref": "./Date.json"
+        },
+        "end": {
+            "$ref": "./Date.json"
+        },
+        "rsvpType": {
+            "type": "integer",
+            "enum": [0, 1]
+        },
+        "categoryId": {
+            "type": "integer"
+        },
+        "cityId": {
+            "type": "string"
+        },
+        "visibility": {
+            "type": "integer",
+            "enum": [0, 1]
+        },
+        "language": {
+            "type": "string"
+        },
+        "location": {
+            "$ref": "./Point.json"
+        },
+        "location_label": {
+            "type": "string"
+        },
+        "photoId": {
+            "type": "string"
+        },
+        "photoBlurhash": {
+            "type": "string"
+        },
+        "ticketTiers": {
+            "type": "array",
+            "items": {
+                "$ref": "./NewTicketTier.json"
+            }
+        }
+    },
+    "required": [
+        "name",
+        "description",
+        "start",
+        "rsvpType",
+        "categoryId",
+        "cityId",
+        "visibility",
+        "language",
+        "location",
+        "location_label",
+        "ticketTiers"
+    ]
+}

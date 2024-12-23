@@ -1,0 +1,57 @@
+{
+    "delete": {
+        "tags": ["Notifications"],
+        "summary": "Delete a notification",
+        "description": "Delete a notification",
+        "parameters": [
+            {
+                "name": "notificationId",
+                "in": "path",
+                "description": "The ID of the notification to delete",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Notification deleted successfully"
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

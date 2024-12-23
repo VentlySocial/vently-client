@@ -1,0 +1,33 @@
+{
+    "type": "object",
+    "properties": {
+        "isUser": {
+            "type": "boolean"
+        },
+        "isOrganization": {
+            "type": "boolean"
+        },
+        "uuid": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "profilePicture": {
+            "type": "string"
+        },
+        "profilePictureBlurhash": {
+            "type": "string"
+        },
+        "profilePhotoId": {
+        "type": "string"
+        }
+    },
+    "required": [
+        "isUser",
+        "isOrganization",
+        "uuid",
+        "name",
+        "profilePictureBlurhash"
+    ]
+}

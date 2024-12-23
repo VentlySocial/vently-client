@@ -1,0 +1,65 @@
+{
+    "get": {
+        "tags": ["City"],
+        "summary": "Retrieve a city by its UUID",
+        "description": "Fetches a single city using its unique identifier.",
+        "parameters": [
+            {
+            "name": "uuid",
+            "in": "path",
+            "description": "Unique identifier of the city",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "City details",
+                "content": {
+                    "application/json": {
+                    "schema": {
+                        "$ref": "../../components/schemas/City.json"
+                    }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

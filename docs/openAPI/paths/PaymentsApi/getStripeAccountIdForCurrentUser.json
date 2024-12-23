@@ -1,0 +1,53 @@
+{
+    "get": {
+        "tags": ["Payments"],
+        "summary": "Get Stripe account ID for current user",
+        "description": "Get Stripe account ID for current user",
+        "responses": {
+            "200": {
+                "description": "Stripe account ID fetched successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "string",
+                            "nullable": true
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

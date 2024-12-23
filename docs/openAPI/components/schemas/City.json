@@ -1,0 +1,34 @@
+{
+    "type": "object",
+    "properties": {
+        "description": {
+            "type": "string",
+            "nullable": true
+        },
+        "headerPhotoId": {
+            "type": "string",
+            "nullable": true
+        },
+        "uuid": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "timezone": {
+            "type": "integer"
+        }
+    },
+    "example": {
+        "description": "The SF Bay Area",
+        "headerPhotoId": "ce864e26-5958-4768-9364-60d00dcbbaad.png",
+        "name": "SF Bay Area",
+        "timezone": -7,
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    "required": [
+        "uuid",
+        "name",
+        "timezone"
+    ]
+} 

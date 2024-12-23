@@ -1,0 +1,201 @@
+{
+    "post": {
+        "tags": ["Payments"],
+        "summary": "Create a ticket tier",
+        "description": "Create a ticket tier",
+        "parameters": [
+            {
+                "name": "eventUuid",
+                "in": "path",
+                "description": "Event UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
+            }
+        ],
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "description": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "price": {
+                                "type": "number",
+                                "nullable": true
+                            },
+                            "label": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "currencyId": {
+                                "type": "number",
+                                "nullable": true
+                            },
+                            "ticketLimit": {
+                                "type": "number",
+                                "nullable": true
+                            },
+                            "expires": {
+                                "$ref": "../../components/schemas/Date.json",
+                                "nullable": true
+                            }
+                        },
+                        "required": ["name", "description", "price", "label", "currencyId", "ticketLimit", "expires"]
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Ticket tier created successfully",
+                "$ref": "../../components/schemas/TicketTier.json"
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    },
+    "get": {
+        "tags": ["Payments"],
+        "summary": "Get ticket tiers",
+        "description": "Get ticket tiers",
+        "parameters": [
+            {
+                "name": "eventUuid",
+                "in": "path",
+                "description": "Event UUID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "description": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "price": {
+                                "type": "number",
+                                "nullable": true
+                            },
+                            "label": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "currencyId": {
+                                "type": "number",
+                                "nullable": true
+                            },
+                            "ticketLimit": {
+                                "type": "number",
+                                "nullable": true
+                            },
+                            "expires": {
+                                "$ref": "../../components/schemas/Date.json",
+                                "nullable": true
+                            }
+                        },
+                        "required": ["name", "description", "price", "label", "currencyId", "ticketLimit", "expires"]
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Ticket tiers fetched successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "$ref": "../../components/schemas/TicketTier.json",
+                            "nullable": true
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

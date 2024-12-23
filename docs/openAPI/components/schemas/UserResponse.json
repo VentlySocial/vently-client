@@ -1,0 +1,61 @@
+{
+    "type": "object",
+    "properties": {
+        "uuid": {
+            "type": "string",
+            "description": "The uuid of the user",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+        },
+        "name": {
+            "type": "string",
+            "description": "The name of the user",
+            "example": "John Doe"
+        },
+        "photo": {
+            "type": "string",
+            "description": "The photo of the user",
+            "example": "https://example.com/photo.jpg",
+            "nullable": true
+        },
+        "photoBlurHash": {
+            "type": "string",
+            "description": "The blurhash of the user's photo",
+            "example": "https://example.com/photo.jpg",
+            "nullable": true
+        },
+        "socials": {
+            "type": "array",
+            "description": "The socials of the user",
+            "items": {
+                "$ref": "../../components/schemas/Social.json"
+            },
+            "nullable": true
+        },
+        "bio": {
+            "type": "string",
+            "description": "The bio of the user",
+            "example": "I am a software engineer",
+            "nullable": true
+        },
+        "followerCount": {
+            "type": "number",
+            "description": "The number of followers of the user",
+            "example": 100
+        },
+        "followingCount": {
+            "type": "number",
+            "description": "The number of following of the user",
+            "example": 100
+        },
+        "isFollowing": {
+            "type": "boolean",
+            "description": "Whether the user is following the current user",
+            "example": false
+        },
+        "isAdmin": {
+            "type": "boolean",
+            "description": "Whether the user is an admin",
+            "example": false
+        }
+    }
+}

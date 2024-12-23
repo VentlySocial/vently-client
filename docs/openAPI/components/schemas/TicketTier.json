@@ -1,0 +1,27 @@
+{
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "price": {
+            "type": "number"
+        },
+        "label": {
+            "type": "string"
+        },
+        "currencyId": {
+            "type": "number"
+        },
+        "ticketLimit": {
+            "type": "number"
+        },
+        "expires": {
+            "$ref": "./Date.json"
+        }
+    },
+    "required": ["name", "description", "price", "label", "currencyId", "ticketLimit", "expires"]
+}

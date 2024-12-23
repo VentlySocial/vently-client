@@ -1,0 +1,153 @@
+{
+    "get": {
+        "tags": ["Events"],
+        "summary": "Get public events",
+        "description": "Get public events",
+        "parameters": [
+            {
+                "name": "params",
+                "in": "query",
+                "description": "The parameters to filter by",
+                "required": false,
+                "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "properties": {
+                        "limit": {
+                            "type": "number",
+                            "description": "The number of events to return",
+                            "nullable": true,
+                            "schema": {
+                                "type": "number",
+                                "minimum": 1
+                            },
+                            "example": 10
+                        },
+                        "offset": {
+                            "type": "number",
+                            "description": "The number of events to skip",
+                            "nullable": true,
+                            "schema": {
+                                "type": "number",
+                                "minimum": 0
+                            },
+                            "example": 0
+                        },
+                        "categoryId": {
+                            "type": "number",
+                            "description": "The category ID to filter by",
+                            "nullable": true,
+                            "schema": {
+                                "type": "number"
+                            },
+                            "example": 1
+                        },
+                        "keyword": {
+                            "type": "string",
+                            "description": "The keyword to filter by",
+                            "nullable": true,
+                            "schema": {
+                                "type": "string"
+                            },
+                            "example": "keyword"
+                        },
+                        "cityId": {
+                            "type": "string",
+                            "description": "The city ID to filter by",
+                            "nullable": true,
+                            "schema": {
+                                "type": "string"
+                            },
+                            "example": "1"
+                        },
+                        "latitude": {
+                            "type": "number",
+                            "description": "The latitude to filter by",
+                            "nullable": true,
+                            "schema": {
+                                "type": "number"
+                            },
+                            "example": 1
+                        },
+                        "longitude": {
+                            "type": "number",
+                            "description": "The longitude to filter by",
+                            "nullable": true,
+                            "schema": {
+                                "type": "number"
+                            },
+                            "example": 1
+                        },
+                        "radius": {
+                            "type": "number",
+                            "description": "The radius to filter by",
+                            "nullable": true,
+                            "schema": {
+                                "type": "number"
+                            },
+                            "example": 1
+                        },
+                        "maxDate": {
+                            "type": "string",
+                            "description": "The maximum date to filter by",
+                            "nullable": true,
+                            "schema": {
+                                "$ref": "../../../components/schemas/MaxDateFilter.json"
+                            },
+                            "example": "none"
+                        }
+                    }
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Events retrieved successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "nullable": true,
+                            "items": {
+                                "$ref": "../../../components/schemas/SimpleEvent.json"
+                            }
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}

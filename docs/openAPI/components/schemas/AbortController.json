@@ -1,0 +1,10 @@
+{
+    "type": "object",
+    "title": "AbortController",
+    "description": "A controller object that allows you to abort one or more DOM requests as and when desired",
+    "properties": {
+        "signal": {
+            "type": "string"
+        }
+    }
+}

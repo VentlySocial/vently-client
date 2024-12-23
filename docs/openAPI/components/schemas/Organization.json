@@ -1,0 +1,58 @@
+{
+    "type": "object",
+    "properties": {
+        "uuid": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "bio": {
+            "type": "string"
+        },
+        "profilePhotoId": {
+            "type": "string"
+        },
+        "profilePhotoBlurhash": {
+            "type": "string"
+        },
+        "cityId": {
+            "type": "string"
+        },
+        "followerCount": {
+            "type": "integer"
+        },
+        "isOwner": {
+            "type": "boolean"
+        },
+        "isFollowing": {
+            "type": "boolean"
+        },
+        "address": {
+            "type": "string"
+        },
+        "location": {
+            "$ref": "./Point.json"
+        },
+        "socials": {
+            "type": "array",
+            "items": {
+                "$ref": "./Social.json"
+            }
+        }
+    },
+    "required": [
+        "uuid",
+        "name",
+        "bio",
+        "profilePhotoId",
+        "profilePhotoBlurhash",
+        "cityId",
+        "followerCount",
+        "isOwner",
+        "isFollowing",
+        "address",
+        "location",
+        "socials"
+    ]
+} 

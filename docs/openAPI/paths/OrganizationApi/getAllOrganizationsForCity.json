@@ -1,0 +1,102 @@
+{
+    "get": {
+        "tags": ["Organizations"],
+        "summary": "Get all organizations for city",
+        "description": "Get all organizations for city",
+        "parameters": [
+            {
+                "name": "cityId",
+                "in": "query",
+                "description": "City ID",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "1"
+            },
+            {
+                "name": "keyword",
+                "in": "query",
+                "description": "Keyword",
+                "required": false,
+                "schema": {
+                    "type": "string"
+                },
+                "example": "keyword"
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "description": "Limit",
+                "required": false,
+                "schema": {
+                    "type": "number",
+                    "default": 10,
+                    "minimum": 1
+                },
+                "example": 10
+            },
+            {
+                "name": "offset",
+                "in": "query",
+                "description": "Offset",
+                "required": false,
+                "schema": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0
+                },
+                "example": 0
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Organizations fetched successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "../../components/schemas/Organization.json"
+                            },
+                            "nullable": true
+                        }
+                    }
+                }
+            },
+            "400": {
+                "description": "Bad request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "User not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Internal server error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../components/schemas/ErrorResponse.json"
+                        }
+                    }
+                }
+            },
+            "default": {
+                "$ref": "../../components/schemas/ErrorResponse.json"
+            }
+        }
+    }
+}
